@@ -1,0 +1,4222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>TAKSOKODE - Media Pembelajaran Digital IPA Kelas VII</title>
+  <style>
+    /* ==========================================================================
+       1. CSS RESET & VARIABEL TEMA (WARM MISSION & CYPHER PALETTE)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #fcf9f2;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #f7f3ea;
+      --bg-subtle: #efeae0;
+      --text-main: #24221f;
+      --text-muted: #5e5950;
+      --text-inverse: #ffffff;
+      --brand-amber: #b45309;
+      --brand-amber-light: #fef3c7;
+      --brand-amber-hover: #92400e;
+      --brand-emerald: #047857;
+      --brand-emerald-light: #d1fae5;
+      --brand-ruby: #b91c1c;
+      --brand-ruby-light: #fee2e2;
+      --border-subtle: #e2dcd0;
+      --border-strong: #c8bea9;
+      --focus-ring: #2563eb;
+      --shadow-sm: 0 2px 4px rgba(45, 35, 20, 0.06);
+      --shadow-md: 0 6px 14px rgba(45, 35, 20, 0.08);
+      --shadow-lg: 0 14px 28px rgba(45, 35, 20, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --font-stack: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --transition-standard: 0.25s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #151310;
+      --bg-surface: #1f1c17;
+      --bg-surface-elevated: #28241e;
+      --bg-subtle: #332f27;
+      --text-main: #f5f2eb;
+      --text-muted: #b0a99c;
+      --text-inverse: #151310;
+      --brand-amber: #f59e0b;
+      --brand-amber-light: #3f2a08;
+      --brand-amber-hover: #d97706;
+      --brand-emerald: #10b981;
+      --brand-emerald-light: #064e3b;
+      --brand-ruby: #ef4444;
+      --brand-ruby-light: #451010;
+      --border-subtle: #3d372e;
+      --border-strong: #574f42;
+      --focus-ring: #60a5fa;
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 14px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background: #0d2818 url('Taksokode_%20Misi%20Klasifikasi%20Makhluk%20Hidup.png') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: clamp(16px, 1.1vw, 20px);
+      transition: background-color var(--transition-standard), color var(--transition-standard);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Backdrop blur & ambient dark overlay untuk memastikan kontras teks tinggi */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(13, 40, 24, 0.42) 0%, rgba(6, 25, 14, 0.76) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Utilitas Aksesibilitas */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       2. HEADER NAVIGASI & STATUS TIM (GLOSSY JUNGLE BAR)
+       ========================================================================== */
+    .app-header {
+      background: rgba(255, 253, 245, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 4px solid #f59e0b;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="dark"] .app-header {
+      background: rgba(18, 32, 24, 0.95);
+      border-bottom-color: #f59e0b;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon-svg {
+      width: 36px;
+      height: 36px;
+      fill: none;
+      stroke: #0284c7;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(2, 132, 199, 0.4));
+    }
+
+    .app-title-badge {
+      font-size: 1.45rem;
+      font-weight: 950;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 2px 2px 0 #0284c7, -2px -2px 0 #0284c7, 2px -2px 0 #0284c7, -2px 2px 0 #0284c7, 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .team-pill {
+      background: linear-gradient(180deg, #fbb85c 0%, #d97706 50%, #b45309 100%);
+      color: #451a03;
+      border: 2px solid #78350f;
+      box-shadow: 0 3px 8px rgba(69, 26, 3, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #d97706;
+      color: #451a03;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: all var(--transition-standard);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="dark"] .icon-btn {
+      background: rgba(30, 48, 36, 0.9);
+      color: #fef08a;
+      border-color: #f59e0b;
+    }
+
+    .icon-btn:hover {
+      background: #fef3c7;
+      border-color: #b45309;
+      transform: translateY(-2px);
+    }
+
+    /* Progres Bar Header */
+    .progress-bar-wrapper {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      height: 8px;
+      position: relative;
+      z-index: 89;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #10b981, #0284c7);
+      width: 10%;
+      transition: width 0.35s ease;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+    }
+
+    .page-indicator-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #451a03;
+      background: #fef3c7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #d97706;
+    }
+
+    [data-theme="dark"] .page-indicator-text {
+      color: #fef3c7;
+      background: #2a3a2e;
+    }
+
+    /* ==========================================================================
+       3. TATA LETAK UTAMA (MAIN CONTAINER)
+       ========================================================================== */
+    .main-wrapper {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Kartu Konten Utama (Menyerupai Kotak Dialog Krem pada Cover) */
+    .card-panel {
+      background: rgba(255, 253, 244, 0.97);
+      border: 4px solid #1d4ed8;
+      outline: 3px solid #f59e0b;
+      outline-offset: -2px;
+      border-radius: 28px;
+      padding: 34px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    [data-theme="dark"] .card-panel {
+      background: rgba(22, 34, 27, 0.97);
+      border-color: #3b82f6;
+      outline-color: #f59e0b;
+    }
+
+    @media (max-width: 640px) {
+      .card-panel {
+        padding: 24px 18px;
+        border-radius: 20px;
+      }
+    }
+
+    /* Banner Plakat Kayu untuk Judul Setiap Halaman */
+    .wood-plaque-banner {
+      background: linear-gradient(180deg, #fbb85c 0%, #d97706 45%, #b45309 100%);
+      border: 3px solid #78350f;
+      border-radius: 20px;
+      box-shadow: 0 6px 14px rgba(69, 26, 3, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      padding: 12px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .wood-plaque-banner .page-title {
+      color: #451a03;
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      font-weight: 950;
+      margin: 0;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plaque-leaf {
+      font-size: 1.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    .page-subtitle {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       4. TOMBOL-TOMBOL UTAMA & INTERAKSI (3D GLOSSY GOLDEN & BLUE)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      min-height: 50px;
+      min-width: 140px;
+      text-decoration: none;
+      transition: all var(--transition-standard);
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Tombol Utama Emas seperti "Mulai Misi Sekarang" */
+    .btn-primary {
+      background: linear-gradient(180deg, #fff382 0%, #fbbf24 35%, #f59e0b 70%, #d97706 100%);
+      border-color: #92400e;
+      color: #451a03;
+      box-shadow: 0 6px 16px rgba(146, 64, 14, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #fff7a1 0%, #fcd34d 35%, #fbbf24 70%, #b45309 100%);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+    }
+
+    /* Tombol Sekunder Biru Petualangan */
+    .btn-secondary {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 45%, #0369a1 100%);
+      border-color: #075985;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(3, 105, 161, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #7dd3fc 0%, #0369a1 45%, #075985 100%);
+      transform: translateY(-2px);
+    }
+
+    /* Tombol Sukses Hijau Rimba */
+    .btn-success {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 45%, #047857 100%);
+      border-color: #064e3b;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: linear-gradient(180deg, #a7f3d0 0%, #059669 45%, #064e3b 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #fca5a5 0%, #ef4444 45%, #b91c1c 100%);
+      border-color: #7f1d1d;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: linear-gradient(180deg, #fecaca 0%, #dc2626 45%, #991b1b 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(80%);
+    }
+
+    .btn-large {
+      font-size: 1.3rem;
+      padding: 16px 36px;
+      font-weight: 950;
+      letter-spacing: 0.5px;
+    }
+
+    /* Navigasi Bawah */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      padding: 16px 24px;
+      background: rgba(255, 253, 244, 0.95);
+      border: 3px solid #f59e0b;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="dark"] .bottom-nav {
+      background: rgba(22, 34, 27, 0.95);
+    }
+
+    /* ==========================================================================
+       5. HALAMAN 1: COVER (MENGGUNAKAN GAMBAR RESMI & OVERLAY INTERAKTIF)
+       ========================================================================== */
+    .cover-hero-container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-canvas-ratio {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1498 / 1050;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 4px solid #f59e0b;
+      background: #0d2818;
+    }
+
+    .cover-graphic-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Overlay Kolom Input Nama Tim */
+    .cover-input-overlay {
+      position: absolute;
+      left: 24.8%;
+      top: 67.4%;
+      width: 50.4%;
+      height: 7.4%;
+      display: flex;
+      align-items: center;
+      z-index: 10;
+      border-radius: 999px;
+    }
+
+    .cover-interactive-input {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border: 3px solid transparent;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: clamp(14px, 2.1vw, 24px);
+      font-weight: 800;
+      color: #1e3a8a;
+      padding-left: 11%;
+      padding-right: 5%;
+      outline: none;
+      transition: all 0.25s ease;
+      box-sizing: border-box;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .cover-interactive-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 22px rgba(37, 99, 235, 0.65), inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Overlay Tombol Mulai Misi Sekarang */
+    .cover-btn-overlay {
+      position: absolute;
+      left: 32.2%;
+      top: 80.5%;
+      width: 35.6%;
+      height: 11.2%;
+      border-radius: 999px;
+      z-index: 12;
+      background: transparent;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-btn-overlay:hover, .cover-btn-overlay:focus-visible {
+      border-color: #ffffff;
+      box-shadow: 0 0 30px rgba(254, 240, 138, 0.95), inset 0 0 15px rgba(255, 255, 255, 0.6);
+      transform: scale(1.02);
+    }
+
+    .cover-btn-overlay:active {
+      transform: scale(0.97);
+    }
+
+    .cover-btn-pulse-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 3px solid #ffea79;
+      opacity: 0.7;
+      animation: pulseGlow 2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.98); opacity: 0.8; }
+      50% { transform: scale(1.03); opacity: 0.3; }
+      100% { transform: scale(0.98); opacity: 0.8; }
+    }
+
+    .cover-footer-bar {
+      margin-top: 18px;
+      background: rgba(255, 253, 244, 0.92);
+      border: 2px solid #78350f;
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-size: 0.95rem;
+      color: #451a03;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .cover-emblem svg {
+      width: 58px;
+      height: 58px;
+      stroke: var(--brand-amber);
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    .cover-title {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 950;
+      letter-spacing: 3px;
+      color: var(--brand-amber);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .cover-tagline {
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+
+    .cover-greeting-box {
+      background: var(--bg-surface-elevated);
+      border: 2px dashed var(--brand-amber);
+      padding: 20px 28px;
+      border-radius: var(--radius-md);
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .cover-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .cover-input-group label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .text-input {
+      font-family: inherit;
+      font-size: 1.1rem;
+      padding: 12px 16px;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      transition: border-color var(--transition-standard);
+      min-height: 48px;
+      width: 100%;
+    }
+
+    .text-input:focus {
+      border-color: var(--brand-amber);
+    }
+
+    /* Footer Cover */
+    .cover-footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       6. HALAMAN 2: TEMA/TOPIK DAN TUJUAN
+       ========================================================================== */
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .meta-table th, .meta-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      font-size: 1.05rem;
+    }
+
+    .meta-table th {
+      background: var(--bg-surface-elevated);
+      color: var(--brand-amber);
+      font-weight: 800;
+      width: 25%;
+    }
+
+    .meta-table td {
+      background: var(--bg-surface);
+    }
+
+    .objective-callout {
+      background: var(--brand-emerald-light);
+      border-left: 6px solid var(--brand-emerald);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: 28px;
+    }
+
+    .objective-callout h3 {
+      color: var(--brand-emerald);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .cp-section {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 22px;
+      border-radius: var(--radius-md);
+    }
+
+    .cp-section h4 {
+      font-size: 1.1rem;
+      color: var(--brand-amber);
+      margin-bottom: 12px;
+    }
+
+    .cp-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cp-list li {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .cp-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--brand-emerald);
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       7. HALAMAN 3: PETUNJUK MISI
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .step-card {
+      background: var(--bg-surface-elevated);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform var(--transition-standard), border-color var(--transition-standard);
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-amber);
+    }
+
+    .step-badge {
+      width: 48px;
+      height: 48px;
+      background: var(--brand-amber);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .step-icon-svg {
+      width: 50px;
+      height: 50px;
+      stroke: var(--brand-amber);
+      stroke-width: 2;
+      fill: none;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .step-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. HALAMAN 4: MISI 1 (KUMPULKAN KODE)
+       ========================================================================== */
+    .mode-selection-panel {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #1d4ed8;
+      outline: 2px solid #f59e0b;
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    [data-theme="dark"] .mode-selection-panel {
+      background: rgba(22, 34, 27, 0.95);
+      border-color: #3b82f6;
+    }
+
+    .mode-pill-btn {
+      background: var(--bg-surface-elevated);
+      border: 2px solid #d97706;
+      color: #451a03;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    [data-theme="dark"] .mode-pill-btn {
+      background: #2a3a2e;
+      color: #fef08a;
+      border-color: #f59e0b;
+    }
+
+    .mode-pill-btn:hover {
+      background: #fef3c7;
+      transform: translateY(-2px);
+    }
+
+    .mode-pill-btn.active {
+      background: linear-gradient(180deg, #ffea79 0%, #facc15 40%, #eab308 70%, #ca8a04 100%);
+      border-color: #854d0e;
+      color: #431407;
+      box-shadow: 0 4px 12px rgba(133, 77, 14, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      transform: scale(1.03);
+    }
+
+    .group-tab-btn {
+      background: var(--bg-surface);
+      border: 2px solid #0284c7;
+      color: #0369a1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [data-theme="dark"] .group-tab-btn {
+      background: #1e3a2e;
+      color: #bae6fd;
+      border-color: #38bdf8;
+    }
+
+    .group-tab-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-2px);
+    }
+
+    .group-tab-btn.active {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+      border-color: #0c4a6e;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.7);
+      transform: scale(1.03);
+    }
+
+    .group-tab-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.12);
+      font-weight: 900;
+    }
+
+    .group-tab-btn.active .group-tab-badge {
+      background: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .mission-header-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface-elevated);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .code-card-btn {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #1d4ed8;
+      border-radius: 20px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition-standard);
+      position: relative;
+      min-height: 145px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .code-card-btn:hover {
+      border-color: #f59e0b;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.4);
+    }
+
+    .code-card-btn.solved {
+      background: linear-gradient(145deg, #d1fae5 0%, #a7f3d0 100%);
+      border-color: #059669;
+      color: var(--text-main);
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+    }
+
+    .card-number-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-digit-display {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--brand-amber);
+    }
+
+    .code-card-btn.solved .card-digit-display {
+      color: var(--brand-emerald);
+    }
+
+    .card-status-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .code-card-btn.solved .card-status-badge {
+      background: var(--brand-emerald);
+      color: #ffffff;
+    }
+
+    /* Modal / Pertanyaan Kartu */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: modalFadeIn 0.25s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: rgba(255, 253, 244, 0.98);
+      border: 4px solid #1d4ed8;
+      outline: 3px solid #f59e0b;
+      outline-offset: -2px;
+      border-radius: 28px;
+      max-width: 600px;
+      width: 100%;
+      padding: 32px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .question-box {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 18px 0 20px;
+      line-height: 1.5;
+    }
+
+    .feedback-message {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin-top: 16px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: none;
+    }
+
+    .feedback-message.error {
+      display: block;
+      background: var(--brand-ruby-light);
+      color: var(--brand-ruby);
+      border: 1px solid var(--brand-ruby);
+    }
+
+    .feedback-message.success {
+      display: block;
+      background: var(--brand-emerald-light);
+      color: var(--brand-emerald);
+      border: 1px solid var(--brand-emerald);
+    }
+
+    /* ==========================================================================
+       9. HALAMAN 5: GEMBOK TAKSON
+       ========================================================================== */
+    .lock-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+    }
+
+    .padlock-visual {
+      width: 170px;
+      height: 200px;
+      position: relative;
+      margin-bottom: 28px;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 12px 24px rgba(2, 132, 199, 0.45));
+    }
+
+    .padlock-visual.shake {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-12px); }
+      40%, 80% { transform: translateX(12px); }
+    }
+
+    .shackle {
+      width: 90px;
+      height: 84px;
+      border: 14px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 50px 50px 0 0;
+      position: absolute;
+      top: 0;
+      left: 40px;
+      transform-origin: top right;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .padlock-visual.unlocked .shackle {
+      transform: translateY(-24px) rotate(-35deg);
+      border-color: #34d399;
+    }
+
+    .lock-body {
+      width: 170px;
+      height: 130px;
+      background: radial-gradient(circle at 35% 30%, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+      border-radius: 28px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      box-shadow: 0 10px 25px rgba(2, 68, 107, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #fef08a;
+    }
+
+    .padlock-visual.unlocked .lock-body {
+      background: radial-gradient(circle at 35% 30%, #6ee7b7 0%, #10b981 50%, #047857 100%);
+      border-color: #ffffff;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.7);
+    }
+
+    .keyhole {
+      width: 18px;
+      height: 18px;
+      background: #1c1917;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .keyhole::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 4px;
+      width: 10px;
+      height: 16px;
+      background: #1c1917;
+    }
+
+    /* Slots Input Digit Gembok */
+    .lock-slots-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    .lock-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .slot-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .slot-input {
+      width: 52px;
+      height: 64px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-align: center;
+      background: var(--bg-surface-elevated);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+    }
+
+    .slot-input:focus {
+      border-color: var(--brand-amber);
+      background: var(--bg-surface);
+    }
+
+    .slot-step-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      width: 52px;
+      height: 32px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-step-btn:hover {
+      background: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       10. HALAMAN 6: MISI 2 (PAHAMI TAKSON)
+       ========================================================================== */
+    .sub-section-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .sub-tab-btn {
+      padding: 10px 20px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--brand-amber);
+      color: #ffffff;
+      border-color: var(--brand-amber);
+    }
+
+    .sub-tab-btn.completed {
+      border-color: var(--brand-emerald);
+      color: var(--brand-emerald);
+    }
+
+    .sub-tab-btn.completed.active {
+      color: #ffffff;
+      background: var(--brand-emerald);
+    }
+
+    .quiz-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-card.answered {
+      border-left: 6px solid var(--brand-emerald);
+    }
+
+    .quiz-card.answered-wrong {
+      border-left: 6px solid var(--brand-ruby);
+    }
+
+    .tf-options-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .tf-btn {
+      flex: 1;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all var(--transition-standard);
+      min-height: 52px;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--brand-amber);
+      background: var(--bg-subtle);
+    }
+
+    .tf-btn.selected-true {
+      background: var(--brand-emerald);
+      color: #ffffff;
+      border-color: var(--brand-emerald);
+    }
+
+    .tf-btn.selected-false {
+      background: var(--brand-ruby);
+      color: #ffffff;
+      border-color: var(--brand-ruby);
+    }
+
+    /* Menjodohkan Drag & Drop / Tap to Pair */
+    .matching-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .matching-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-item {
+      padding: 16px 18px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      user-select: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition-standard);
+    }
+
+    .match-item:hover {
+      border-color: var(--brand-amber);
+    }
+
+    .match-item.selected {
+      border-color: var(--focus-ring);
+      background: #eff6ff;
+      transform: scale(1.02);
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .match-item.selected {
+      background: #1e3a8a;
+    }
+
+    .match-item.paired {
+      background: var(--brand-emerald-light);
+      border-color: var(--brand-emerald);
+      color: var(--text-main);
+      cursor: default;
+    }
+
+    .pair-tag {
+      font-size: 0.8rem;
+      font-weight: 900;
+      background: var(--brand-emerald);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       11. HALAMAN 7: DEKODE (PENGUATAN)
+       ========================================================================== */
+    .recommendation-banner {
+      background: var(--brand-amber-light);
+      border: 2px solid var(--brand-amber);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modules-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .module-card-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--transition-standard);
+      position: relative;
+    }
+
+    .module-card-btn:hover {
+      border-color: var(--brand-amber);
+      transform: translateY(-3px);
+    }
+
+    .module-card-btn.active {
+      border-color: var(--brand-amber);
+      background: var(--bg-surface-elevated);
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-recommended-badge {
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      background: var(--brand-amber);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* Reorderable Takson Items */
+    .sortable-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 600px;
+      margin: 18px 0;
+    }
+
+    .sortable-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sort-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sort-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .sort-btn:hover {
+      background: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       12. HALAMAN 8 & 9: LKPD CETAK & REFLEKSI & TIMER
+       ========================================================================== */
+    .timer-card {
+      background: var(--bg-surface-elevated);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      max-width: 450px;
+      margin: 20px auto;
+    }
+
+    .timer-display {
+      font-size: 3.5rem;
+      font-weight: 900;
+      font-family: monospace;
+      color: var(--brand-amber);
+      letter-spacing: 2px;
+      margin: 10px 0 16px;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .reflection-card {
+      background: var(--bg-surface-elevated);
+      border-left: 6px solid var(--brand-amber);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    .reflection-number {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--brand-amber);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .reflection-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       13. HALAMAN 10: PROFIL PENGEMBANG & TABEL TOOLS
+       ========================================================================== */
+    .profile-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .profile-avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: var(--brand-amber-light);
+      border: 4px solid var(--brand-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-amber);
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .profile-name {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--brand-amber);
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .profile-school {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .tools-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin-top: 14px;
+    }
+
+    .tools-table th, .tools-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .tools-table th {
+      background: var(--bg-surface-elevated);
+      font-weight: 800;
+      color: var(--brand-amber);
+    }
+
+    .tools-table td {
+      background: var(--bg-surface);
+    }
+
+    /* ==========================================================================
+       14. ANIMASI PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       KOMPONEN AUDIO SYNTHESIZER (100% OFFLINE TANPA BERKAS LUAR)
+       ========================================================================== -->
+  <script>
+    const SoundEffects = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+      },
+      playSuccess() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc1.type = "sine";
+          osc2.type = "triangle";
+          osc1.frequency.setValueAtTime(523.25, now); // C5
+          osc1.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+          osc1.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
+          osc2.frequency.setValueAtTime(783.99, now);
+          osc2.frequency.exponentialRampToValueAtTime(1046.50, now + 0.2); // C6
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.4);
+          osc2.stop(now + 0.4);
+        } catch (e) {}
+      },
+      playError() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(160, now + 0.12);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } catch (e) {}
+      },
+      playClick() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(800, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } catch (e) {}
+      },
+      playUnlock() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.2);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.4);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        } catch (e) {}
+      }
+    };
+  </script>
+
+  <!-- ==========================================================================
+       HEADER NAVIGASI APLIKASI
+       ========================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <!-- SVG Gembok Minimalis -->
+        <svg class="brand-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="12" rx="3" />
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+        </svg>
+        <span class="app-title-badge">TAKSOKODE</span>
+        <span class="team-pill" id="headerTeamPill">Tim Kode</span>
+      </div>
+
+      <div class="header-actions">
+        <span class="page-indicator-text" id="pageIndicatorText">Halaman 1 / 10</span>
+
+        <!-- Tombol Efek Suara -->
+        <button class="icon-btn" id="btnToggleSound" title="Aktifkan/Matikan Suara" aria-label="Pengaturan Suara">
+          <span id="soundIcon">🔊</span>
+        </button>
+
+        <!-- Tombol Mode Gelap/Terang -->
+        <button class="icon-btn" id="btnToggleTheme" title="Ganti Tema Gelap/Terang" aria-label="Ganti Tema">
+          <span id="themeIcon">🌓</span>
+        </button>
+
+        <!-- Tombol Mode Guru -->
+        <button class="icon-btn" id="btnTeacherMode" title="Akses Menu Guru (PIN)" aria-label="Mode Guru">
+          <span>🔑 Mode Guru</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progres Bar -->
+  <div class="progress-bar-wrapper">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <!-- ==========================================================================
+       KONTEN HALAMAN (10 HALAMAN)
+       ========================================================================== -->
+  <main class="main-wrapper" id="mainContainer">
+
+    <!-- ======================================================================
+         HALAMAN 1: COVER RESMI TAKSOKODE INTERAKTIF
+         ====================================================================== -->
+    <section class="page-section active" id="page-1" aria-labelledby="coverTitle">
+      <div class="cover-hero-container">
+        <h1 class="sr-only" id="coverTitle">TAKSOKODE: Misi Klasifikasi Makhluk Hidup</h1>
+        <div class="cover-canvas-ratio">
+          <!-- Gambar Cover Resmi TAKSOKODE -->
+          <img src="Taksokode_%20Misi%20Klasifikasi%20Makhluk%20Hidup.png" alt="TAKSOKODE: Misi Klasifikasi Makhluk Hidup" class="cover-graphic-img">
+
+          <!-- Kolom Input Nama Tim Interaktif (Tepat di atas bar putih input di gambar) -->
+          <div class="cover-input-overlay" title="Ketik Nama Tim / Kelompok">
+            <input type="text" id="inputTeamName" class="cover-interactive-input" placeholder="Tim Kode" value="Tim Kode" maxlength="30" autocomplete="off" aria-label="Nama Tim atau Kelompok">
+          </div>
+
+          <!-- Tombol Interaktif Mulai Misi (Tepat di atas tombol emas "Mulai Misi Sekarang") -->
+          <button class="cover-btn-overlay" id="btnStartMission" title="Mulai Misi Sekarang!" aria-label="Mulai Misi Sekarang">
+            <span class="sr-only">Mulai Misi Sekarang</span>
+            <span class="cover-btn-pulse-ring"></span>
+          </button>
+        </div>
+
+        <!-- Footer Pengembang & Sekolah di Bawah Cover -->
+        <footer class="cover-footer-bar" id="coverFooter">
+          <!-- Diisi dari CONFIG -->
+        </footer>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 2: TEMA / TOPIK & TUJUAN PEMBELAJARAN
+         ====================================================================== -->
+    <section class="page-section" id="page-2" aria-labelledby="titlePage2">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage2">📚 Informasi Pembelajaran & Tujuan</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">Rincian materi kurikulum dan capaian pembelajaran yang akan kita capai bersama.</p>
+
+        <table class="meta-table">
+          <tbody>
+            <tr>
+              <th>Mata Pelajaran</th>
+              <td>Ilmu Pengetahuan Alam (IPA)</td>
+            </tr>
+            <tr>
+              <th>Fase / Kelas</th>
+              <td>Fase D / Kelas VII (Tujuh)</td>
+            </tr>
+            <tr>
+              <th>Tema</th>
+              <td>Klasifikasi Makhluk Hidup</td>
+            </tr>
+            <tr>
+              <th>Topik</th>
+              <td>Tingkatan Takson dan Tata Nama Binomial</td>
+            </tr>
+            <tr>
+              <th>Rujukan Buku</th>
+              <td>Buku IPA untuk SMP Kelas VII, Bab 5, hlm. 145–148</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="objective-callout">
+          <h3>🎯 Tujuan Pembelajaran (Versi Peserta Didik):</h3>
+          <p style="font-size: 1.15rem; line-height: 1.6;">
+            “Setelah menyelesaikan semua misi, kamu akan mampu: <strong>1) menyusun urutan tingkatan takson</strong>, dan <strong>2) menuliskan nama spesies dengan benar sesuai aturan tata nama binomial</strong>.”
+          </p>
+        </div>
+
+        <div class="cp-section">
+          <h4>🔗 Keterkaitan dengan Capaian Pembelajaran (CP) IPA (Revisi 16 September 2025):</h4>
+          <ul class="cp-list">
+            <li><strong>Pemahaman IPA:</strong> Mengidentifikasi dan mengklasifikasikan makhluk hidup sesuai karakteristik dan ciri yang diamati.</li>
+            <li><strong>Keterampilan Proses:</strong>
+              <div style="margin-top: 4px; color: var(--text-muted); font-size: 0.95rem;">
+                • Mengamati (Kartu Kode)<br>
+                • Memproses dan menganalisis data dan informasi (Kegiatan Memahami & Mengaplikasi)<br>
+                • Mengevaluasi dan refleksi (Kegiatan Refleksi)<br>
+                • Mengomunikasikan hasil (Verifikasi di papan tulis interaktif dan diskusi kelompok)
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 3: PETUNJUK MISI
+         ====================================================================== -->
+    <section class="page-section" id="page-3" aria-labelledby="titlePage3">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage3">🗺️ Petunjuk Alur Misi Belajar</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">Ikuti empat langkah terarah berikut untuk menuntaskan petualangan TAKSOKODE:</p>
+
+        <div class="steps-grid">
+          <!-- Langkah 1 -->
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <svg class="step-icon-svg" viewBox="0 0 24 24">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <h3 class="step-title">Kumpulkan Kode</h3>
+            <p class="step-desc">Bacalah buku bacaan hlm. 145–148, diskusikan bersama tim, lalu pecahkan 10 Kartu Kode.</p>
+          </div>
+
+          <!-- Langkah 2 -->
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <svg class="step-icon-svg" viewBox="0 0 24 24">
+              <rect x="4" y="10" width="16" height="12" rx="3" />
+              <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+            </svg>
+            <h3 class="step-title">Buka Gembok</h3>
+            <p class="step-desc">Masukkan seluruh digit kode yang terkumpul ke Gembok Takson untuk membuka gerbang Misi 2.</p>
+          </div>
+
+          <!-- Langkah 3 -->
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <svg class="step-icon-svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <h3 class="step-title">Pahami & Dekode</h3>
+            <p class="step-desc">Selesaikan tantangan isian, benar/salah, menjodohkan, serta simulasi penguatan Dekode.</p>
+          </div>
+
+          <!-- Langkah 4 -->
+          <div class="step-card">
+            <div class="step-badge">4</div>
+            <svg class="step-icon-svg" viewBox="0 0 24 24">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <h3 class="step-title">Terapkan & Refleksi</h3>
+            <p class="step-desc">Lanjutkan kegiatan Mengaplikasi dan Refleksi pada lembar LKPD cetak masing-masing secara individu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 4: MISI 1 (KUMPULKAN KODE)
+         ====================================================================== -->
+    <section class="page-section" id="page-4" aria-labelledby="titlePage4">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage4">🃏 Misi 1: Kumpulkan Kode</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">
+          Klik setiap kartu di bawah ini. Jawab pertanyaan berdasarkan Buku IPA hlm. 145–148. Jika benar, kamu akan memperoleh <strong>DIGIT KODE</strong> rahasia!
+        </p>
+
+        <!-- PANEL PILIHAN MODE PENGERJAAN KARTU SOAL (INDIVIDU & KELOMPOK) -->
+        <div class="mode-selection-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;">
+            <div style="font-weight: 900; font-size: 1.05rem; color: #451a03; display: flex; align-items: center; gap: 8px;">
+              <span>🎯 Mode Pengerjaan:</span>
+            </div>
+            <div class="mode-btn-group" style="display: flex; flex-wrap: wrap; gap: 8px;" role="radiogroup" aria-label="Pilih Mode Pengerjaan">
+              <button class="mode-pill-btn active" id="btnModeIndividu" data-mode="individu">👤 Individu</button>
+              <button class="mode-pill-btn" id="btnModeKelompok2" data-mode="kelompok2">👥 2 Kelompok</button>
+              <button class="mode-pill-btn" id="btnModeKelompok3" data-mode="kelompok3">👥 3 Kelompok</button>
+              <button class="mode-pill-btn" id="btnModeKelompok4" data-mode="kelompok4">👥 4 Kelompok</button>
+            </div>
+          </div>
+
+          <!-- TAB KELOMPOK (Muncul saat mode kelompok aktif) -->
+          <div id="groupTabsContainer" style="display: none; border-top: 1px dashed #d97706; padding-top: 12px; margin-top: 8px;">
+            <div style="font-size: 0.9rem; font-weight: 800; color: #78350f; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+              <span>Pilih Kelompok Aktif (Masing-masing kelompok memiliki digit kode unik):</span>
+              <span style="font-size: 0.8rem; background: #fef3c7; color: #92400e; padding: 2px 10px; border-radius: 999px; border: 1px solid #d97706;">Kode berbeda tiap kelompok</span>
+            </div>
+            <div class="group-tabs-list" id="groupTabsList" style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <!-- Tab kelompok diisi dinamis oleh JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-header-stats">
+          <span style="font-weight: 800; font-size: 1.1rem; color: var(--brand-amber);">
+            Progres <span id="activeGroupStatsLabel">Tim Kode</span>: <span id="cardsSolvedCount">0</span> dari 10 kartu terjawab
+          </span>
+          <button class="btn btn-secondary" id="btnGoToPadlock">
+            Menuju Gembok Takson ➜
+          </button>
+        </div>
+
+        <!-- Grid 10 Kartu -->
+        <div class="cards-grid" id="cardsGridContainer">
+          <!-- Dibuat dinamis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 5: GEMBOK TAKSON
+         ====================================================================== -->
+    <section class="page-section" id="page-5" aria-labelledby="titlePage5">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage5">🔒 Gembok Takson</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">
+          Masukkan 10 digit kode yang telah kamu kumpulkan dari Kartu Kode (berurutan dari Kartu 1 hingga 10). Jika kode tepat, gembok akan terbuka dan Misi 2 dapat diakses!
+        </p>
+
+        <!-- Indikator Kelompok Aktif pada Gembok (Mode Kelompok) -->
+        <div id="padlockGroupIndicator" style="display: none; background: #e0f2fe; border: 2px solid #0284c7; border-radius: 999px; padding: 8px 20px; max-width: 480px; margin: 0 auto 20px; text-align: center; font-weight: 800; color: #0369a1;">
+          Sedang Membuka Gembok untuk: <span id="padlockActiveGroupLabel" style="color: #0c4a6e; font-weight: 900;">Kelompok 1</span>
+        </div>
+
+        <div class="lock-stage">
+          <!-- Visual Gembok -->
+          <div class="padlock-visual" id="padlockVisual">
+            <div class="shackle" id="padlockShackle"></div>
+            <div class="lock-body">
+              <div class="keyhole"></div>
+            </div>
+          </div>
+
+          <div id="lockStatusMessage" style="font-weight: 800; font-size: 1.25rem; margin-bottom: 20px; text-align: center; color: var(--brand-amber);">
+            Gembok Takson Terkunci
+          </div>
+
+          <!-- Slots Digit -->
+          <div class="lock-slots-container" id="lockSlotsContainer">
+            <!-- 10 Slots diisi oleh JS -->
+          </div>
+
+          <!-- Tombol Aksi Gembok -->
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px;">
+            <button class="btn btn-primary btn-large" id="btnUnlockPadlock">
+              🔓 Buka Gembok
+            </button>
+            <button class="btn btn-secondary" id="btnShowCollectedDigits">
+              📋 Lihat Digit yang Sudah Terkumpul
+            </button>
+          </div>
+
+          <div id="lockSuccessCallout" style="display: none; margin-top: 24px; text-align: center; background: var(--brand-emerald-light); border: 2px solid var(--brand-emerald); padding: 18px 24px; border-radius: var(--radius-md);">
+            <p style="font-size: 1.3rem; font-weight: 900; color: var(--brand-emerald); margin-bottom: 8px;">
+              🎉 Selamat! Gembok Takson Berhasil Terbuka!
+            </p>
+            <p style="font-size: 1.05rem; margin-bottom: 14px;">Misi 2: Pahami Takson kini telah terbuka untuk Tim Kode.</p>
+            <button class="btn btn-success" id="btnProceedToMission2">
+              Lanjut ke Misi 2: Pahami Takson ➜
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 6: MISI 2 (PAHAMI TAKSON)
+         ====================================================================== -->
+    <section class="page-section" id="page-6" aria-labelledby="titlePage6">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage6">🧠 Misi 2: Pahami Takson</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">
+          Selesaikan tiga tahapan kegiatan memahami bersama Tim Kode: Isian Singkat, Benar atau Salah, dan Menjodohkan.
+        </p>
+
+        <!-- Sub-tabs Navigasi Misi 2 -->
+        <div class="sub-section-tabs" role="tablist">
+          <button class="sub-tab-btn active" id="tabBtnSectionA" data-section="A">
+            1. Isian Singkat
+          </button>
+          <button class="sub-tab-btn" id="tabBtnSectionB" data-section="B">
+            2. Benar atau Salah
+          </button>
+          <button class="sub-tab-btn" id="tabBtnSectionC" data-section="C">
+            3. Menjodohkan
+          </button>
+        </div>
+
+        <!-- Bagian A: Isian Singkat -->
+        <div id="subSectionA" class="sub-section-content">
+          <h3 style="margin-bottom: 16px; color: var(--brand-amber);">Bagian A: Isian Singkat (5 Soal)</h3>
+          <div id="containerSectionA">
+            <!-- 5 Soal diisi via JS -->
+          </div>
+          <div style="text-align: right; margin-top: 20px;">
+            <button class="btn btn-primary" id="btnNextToSectionB">
+              Lanjut ke Benar atau Salah ➜
+            </button>
+          </div>
+        </div>
+
+        <!-- Bagian B: Benar atau Salah -->
+        <div id="subSectionB" class="sub-section-content" style="display: none;">
+          <h3 style="margin-bottom: 16px; color: var(--brand-amber);">Bagian B: Benar atau Salah (5 Soal)</h3>
+          <div id="containerSectionB">
+            <!-- 5 Soal diisi via JS -->
+          </div>
+          <div style="text-align: right; margin-top: 20px;">
+            <button class="btn btn-primary" id="btnNextToSectionC">
+              Lanjut ke Menjodohkan ➜
+            </button>
+          </div>
+        </div>
+
+        <!-- Bagian C: Menjodohkan -->
+        <div id="subSectionC" class="sub-section-content" style="display: none;">
+          <h3 style="margin-bottom: 8px; color: var(--brand-amber);">Bagian C: Menjodohkan Pasangan Takson</h3>
+          <p style="color: var(--text-muted); margin-bottom: 16px;">
+            Sentuh satu item di kolom kiri, lalu sentuh pasangannya di kolom kanan (bisa juga seret & lepaskan).
+          </p>
+
+          <div class="matching-container">
+            <div class="match-column" id="matchingLeftCol">
+              <!-- Item Kiri -->
+            </div>
+            <div class="match-column" id="matchingRightCol">
+              <!-- Item Kanan (Diacak) -->
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <button class="btn btn-secondary" id="btnResetMatching">
+              🔄 Ulangi Menjodohkan
+            </button>
+            <button class="btn btn-success" id="btnFinishSectionC">
+              Selesaikan Misi 2 & Lihat Ringkasan ➜
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Hasil Misi 2 -->
+        <div id="misi2SummaryBox" style="display: none; margin-top: 30px; background: var(--bg-surface-elevated); border: 2px solid var(--brand-amber); border-radius: var(--radius-md); padding: 24px;">
+          <h3 style="color: var(--brand-amber); font-size: 1.4rem; margin-bottom: 12px;">📊 Ringkasan Hasil Belajar Tim Kode</h3>
+          <p id="misi2ScoreText" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 14px;"></p>
+          <div id="misi2MistakesList" style="margin-bottom: 20px;"></div>
+          <button class="btn btn-primary btn-large" id="btnGoToDekode">
+            Lanjut ke Dekode (Penguatan) ➜
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 7: DEKODE (PENGUATAN)
+         ====================================================================== -->
+    <section class="page-section" id="page-7" aria-labelledby="titlePage7">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage7">🔍 Dekode (Penguatan Konsep)</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">
+          Pilih modul simulasi di bawah untuk memperdalam konsep yang masih menantang. Sistem merekomendasikan modul berdasarkan analisis soal di Misi 2.
+        </p>
+
+        <!-- Banner Rekomendasi Pintar -->
+        <div class="recommendation-banner" id="dekodeRecommendationBanner">
+          <span style="font-size: 2rem;">💡</span>
+          <div>
+            <div style="font-weight: 900; font-size: 1.1rem; color: var(--brand-amber);" id="recBannerTitle">
+              Rekomendasi Dekode Khusus Tim Kode:
+            </div>
+            <div id="recBannerDesc" style="font-size: 0.95rem;">
+              Menganalisis hasil pengerjaan Misi 2...
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi 3 Modul Dekode -->
+        <div class="modules-nav">
+          <button class="module-card-btn active" id="btnModul1" data-modul="1">
+            <span class="module-recommended-badge" id="badgeRec1" style="display:none;">Direkomendasikan</span>
+            <div style="font-size: 1.2rem; font-weight: 900; color: var(--brand-amber); margin-bottom: 6px;">Modul 1</div>
+            <div style="font-weight: 700;">Susun Urutan Takson</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Menyusun 7 tingkatan takson dari tertinggi ke terendah.</div>
+          </button>
+
+          <button class="module-card-btn" id="btnModul2" data-modul="2">
+            <span class="module-recommended-badge" id="badgeRec2" style="display:none;">Direkomendasikan</span>
+            <div style="font-size: 1.2rem; font-weight: 900; color: var(--brand-amber); margin-bottom: 6px;">Modul 2</div>
+            <div style="font-weight: 700;">Akhiran Takson</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Memasangkan akhiran -phyta, -opsida, -aceae pada tumbuhan.</div>
+          </button>
+
+          <button class="module-card-btn" id="btnModul3" data-modul="3">
+            <span class="module-recommended-badge" id="badgeRec3" style="display:none;">Direkomendasikan</span>
+            <div style="font-size: 1.2rem; font-weight: 900; color: var(--brand-amber); margin-bottom: 6px;">Modul 3</div>
+            <div style="font-weight: 700;">Nama Spesies</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Menentukan genus, nama spesifik, varietas, dan kultivar.</div>
+          </button>
+        </div>
+
+        <!-- Kontainer Interaktif Modul -->
+        <div id="dekodeModulContainer" style="background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 24px;">
+          <!-- Modul 1 -->
+          <div id="modulView1" class="modul-view">
+            <h3 style="color: var(--brand-amber); margin-bottom: 10px;">Modul 1: Susun Urutan Tingkatan Takson</h3>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">
+              Urutkan tingkatan takson berikut mulai dari <strong>tingkatan tertinggi</strong> (paling atas) hingga <strong>tingkatan terendah</strong> (paling bawah). Gunakan tombol panah ⬆️ dan ⬇️.
+            </p>
+            <div class="sortable-list" id="sortableTaksonList"></div>
+            <div style="display: flex; gap: 12px; margin-top: 18px;">
+              <button class="btn btn-primary" id="btnCheckOrderTakson">Periksa Urutan</button>
+              <button class="btn btn-secondary" id="btnResetOrderTakson">Acak Ulang</button>
+            </div>
+            <div id="feedbackModul1" class="feedback-message"></div>
+          </div>
+
+          <!-- Modul 2 -->
+          <div id="modulView2" class="modul-view" style="display: none;">
+            <h3 style="color: var(--brand-amber); margin-bottom: 10px;">Modul 2: Akhiran Takson Tumbuhan (Buku hlm. 147)</h3>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">
+              Pilihlah tingkatan takson yang sesuai untuk setiap akhiran khas pada tumbuhan:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 14px; max-width: 600px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-strong);">
+                <span style="font-size: 1.15rem; font-weight: 800; color: var(--brand-amber);">-phyta</span>
+                <select id="selectSuffixPhyta" class="text-input" style="width: 200px;">
+                  <option value="">-- Pilih Takson --</option>
+                  <option value="divisi">Divisi</option>
+                  <option value="kelas">Kelas</option>
+                  <option value="famili">Famili</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-strong);">
+                <span style="font-size: 1.15rem; font-weight: 800; color: var(--brand-amber);">-opsida</span>
+                <select id="selectSuffixOpsida" class="text-input" style="width: 200px;">
+                  <option value="">-- Pilih Takson --</option>
+                  <option value="divisi">Divisi</option>
+                  <option value="kelas">Kelas</option>
+                  <option value="famili">Famili</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-strong);">
+                <span style="font-size: 1.15rem; font-weight: 800; color: var(--brand-amber);">-aceae</span>
+                <select id="selectSuffixAceae" class="text-input" style="width: 200px;">
+                  <option value="">-- Pilih Takson --</option>
+                  <option value="divisi">Divisi</option>
+                  <option value="kelas">Kelas</option>
+                  <option value="famili">Famili</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 18px;">
+              <button class="btn btn-primary" id="btnCheckSuffixes">Periksa Jawaban</button>
+              <button class="btn btn-secondary" id="btnResetSuffixes">Ulangi</button>
+            </div>
+            <div id="feedbackModul2" class="feedback-message"></div>
+          </div>
+
+          <!-- Modul 3 -->
+          <div id="modulView3" class="modul-view" style="display: none;">
+            <h3 style="color: var(--brand-amber); margin-bottom: 10px;">Modul 3: Aturan Tata Nama Spesies, Varietas, & Kultivar</h3>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">
+              Perhatikan contoh nama ilmiah dari buku hlm. 148 berikut:
+            </p>
+
+            <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); margin-bottom: 16px;">
+              <p style="font-weight: 800; margin-bottom: 10px;">1. Pada nama spesies <i>Rosa sinensis</i>:</p>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div>
+                  Kata <strong><i>Rosa</i></strong> menunjukkan tingkatan:
+                  <select id="selectRosaGenus" class="text-input" style="width: 200px; margin-left: 10px; display: inline-block;">
+                    <option value="">-- Pilih --</option>
+                    <option value="genus">Genus</option>
+                    <option value="spesifik">Nama Spesifik</option>
+                    <option value="famili">Famili</option>
+                  </select>
+                </div>
+                <div>
+                  Kata <strong><i>sinensis</i></strong> menunjukkan:
+                  <select id="selectSinensisSpec" class="text-input" style="width: 200px; margin-left: 10px; display: inline-block;">
+                    <option value="">-- Pilih --</option>
+                    <option value="genus">Genus</option>
+                    <option value="spesifik">Nama Spesifik</option>
+                    <option value="ordo">Ordo</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); margin-bottom: 16px;">
+              <p style="font-weight: 800; margin-bottom: 10px;">2. Pilih penulisan varietas dan kultivar yang tepat sesuai buku:</p>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div>
+                  Contoh penulisan <strong>varietas</strong> jagung:
+                  <select id="selectVarietas" class="text-input" style="max-width: 320px; margin-left: 10px; display: inline-block;">
+                    <option value="">-- Pilih Penulisan --</option>
+                    <option value="benar">Zea mays var tunicata</option>
+                    <option value="salah1">Zea mays 'tunicata'</option>
+                    <option value="salah2">Zea mays tunicata</option>
+                  </select>
+                </div>
+                <div>
+                  Contoh penulisan <strong>kultivar</strong> jagung (bidang pertanian):
+                  <select id="selectKultivar" class="text-input" style="max-width: 320px; margin-left: 10px; display: inline-block;">
+                    <option value="">-- Pilih Penulisan --</option>
+                    <option value="salah1">Zea mays var tunicata</option>
+                    <option value="benar">Zea mays 'tunicata'</option>
+                    <option value="salah2">Zea mays kultivar</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 18px;">
+              <button class="btn btn-primary" id="btnCheckModul3">Periksa Modul 3</button>
+              <button class="btn btn-secondary" id="btnResetModul3">Ulangi</button>
+            </div>
+            <div id="feedbackModul3" class="feedback-message"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 8: MISI 3 (TERAPKAN TAKSON)
+         ====================================================================== -->
+    <section class="page-section" id="page-8" aria-labelledby="titlePage8">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage8">✍️ Misi 3: Terapkan Takson</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">Penerapan konsep secara mandiri pada lembar kerja peserta didik fisik.</p>
+
+        <div style="background: var(--brand-amber-light); border-left: 6px solid var(--brand-amber); padding: 22px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: 24px;">
+          <h3 style="color: var(--brand-amber); font-size: 1.3rem; margin-bottom: 8px;">
+            📌 Petunjuk Pengerjaan Individu:
+          </h3>
+          <p style="font-size: 1.15rem; font-weight: 700;">
+            “Kerjakan kegiatan <strong>Mengaplikasi</strong> di LKPD cetak secara individu.”
+          </p>
+        </div>
+
+        <!-- Kotak Catatan Guru -->
+        <div style="background: var(--bg-surface-elevated); border: 2px dashed var(--border-strong); border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px;">
+          <h4 style="color: var(--text-muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">
+            📝 Catatan Guru
+          </h4>
+          <p id="teacherNotesDisplay" style="font-size: 1.05rem; line-height: 1.6;">
+            <!-- Diisi dari CONFIG -->
+          </p>
+        </div>
+
+        <!-- Penghitung Waktu Pengerjaan (Timer Interaktif) -->
+        <div class="timer-card">
+          <div style="font-weight: 800; color: var(--text-muted); font-size: 0.95rem; text-transform: uppercase;">
+            ⏱️ Timer Pengerjaan LKPD
+          </div>
+          <div class="timer-display" id="timerDisplay">15:00</div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="btnTimerStart">Mulai</button>
+            <button class="btn btn-secondary" id="btnTimerPause">Jeda</button>
+            <button class="btn btn-secondary" id="btnTimerReset">Reset</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-success btn-large" id="btnDoneMission3">
+            Saya Sudah Selesai Mengerjakan LKPD ➜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 9: MISI 4 (REFLEKSI)
+         ====================================================================== -->
+    <section class="page-section" id="page-9" aria-labelledby="titlePage9">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage9">🌱 Misi 4: Refleksi Belajar</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">Renungkan proses belajarmu hari ini bersama Tim Kode.</p>
+
+        <div style="background: var(--brand-emerald-light); border-left: 6px solid var(--brand-emerald); padding: 20px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: 24px;">
+          <h3 style="color: var(--brand-emerald); font-size: 1.25rem; margin-bottom: 6px;">
+            📌 Petunjuk Refleksi Individu:
+          </h3>
+          <p style="font-size: 1.15rem; font-weight: 700;">
+            “Kerjakan kegiatan <strong>Merefleksi</strong> di LKPD cetak secara individu.”
+          </p>
+        </div>
+
+        <p style="margin-bottom: 16px; font-weight: 700; color: var(--text-muted);">
+          Pertanyaan panduan refleksi (tuliskan jawabanmu pada lembar LKPD cetak):
+        </p>
+
+        <div id="reflectionQuestionsContainer">
+          <!-- 3 Pertanyaan Refleksi diisi dari CONFIG -->
+        </div>
+
+        <div style="text-align: center; margin-top: 32px;">
+          <button class="btn btn-primary btn-large" id="btnProceedToProfile">
+            Lihat Profil Pengembang & Ringkasan Akhir ➜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 10: PROFIL PENGEMBANG
+         ====================================================================== -->
+    <section class="page-section" id="page-10" aria-labelledby="titlePage10">
+      <div class="card-panel">
+        <div class="wood-plaque-banner">
+          <span class="plaque-leaf">🌿</span>
+          <h2 class="page-title" id="titlePage10">👤 Profil Pengembang TAKSOKODE</h2>
+          <span class="plaque-leaf">🌿</span>
+        </div>
+        <p class="page-subtitle">Informasi pengembang media dan spesifikasi alat bantu pembelajaran.</p>
+
+        <div class="profile-card">
+          <div class="profile-avatar">
+            <!-- Avatar SVG Placeholder -->
+            <svg viewBox="0 0 24 24" style="width: 70px; height: 70px; fill: none; stroke: currentColor; stroke-width: 2;">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <div class="profile-info">
+            <h3 class="profile-name" id="devName">Nama Pengembang</h3>
+            <div class="profile-role" id="devRole">Guru IPA</div>
+            <div class="profile-school" id="devSchool">Satuan Pendidikan</div>
+            <p id="devAchievements" style="font-size: 0.95rem; line-height: 1.5; color: var(--text-main);"></p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--brand-amber); margin: 24px 0 10px; font-size: 1.25rem;">
+          🛠️ Tabel Tools yang Digunakan
+        </h3>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px;">
+          Seluruh arsitektur dibangun secara mandiri tanpa dependensi pustaka daring, siap digunakan secara luring (offline):
+        </p>
+
+        <table class="tools-table">
+          <thead>
+            <tr>
+              <th style="width: 32%;">Tools / Teknologi</th>
+              <th>Fungsi dalam TAKSOKODE</th>
+            </tr>
+          </thead>
+          <tbody id="devToolsTableBody">
+            <!-- Diisi dari CONFIG -->
+          </tbody>
+        </table>
+
+        <div style="margin-top: 36px; padding-top: 20px; border-top: 2px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <button class="btn btn-secondary" id="btnRestartApp">
+            🔄 Mulai Misi Baru (Reset Sesi)
+          </button>
+          <button class="btn btn-primary" id="btnBackToCover">
+            🏠 Kembali ke Halaman Utama
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         NAVIGASI BAWAH (SEBELUMNYA / SELANJUTNYA)
+         ====================================================================== -->
+    <nav class="bottom-nav" aria-label="Navigasi Halaman">
+      <button class="btn btn-secondary" id="btnPrevPage">
+        ⬅ Kembali
+      </button>
+      <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-muted);" id="navStatusLabel">
+        Halaman 1 dari 10
+      </div>
+      <button class="btn btn-primary" id="btnNextPage">
+        Lanjut ➡
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- ==========================================================================
+       MODAL: KARTU KODE (MISI 1)
+       ========================================================================== -->
+  <div class="modal-overlay" id="cardQuestionModal" role="dialog" aria-modal="true" aria-labelledby="modalCardTitle">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="btnCloseCardModal" aria-label="Tutup">×</button>
+      <div style="font-size: 0.9rem; font-weight: 800; color: var(--brand-amber); text-transform: uppercase;" id="modalCardSubtitle">
+        Kartu Kode #1
+      </div>
+      <h3 class="question-box" id="modalCardQuestion">
+        Pertanyaan kartu...
+      </h3>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <label for="inputCardAnswer" style="font-weight: 700; font-size: 0.95rem;">
+          Jawabanmu (satu kata):
+        </label>
+        <div style="display: flex; gap: 10px;">
+          <input type="text" id="inputCardAnswer" class="text-input" placeholder="Ketik satu kata..." autocomplete="off">
+          <button class="btn btn-primary" id="btnCheckCardAnswer">Periksa</button>
+        </div>
+      </div>
+
+      <div class="feedback-message" id="modalCardFeedback"></div>
+
+      <div id="modalCardSuccessBox" style="display: none; margin-top: 16px; background: var(--brand-emerald-light); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--brand-emerald); text-align: center;">
+        <div style="font-size: 1.1rem; font-weight: 800; color: var(--brand-emerald);">
+          🎉 Jawaban Benar! Digit Kode Kamu:
+        </div>
+        <div style="font-size: 2.8rem; font-weight: 900; color: var(--brand-emerald);" id="modalRevealedDigit">
+          0
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: LIHAT DIGIT YANG TERKUMPUL
+       ========================================================================== -->
+  <div class="modal-overlay" id="collectedDigitsModal" role="dialog" aria-modal="true" aria-labelledby="modalCollectedTitle">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="btnCloseCollectedModal" aria-label="Tutup">×</button>
+      <h3 style="color: var(--brand-amber); font-size: 1.4rem; margin-bottom: 8px;" id="modalCollectedTitle">
+        📋 Digit Kode yang Telah Terkumpul
+      </h3>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 18px;">
+        Berikut adalah digit kode yang berhasil dibuka oleh Tim Kode dari Misi 1:
+      </p>
+
+      <div id="collectedDigitsList" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;">
+        <!-- Diisi oleh JS -->
+      </div>
+
+      <button class="btn btn-primary" id="btnAutoFillLockDigits" style="width: 100%;">
+        ⚡ Salin Digit yang Ada ke Slot Gembok
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: MODE GURU (PIN UNLOCK)
+       ========================================================================== -->
+  <div class="modal-overlay" id="teacherModeModal" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="btnCloseTeacherModal" aria-label="Tutup">×</button>
+      <h3 style="color: var(--brand-amber); font-size: 1.4rem; margin-bottom: 6px;" id="teacherModalTitle">
+        🔑 Pengaturan Mode Guru
+      </h3>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px;">
+        Masukkan PIN Guru untuk membuka akses langsung ke semua halaman kapan pun dibutuhkan.
+      </p>
+
+      <div id="teacherPinEntryBox">
+        <label for="inputTeacherPin" style="font-weight: 700; font-size: 0.95rem;">PIN Guru:</label>
+        <div style="display: flex; gap: 10px; margin-top: 6px;">
+          <input type="password" id="inputTeacherPin" class="text-input" placeholder="Masukkan PIN" maxlength="10">
+          <button class="btn btn-primary" id="btnVerifyTeacherPin">Masuk</button>
+        </div>
+        <div class="feedback-message" id="teacherPinFeedback"></div>
+      </div>
+
+      <div id="teacherControlsBox" style="display: none; margin-top: 18px;">
+        <div style="background: var(--brand-emerald-light); padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--brand-emerald); color: var(--brand-emerald); font-weight: 800; margin-bottom: 14px;">
+          ✓ Mode Guru Aktif! Seluruh halaman dan gembok kini tidak terkunci.
+        </div>
+
+        <label style="font-weight: 800; display: block; margin-bottom: 8px;">Lompat Cepat ke Halaman:</label>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 18px;" id="teacherPageJumpButtons">
+          <!-- Tombol halaman diisi JS -->
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-secondary" id="btnForceUnlockPadlock">
+            🔓 Buka Paksa Gembok
+          </button>
+          <button class="btn btn-danger" id="btnTeacherResetProgress">
+            ⚠️ Reset Sesi Murid
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SCRIPT UTAMA & KONFIGURASI TAKSOKODE
+       ========================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * OBJEK KONFIGURASI UTAMA (CONFIG)
+     * Seluruh data teks, kunci jawaban, digit gembok, PIN guru, dan profil
+     * diletakkan di sini agar mudah disesuaikan tanpa merusak logika program.
+     * ========================================================================
+     */
+    const CONFIG = {
+      appName: "TAKSOKODE",
+      tagline: "Pecahkan kode, kuasai takson",
+      subtitle: "Media Pembelajaran Digital IPA Kelas VII, Bab 5 Klasifikasi Makhluk Hidup",
+      teacherPin: "1234", // PIN Mode Guru default
+      digitKartu: [4, 7, 1, 9, 2, 6, 3, 8, 5, 0], // 10 digit kunci gembok bawaan (Individu)
+      // Konfigurasi Preset Digit Kartu untuk Mode Individu dan Kelompok (2, 3, dan 4 Kelompok)
+      // Setiap kelompok memiliki permutasi digit unik agar kode yang dikumpulkan berbeda
+      groupDigitPresets: {
+        individu: [
+          [4, 7, 1, 9, 2, 6, 3, 8, 5, 0] // Mode Individu
+        ],
+        kelompok2: [
+          [4, 7, 1, 9, 2, 6, 3, 8, 5, 0], // Kelompok 1
+          [8, 2, 9, 3, 7, 1, 5, 0, 4, 6]  // Kelompok 2
+        ],
+        kelompok3: [
+          [4, 7, 1, 9, 2, 6, 3, 8, 5, 0], // Kelompok 1
+          [8, 2, 9, 3, 7, 1, 5, 0, 4, 6], // Kelompok 2
+          [3, 5, 0, 8, 4, 9, 2, 7, 6, 1]  // Kelompok 3
+        ],
+        kelompok4: [
+          [4, 7, 1, 9, 2, 6, 3, 8, 5, 0], // Kelompok 1
+          [8, 2, 9, 3, 7, 1, 5, 0, 4, 6], // Kelompok 2
+          [3, 5, 0, 8, 4, 9, 2, 7, 6, 1], // Kelompok 3
+          [9, 1, 6, 2, 8, 0, 4, 5, 3, 7]  // Kelompok 4
+        ]
+      },
+      appFooter: {
+        developerName: "Pengembang IPA Digital",
+        schoolName: "SMP Negeri Indonesia",
+        year: "2025/2026"
+      },
+      developerProfile: {
+        name: "Nama Lengkap & Gelar Pengembang, S.Pd., M.Pd.",
+        role: "Guru IPA Ahli Muda",
+        school: "SMP Negeri Indonesia",
+        achievements: "Pemenang Inovasi Pembelajaran Digital IPA, Pengembang Media Interaktif Sains Terbuka Berbasis Web.",
+        toolsTable: [
+          { tool: "HTML5 & CSS3 Murni", function: "Struktur semantik, tata letak responsif IFP & HP, serta animasi visual gembok dan kartu" },
+          { tool: "JavaScript Vanilla (ES6+)", function: "Logika gamifikasi kode, validasi gembok, drag-drop/tap-to-pair, dan analisis kesalahan" },
+          { tool: "Web Audio API (Synthesized)", function: "Efek audio klik, benar, salah, dan buka gembok secara luring tanpa berkas suara eksternal" },
+          { tool: "SVG Vektor Inline", function: "Ikon gembok, kunci, buku, pensil, dan visual resolusi tinggi bebas pikselasi di layar besar" },
+          { tool: "Web Storage API", function: "Penyimpanan otomatis progres Tim Kode secara lokal dan tangguh terhadap kegagalan peramban" }
+        ]
+      },
+      misi3TeacherNotes: "Catatan Guru: Pastikan setiap peserta didik telah menerima lembar LKPD cetak halaman Mengaplikasi. Amati proses kerja mandiri di meja masing-masing dan berikan pendampingan berjenjang jika terdapat peserta didik yang ragu dalam menuliskan nama spesies sesuai kaidah binomial nomenclature.",
+      reflectionQuestions: [
+        "Apa yang sudah kamu pahami tentang tingkatan takson dan tata nama binomial hari ini?",
+        "Bagian mana yang menurutmu masih sulit atau menantang dalam memecahkan kode dan memahami takson?",
+        "Apa rencana tindakan yang akan kamu lakukan agar semakin menguasai materi klasifikasi makhluk hidup ini?"
+      ],
+      // 10 Kartu Kode Misi 1 (Persis Buku hlm. 145-148)
+      cardsData: [
+        {
+          id: 1,
+          question: "Ilmu tentang klasifikasi makhluk hidup disebut ...",
+          answers: ["taksonomi"],
+          page: 145
+        },
+        {
+          id: 2,
+          question: "Hasil dari klasifikasi makhluk hidup adalah terbentuknya kelompok-kelompok makhluk hidup yang memiliki banyak persamaan disebut dengan ...",
+          answers: ["takson"],
+          page: 146
+        },
+        {
+          id: 3,
+          question: "Kingdom (bagi hewan) dan ... (bagi tumbuhan) merupakan tingkatan takson tertinggi.",
+          answers: ["regnum"],
+          page: 146
+        },
+        {
+          id: 4,
+          question: "Semakin tinggi tingkatan takson maka semakin ... anggota takson.",
+          answers: ["banyak"],
+          page: 146
+        },
+        {
+          id: 5,
+          question: "Khusus untuk divisi tumbuhan, nama divisi selalu menggunakan akhiran ...",
+          answers: ["phyta", "-phyta"],
+          page: 147
+        },
+        {
+          id: 6,
+          question: "Nama kelas pada tumbuhan diberi akhiran ...",
+          answers: ["opsida", "-opsida"],
+          page: 147
+        },
+        {
+          id: 7,
+          question: "Nama akhiran takson familia pada tumbuhan menggunakan akhiran ...",
+          answers: ["aceae", "-aceae"],
+          page: 147
+        },
+        {
+          id: 8,
+          question: "Suatu organisme dikatakan satu spesies dengan organisme lainnya jika dikawinkan dapat menghasilkan keturunan yang ...",
+          answers: ["fertil"],
+          page: "147-148"
+        },
+        {
+          id: 9,
+          question: "Tata nama penulisan spesies menggunakan aturan ... nomenclature.",
+          answers: ["binomial"],
+          page: 148
+        },
+        {
+          id: 10,
+          question: "Pada bidang pertanian, varietas disebut dengan ...",
+          answers: ["kultivar"],
+          page: 148
+        }
+      ],
+      // Soal Misi 2 Bagian A (Isian Singkat)
+      misi2SectionA: [
+        {
+          id: "A1",
+          question: "Urutan takson dari yang tertinggi: kingdom, filum, kelas, ordo, ..., genus, spesies. Tingkatan takson yang hilang adalah ...",
+          answers: ["famili", "familia"],
+          explanation: "Famili (atau familia) terletak di antara ordo dan genus."
+        },
+        {
+          id: "A2",
+          question: "Bryophyta, Pteridophyta, dan Spermatophyta termasuk tingkatan takson ...",
+          answers: ["divisi"],
+          explanation: "Akhiran -phyta menandakan tingkatan takson divisi pada tumbuhan."
+        },
+        {
+          id: "A3",
+          question: "Magnoliopsida dan Liliopsida berakhiran -opsida, sehingga keduanya termasuk tingkatan takson ...",
+          answers: ["kelas"],
+          explanation: "Akhiran -opsida adalah penanda khas untuk tingkatan kelas tumbuhan."
+        },
+        {
+          id: "A4",
+          question: "Penulisan nama spesies terdiri atas dua kata latin. Pada <i>Rosa sinensis</i>, kata pertama (<i>Rosa</i>) menunjukkan ...",
+          answers: ["genus"],
+          explanation: "Kata pertama pada tata nama binomial selalu menunjukkan nama genus dan diawali huruf kapital."
+        },
+        {
+          id: "A5",
+          question: "Pada organisme satu spesies yang masih ditemukan perbedaan ciri yang sangat jelas, sangat khusus, atau bervariasi, kelompok tersebut disebut ...",
+          answers: ["varietas"],
+          explanation: "Kelompok di bawah spesies dengan variasi khusus disebut varietas (atau kultivar dalam pertanian)."
+        }
+      ],
+      // Soal Misi 2 Bagian B (Benar atau Salah)
+      misi2SectionB: [
+        {
+          id: "B1",
+          statement: "Semakin rendah tingkatan takson, semakin sedikit anggota takson tetapi semakin banyak persamaan antaranggotanya.",
+          answer: true,
+          explanation: "Benar. Semakin ke bawah (menuju spesies), jumlah anggotanya semakin sedikit namun memiliki kemiripan/persamaan ciri yang jauh lebih banyak."
+        },
+        {
+          id: "B2",
+          statement: "Tingkatan famili lebih tinggi daripada ordo.",
+          answer: false,
+          explanation: "Salah (ordo lebih tinggi daripada famili. Urutannya: kelas -> ordo -> famili -> genus)."
+        },
+        {
+          id: "B3",
+          statement: "Penulisan nama spesies terdiri atas tiga kata latin.",
+          answer: false,
+          explanation: "Salah (nama spesies terdiri atas dua kata latin sesuai sistem binomial nomenclature)."
+        },
+        {
+          id: "B4",
+          statement: "Kata kedua pada nama spesies menunjukkan nama spesifiknya.",
+          answer: true,
+          explanation: "Benar. Kata kedua adalah penunjuk nama spesifik dan ditulis dengan huruf kecil."
+        },
+        {
+          id: "B5",
+          statement: "Pada bidang pertanian, varietas disebut kultivar dan penulisannya cukup diberi tanda petik, misalnya <i>Zea mays</i> 'tunicata'.",
+          answer: true,
+          explanation: "Benar. Pada kultivar pertanian, penulisannya menggunakan tanda petik tunggal setelah nama spesies."
+        }
+      ],
+      // Soal Misi 2 Bagian C (Menjodohkan)
+      misi2SectionC: [
+        { id: "C1", left: "<i>Rosa</i> (pada <i>Rosa sinensis</i>)", rightText: "Kata pertama, menunjukkan genus", matchKey: "a" },
+        { id: "C2", left: "<i>sinensis</i> (pada <i>Rosa sinensis</i>)", rightText: "Kata kedua, menunjukkan nama spesifik", matchKey: "b" },
+        { id: "C3", left: "<i>Rosa sinensis</i>", rightText: "Contoh penulisan nama spesies", matchKey: "c" },
+        { id: "C4", left: "<i>Zea mays</i> var <i>tunicata</i>", rightText: "Contoh penulisan varietas", matchKey: "d" },
+        { id: "C5", left: "<i>Zea mays</i> 'tunicata'", rightText: "Contoh penulisan kultivar", matchKey: "e" }
+      ]
+    };
+
+    /**
+     * ========================================================================
+     * STATE MANAGEMENT APLIKASI
+     * ========================================================================
+     */
+    const AppState = {
+      currentPage: 1,
+      totalPages: 10,
+      teamName: "Tim Kode",
+      playMode: "individu", // "individu" | "kelompok2" | "kelompok3" | "kelompok4"
+      activeGroupIndex: 0,
+      groupCardsSolved: {},
+      groupPadlockUnlocked: {},
+      cardsSolved: {}, // Fallback kompatibilitas
+      padlockUnlocked: false,
+      teacherModeActive: false,
+      misi2Errors: {}, // { "A1": count, "B2": count, ... }
+      misi2SectionCompleted: { A: false, B: false, C: false },
+      misi2UserAnswersA: {},
+      misi2UserAnswersB: {},
+      misi2UserPairsC: {},
+      timerSeconds: 15 * 60,
+      timerRunning: false,
+      timerInterval: null,
+
+      getActiveGroupKey() {
+        return `${this.playMode}_${this.activeGroupIndex}`;
+      },
+
+      getActiveGroupCount() {
+        if (this.playMode === "kelompok2") return 2;
+        if (this.playMode === "kelompok3") return 3;
+        if (this.playMode === "kelompok4") return 4;
+        return 1;
+      },
+
+      getActiveGroupName() {
+        if (this.playMode === "individu") {
+          return this.teamName || "Individu";
+        }
+        return `Kelompok ${this.activeGroupIndex + 1}`;
+      },
+
+      getActiveDigits() {
+        const presets = CONFIG.groupDigitPresets[this.playMode] || CONFIG.groupDigitPresets.individu;
+        return presets[this.activeGroupIndex] || presets[0] || CONFIG.digitKartu;
+      },
+
+      getActiveCardsSolved() {
+        const key = this.getActiveGroupKey();
+        if (!this.groupCardsSolved[key]) {
+          this.groupCardsSolved[key] = {};
+        }
+        return this.groupCardsSolved[key];
+      },
+
+      isCardSolved(cardId) {
+        return !!this.getActiveCardsSolved()[cardId];
+      },
+
+      setCardSolved(cardId) {
+        this.getActiveCardsSolved()[cardId] = true;
+        this.cardsSolved[cardId] = true;
+        this.save();
+      },
+
+      isPadlockUnlocked() {
+        return this.padlockUnlocked || !!this.groupPadlockUnlocked[this.getActiveGroupKey()];
+      },
+
+      setPadlockUnlocked() {
+        this.padlockUnlocked = true;
+        this.groupPadlockUnlocked[this.getActiveGroupKey()] = true;
+        this.save();
+      },
+
+      load() {
+        try {
+          const raw = localStorage.getItem("TAKSOKODE_STATE_V1");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            Object.assign(this, parsed);
+            // Migrasi / sinkronisasi jika data lama
+            if (!this.groupCardsSolved || Object.keys(this.groupCardsSolved).length === 0) {
+              this.groupCardsSolved = {
+                "individu_0": { ...this.cardsSolved }
+              };
+            }
+          }
+        } catch (e) {
+          console.warn("Storage tidak tersedia, menggunakan memori RAM.");
+        }
+      },
+
+      save() {
+        try {
+          const dump = {
+            currentPage: this.currentPage,
+            teamName: this.teamName,
+            playMode: this.playMode,
+            activeGroupIndex: this.activeGroupIndex,
+            groupCardsSolved: this.groupCardsSolved,
+            groupPadlockUnlocked: this.groupPadlockUnlocked,
+            cardsSolved: this.cardsSolved,
+            padlockUnlocked: this.padlockUnlocked,
+            misi2Errors: this.misi2Errors,
+            misi2SectionCompleted: this.misi2SectionCompleted,
+            misi2UserAnswersA: this.misi2UserAnswersA,
+            misi2UserAnswersB: this.misi2UserAnswersB,
+            misi2UserPairsC: this.misi2UserPairsC
+          };
+          localStorage.setItem("TAKSOKODE_STATE_V1", JSON.stringify(dump));
+        } catch (e) {}
+      },
+
+      reset() {
+        try {
+          localStorage.removeItem("TAKSOKODE_STATE_V1");
+        } catch (e) {}
+        this.currentPage = 1;
+        this.playMode = "individu";
+        this.activeGroupIndex = 0;
+        this.groupCardsSolved = {};
+        this.groupPadlockUnlocked = {};
+        this.cardsSolved = {};
+        this.padlockUnlocked = false;
+        this.teacherModeActive = false;
+        this.misi2Errors = {};
+        this.misi2SectionCompleted = { A: false, B: false, C: false };
+        this.misi2UserAnswersA = {};
+        this.misi2UserAnswersB = {};
+        this.misi2UserPairsC = {};
+      }
+    };
+
+    // Bersihkan spasi & normalisasi teks
+    function normalizeInput(str) {
+      if (!str) return "";
+      return str.toString().trim().toLowerCase().replace(/^[-\s]+/, "");
+    }
+
+    /**
+     * ========================================================================
+     * INISIALISASI TAMPILAN & DOM ELEMEN
+     * ========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      AppState.load();
+      initTheme();
+      initStaticContent();
+      renderModeSelector();
+      renderCardsGrid();
+      renderLockSlots();
+      renderMisi2();
+      renderDekodeModul1();
+      initEventListeners();
+      goToPage(AppState.currentPage);
+    });
+
+    // Inisialisasi Tema Gelap / Terang
+    function initTheme() {
+      const savedTheme = localStorage.getItem("TAKSOKODE_THEME");
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }
+
+    function toggleTheme() {
+      SoundEffects.playClick();
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("TAKSOKODE_THEME", next);
+      } catch (e) {}
+    }
+
+    // Inisialisasi Konten Statis dari CONFIG
+    function initStaticContent() {
+      // Cover Footer
+      document.getElementById("coverFooter").innerHTML = `
+        <p><strong>${CONFIG.appFooter.developerName}</strong> • ${CONFIG.appFooter.schoolName} (${CONFIG.appFooter.year})</p>
+      `;
+
+      // Header Team Pill & Input
+      if (AppState.teamName) {
+        document.getElementById("headerTeamPill").textContent = AppState.teamName;
+        document.getElementById("inputTeamName").value = AppState.teamName;
+      }
+
+      // Catatan Guru di Misi 3
+      document.getElementById("teacherNotesDisplay").textContent = CONFIG.misi3TeacherNotes;
+
+      // Pertanyaan Refleksi di Misi 4
+      const refContainer = document.getElementById("reflectionQuestionsContainer");
+      refContainer.innerHTML = "";
+      CONFIG.reflectionQuestions.forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "reflection-card";
+        div.innerHTML = `
+          <div class="reflection-number">Pertanyaan Refleksi #${idx + 1}</div>
+          <div class="reflection-text">“${q}”</div>
+        `;
+        refContainer.appendChild(div);
+      });
+
+      // Profil Pengembang di Halaman 10
+      document.getElementById("devName").textContent = CONFIG.developerProfile.name;
+      document.getElementById("devRole").textContent = CONFIG.developerProfile.role;
+      document.getElementById("devSchool").textContent = CONFIG.developerProfile.school;
+      document.getElementById("devAchievements").textContent = CONFIG.developerProfile.achievements;
+
+      // Tabel Tools
+      const toolsTbody = document.getElementById("devToolsTableBody");
+      toolsTbody.innerHTML = "";
+      CONFIG.developerProfile.toolsTable.forEach(row => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${row.tool}</strong></td>
+          <td>${row.function}</td>
+        `;
+        toolsTbody.appendChild(tr);
+      });
+
+      // Tombol Navigasi Lompat Guru
+      const teacherJumpContainer = document.getElementById("teacherPageJumpButtons");
+      teacherJumpContainer.innerHTML = "";
+      for (let i = 1; i <= AppState.totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.className = "btn btn-secondary";
+        btn.style.fontSize = "0.85rem";
+        btn.style.padding = "6px 10px";
+        btn.style.minHeight = "36px";
+        btn.style.minWidth = "auto";
+        btn.textContent = `Hlm ${i}`;
+        btn.addEventListener("click", () => {
+          goToPage(i);
+          document.getElementById("teacherModeModal").classList.remove("open");
+        });
+        teacherJumpContainer.appendChild(btn);
+      }
+    }
+
+    /**
+     * ========================================================================
+     * NAVIGASI HALAMAN (1 - 10)
+     * ========================================================================
+     */
+    function goToPage(pageNum) {
+      if (pageNum < 1 || pageNum > AppState.totalPages) return;
+
+      // Pemeriksaan Gembok: Halaman 6 ke atas terkunci jika gembok belum dibuka (kecuali mode guru aktif)
+      if (pageNum >= 6 && !AppState.padlockUnlocked && !AppState.teacherModeActive) {
+        SoundEffects.playError();
+        alert("🔒 Gembok Takson masih terkunci!\n\nSelesaikan Misi 1 dan buka Gembok Takson pada Halaman 5 terlebih dahulu untuk melanjutkan ke Misi 2.");
+        goToPage(5);
+        return;
+      }
+
+      AppState.currentPage = pageNum;
+      AppState.save();
+
+      // Sembunyikan semua halaman
+      document.querySelectorAll(".page-section").forEach(sec => {
+        sec.classList.remove("active");
+      });
+
+      // Tampilkan halaman aktif
+      const targetSec = document.getElementById(`page-${pageNum}`);
+      if (targetSec) {
+        targetSec.classList.add("active");
+      }
+
+      // Perbarui Progress Bar & Label
+      const percentage = (pageNum / AppState.totalPages) * 100;
+      document.getElementById("progressBarFill").style.width = `${percentage}%`;
+      document.getElementById("pageIndicatorText").textContent = `Halaman ${pageNum} / ${AppState.totalPages}`;
+      document.getElementById("navStatusLabel").textContent = `Halaman ${pageNum} dari ${AppState.totalPages}`;
+
+      // Status Tombol Navigasi Bawah
+      document.getElementById("btnPrevPage").disabled = (pageNum === 1);
+      document.getElementById("btnNextPage").disabled = (pageNum === AppState.totalPages);
+
+      // Jika menuju Dekode, hitung rekomendasi modul otomatis
+      if (pageNum === 7) {
+        evaluateDekodeRecommendation();
+      }
+
+      // Gulir ke atas
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * ========================================================================
+     * HALAMAN 4: LOGIKA MISI 1 (KUMPULKAN KODE) & MODE KELOMPOK
+     * ========================================================================
+     */
+    let activeCardModalId = null;
+
+    function renderModeSelector() {
+      const modeButtons = [
+        { id: "btnModeIndividu", mode: "individu" },
+        { id: "btnModeKelompok2", mode: "kelompok2" },
+        { id: "btnModeKelompok3", mode: "kelompok3" },
+        { id: "btnModeKelompok4", mode: "kelompok4" }
+      ];
+
+      modeButtons.forEach(b => {
+        const btn = document.getElementById(b.id);
+        if (!btn) return;
+        btn.classList.toggle("active", AppState.playMode === b.mode);
+        btn.onclick = () => {
+          if (AppState.playMode !== b.mode) {
+            SoundEffects.playClick();
+            AppState.playMode = b.mode;
+            AppState.activeGroupIndex = 0;
+            AppState.save();
+            renderModeSelector();
+            renderGroupTabs();
+            renderCardsGrid();
+            renderLockSlots();
+          }
+        };
+      });
+
+      renderGroupTabs();
+    }
+
+    function renderGroupTabs() {
+      const groupTabsContainer = document.getElementById("groupTabsContainer");
+      const groupTabsList = document.getElementById("groupTabsList");
+      const activeStatsLabel = document.getElementById("activeGroupStatsLabel");
+      const padlockIndicator = document.getElementById("padlockGroupIndicator");
+      const padlockGroupLabel = document.getElementById("padlockActiveGroupLabel");
+
+      if (AppState.playMode === "individu") {
+        if (groupTabsContainer) groupTabsContainer.style.display = "none";
+        if (activeStatsLabel) activeStatsLabel.textContent = AppState.teamName || "Individu";
+        if (padlockIndicator) padlockIndicator.style.display = "none";
+        return;
+      }
+
+      if (groupTabsContainer) groupTabsContainer.style.display = "block";
+      if (groupTabsList) groupTabsList.innerHTML = "";
+
+      const groupCount = AppState.getActiveGroupCount();
+
+      for (let i = 0; i < groupCount; i++) {
+        const groupKey = `${AppState.playMode}_${i}`;
+        const solvedMap = AppState.groupCardsSolved[groupKey] || {};
+        let solvedCount = 0;
+        CONFIG.cardsData.forEach(c => {
+          if (solvedMap[c.id]) solvedCount++;
+        });
+
+        const tabBtn = document.createElement("button");
+        tabBtn.className = `group-tab-btn ${AppState.activeGroupIndex === i ? "active" : ""}`;
+        tabBtn.innerHTML = `
+          <span>Kelompok ${i + 1}</span>
+          <span class="group-tab-badge">${solvedCount}/10</span>
+        `;
+
+        const groupIdx = i;
+        tabBtn.addEventListener("click", () => {
+          SoundEffects.playClick();
+          AppState.activeGroupIndex = groupIdx;
+          AppState.save();
+          renderGroupTabs();
+          renderCardsGrid();
+          renderLockSlots();
+        });
+
+        groupTabsList.appendChild(tabBtn);
+      }
+
+      const activeName = `Kelompok ${AppState.activeGroupIndex + 1}`;
+      if (activeStatsLabel) activeStatsLabel.textContent = activeName;
+      if (padlockIndicator) {
+        padlockIndicator.style.display = "block";
+        if (padlockGroupLabel) padlockGroupLabel.textContent = activeName;
+      }
+    }
+
+    function renderCardsGrid() {
+      const container = document.getElementById("cardsGridContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      let solvedCount = 0;
+
+      const activeDigits = AppState.getActiveDigits();
+      const activeSolvedMap = AppState.getActiveCardsSolved();
+
+      CONFIG.cardsData.forEach(card => {
+        const isSolved = !!activeSolvedMap[card.id];
+        if (isSolved) solvedCount++;
+
+        const cardBtn = document.createElement("button");
+        cardBtn.className = `code-card-btn ${isSolved ? "solved" : ""}`;
+        cardBtn.setAttribute("aria-label", `Kartu ${card.id}: ${isSolved ? "Terjawab" : "Terkunci"}`);
+
+        const digitVal = activeDigits[card.id - 1];
+
+        cardBtn.innerHTML = `
+          <div class="card-number-label">Kartu #${card.id}</div>
+          <div class="card-digit-display">${isSolved ? digitVal : "?"}</div>
+          <div class="card-status-badge">
+            ${isSolved ? "✓ Kode Terbuka" : "Terkunci"}
+          </div>
+        `;
+
+        cardBtn.addEventListener("click", () => {
+          SoundEffects.playClick();
+          openCardModal(card.id);
+        });
+
+        container.appendChild(cardBtn);
+      });
+
+      const countEl = document.getElementById("cardsSolvedCount");
+      if (countEl) countEl.textContent = solvedCount;
+
+      const activeStatsLabel = document.getElementById("activeGroupStatsLabel");
+      if (activeStatsLabel) activeStatsLabel.textContent = AppState.getActiveGroupName();
+    }
+
+    function openCardModal(cardId) {
+      activeCardModalId = cardId;
+      const card = CONFIG.cardsData.find(c => c.id === cardId);
+      if (!card) return;
+
+      const isSolved = AppState.isCardSolved(cardId);
+      const digitVal = AppState.getActiveDigits()[cardId - 1];
+
+      const groupPrefix = AppState.playMode === "individu" ? "" : `[${AppState.getActiveGroupName()}] `;
+      document.getElementById("modalCardSubtitle").textContent = `${groupPrefix}Kartu Kode #${card.id}`;
+      document.getElementById("modalCardQuestion").textContent = card.question;
+
+      const inputAnswer = document.getElementById("inputCardAnswer");
+      const btnCheck = document.getElementById("btnCheckCardAnswer");
+      const feedback = document.getElementById("modalCardFeedback");
+      const successBox = document.getElementById("modalCardSuccessBox");
+
+      feedback.style.display = "none";
+      feedback.textContent = "";
+
+      if (isSolved) {
+        inputAnswer.value = card.answers[0];
+        inputAnswer.disabled = true;
+        btnCheck.disabled = true;
+        successBox.style.display = "block";
+        document.getElementById("modalRevealedDigit").textContent = digitVal;
+      } else {
+        inputAnswer.value = "";
+        inputAnswer.disabled = false;
+        btnCheck.disabled = false;
+        successBox.style.display = "none";
+        setTimeout(() => inputAnswer.focus(), 100);
+      }
+
+      document.getElementById("cardQuestionModal").classList.add("open");
+    }
+
+    function checkActiveCardAnswer() {
+      if (!activeCardModalId) return;
+      const card = CONFIG.cardsData.find(c => c.id === activeCardModalId);
+      if (!card) return;
+
+      const inputAnswer = document.getElementById("inputCardAnswer");
+      const userText = normalizeInput(inputAnswer.value);
+      const feedback = document.getElementById("modalCardFeedback");
+      const successBox = document.getElementById("modalCardSuccessBox");
+
+      const isMatch = card.answers.some(ans => normalizeInput(ans) === userText);
+
+      if (isMatch) {
+        SoundEffects.playSuccess();
+        AppState.setCardSolved(card.id);
+
+        feedback.className = "feedback-message success";
+        feedback.textContent = `Jawaban Tepat! Kode untuk ${AppState.getActiveGroupName()} berhasil dipecahkan.`;
+        feedback.style.display = "block";
+
+        inputAnswer.disabled = true;
+        document.getElementById("btnCheckCardAnswer").disabled = true;
+
+        const digitVal = AppState.getActiveDigits()[card.id - 1];
+        document.getElementById("modalRevealedDigit").textContent = digitVal;
+        successBox.style.display = "block";
+
+        renderCardsGrid();
+        renderGroupTabs();
+      } else {
+        SoundEffects.playError();
+        feedback.className = "feedback-message error";
+        feedback.textContent = `Coba baca lagi bahan bacaan hlm. ${card.page}.`;
+        feedback.style.display = "block";
+      }
+    }
+
+    /**
+     * ========================================================================
+     * HALAMAN 5: LOGIKA GEMBOK TAKSON
+     * ========================================================================
+     */
+    function renderLockSlots() {
+      const container = document.getElementById("lockSlotsContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const padlockIndicator = document.getElementById("padlockGroupIndicator");
+      const padlockGroupLabel = document.getElementById("padlockActiveGroupLabel");
+      if (AppState.playMode === "individu") {
+        if (padlockIndicator) padlockIndicator.style.display = "none";
+      } else {
+        if (padlockIndicator) {
+          padlockIndicator.style.display = "block";
+          if (padlockGroupLabel) padlockGroupLabel.textContent = AppState.getActiveGroupName();
+        }
+      }
+
+      for (let i = 0; i < 10; i++) {
+        const slotDiv = document.createElement("div");
+        slotDiv.className = "lock-slot";
+
+        slotDiv.innerHTML = `
+          <span class="slot-label">K-${i + 1}</span>
+          <button class="slot-step-btn" data-step="1" data-index="${i}" aria-label="Tambah nilai digit ${i+1}">▲</button>
+          <input type="text" maxlength="1" class="slot-input" id="lockSlotInput_${i}" value="0" inputmode="numeric" pattern="[0-9]*" aria-label="Digit kartu ${i+1}">
+          <button class="slot-step-btn" data-step="-1" data-index="${i}" aria-label="Kurangi nilai digit ${i+1}">▼</button>
+        `;
+
+        container.appendChild(slotDiv);
+      }
+
+      // Event listener tombol stepper & input
+      container.querySelectorAll(".slot-step-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          SoundEffects.playClick();
+          const idx = parseInt(btn.getAttribute("data-index"), 10);
+          const step = parseInt(btn.getAttribute("data-step"), 10);
+          const input = document.getElementById(`lockSlotInput_${idx}`);
+          let cur = parseInt(input.value, 10);
+          if (isNaN(cur)) cur = 0;
+          cur = (cur + step + 10) % 10;
+          input.value = cur;
+        });
+      });
+
+      container.querySelectorAll(".slot-input").forEach((inp, idx) => {
+        inp.addEventListener("focus", () => inp.select());
+        inp.addEventListener("input", (e) => {
+          const val = inp.value.replace(/[^0-9]/g, "");
+          inp.value = val ? val[val.length - 1] : "0";
+          // Lompat ke slot berikutnya jika ada input
+          if (val && idx < 9) {
+            const nextInp = document.getElementById(`lockSlotInput_${idx + 1}`);
+            if (nextInp) nextInp.focus();
+          }
+        });
+      });
+
+      if (AppState.isPadlockUnlocked()) {
+        setPadlockVisualUnlocked();
+      } else {
+        const visual = document.getElementById("padlockVisual");
+        const msg = document.getElementById("lockStatusMessage");
+        const callout = document.getElementById("lockSuccessCallout");
+        if (visual) visual.classList.remove("unlocked");
+        if (msg) {
+          msg.textContent = `Gembok Takson Terkunci (${AppState.getActiveGroupName()})`;
+          msg.style.color = "var(--brand-amber)";
+        }
+        if (callout) callout.style.display = "none";
+      }
+    }
+
+    function checkPadlockCode() {
+      const enteredDigits = [];
+      for (let i = 0; i < 10; i++) {
+        const inp = document.getElementById(`lockSlotInput_${i}`);
+        const val = parseInt(inp ? inp.value : "0", 10);
+        enteredDigits.push(isNaN(val) ? 0 : val);
+      }
+
+      const activeDigits = AppState.getActiveDigits();
+      const isCorrect = enteredDigits.every((d, idx) => d === activeDigits[idx]);
+
+      const visual = document.getElementById("padlockVisual");
+      const msg = document.getElementById("lockStatusMessage");
+      const callout = document.getElementById("lockSuccessCallout");
+
+      if (isCorrect || AppState.teacherModeActive) {
+        SoundEffects.playUnlock();
+        AppState.setPadlockUnlocked();
+        setPadlockVisualUnlocked();
+      } else {
+        SoundEffects.playError();
+        visual.classList.remove("shake");
+        void visual.offsetWidth; // Reflow untuk memicu animasi
+        visual.classList.add("shake");
+        msg.textContent = `❌ Kode ${AppState.getActiveGroupName()} belum tepat! Periksa kembali digit kartu kelompokmu.`;
+        msg.style.color = "var(--brand-ruby)";
+      }
+    }
+
+    function setPadlockVisualUnlocked() {
+      const visual = document.getElementById("padlockVisual");
+      const msg = document.getElementById("lockStatusMessage");
+      const callout = document.getElementById("lockSuccessCallout");
+
+      visual.classList.remove("shake");
+      visual.classList.add("unlocked");
+      msg.textContent = `🔓 GEMBOK TAKSON TERBUKA (${AppState.getActiveGroupName()})!`;
+      msg.style.color = "var(--brand-emerald)";
+      callout.style.display = "block";
+    }
+
+    function showCollectedDigitsModal() {
+      const listContainer = document.getElementById("collectedDigitsList");
+      listContainer.innerHTML = "";
+
+      const activeDigits = AppState.getActiveDigits();
+      const modalTitle = document.getElementById("modalCollectedTitle");
+      if (modalTitle) {
+        modalTitle.textContent = `📋 Digit Terkumpul: ${AppState.getActiveGroupName()}`;
+      }
+
+      for (let i = 1; i <= 10; i++) {
+        const isSolved = AppState.isCardSolved(i);
+        const digit = activeDigits[i - 1];
+
+        const item = document.createElement("div");
+        item.style.padding = "10px 14px";
+        item.style.background = isSolved ? "var(--brand-emerald-light)" : "var(--bg-subtle)";
+        item.style.borderRadius = "var(--radius-sm)";
+        item.style.border = `1px solid ${isSolved ? "var(--brand-emerald)" : "var(--border-subtle)"}`;
+        item.style.display = "flex";
+        item.style.justifyContent = "space-between";
+        item.style.alignItems = "center";
+
+        item.innerHTML = `
+          <span style="font-weight: 700;">Kartu #${i}:</span>
+          <span style="font-weight: 900; font-size: 1.2rem; color: ${isSolved ? "var(--brand-emerald)" : "var(--text-muted)"}">
+            ${isSolved ? digit : "?"}
+          </span>
+        `;
+        listContainer.appendChild(item);
+      }
+
+      document.getElementById("collectedDigitsModal").classList.add("open");
+    }
+
+    function autofillCollectedDigits() {
+      SoundEffects.playSuccess();
+      const activeDigits = AppState.getActiveDigits();
+      for (let i = 0; i < 10; i++) {
+        const cardId = i + 1;
+        if (AppState.isCardSolved(cardId)) {
+          const inp = document.getElementById(`lockSlotInput_${i}`);
+          if (inp) {
+            inp.value = activeDigits[i];
+          }
+        }
+      }
+      document.getElementById("collectedDigitsModal").classList.remove("open");
+    }
+
+    function autofillCollectedDigits() {
+      SoundEffects.playSuccess();
+      for (let i = 0; i < 10; i++) {
+        const cardId = i + 1;
+        if (AppState.cardsSolved[cardId]) {
+          const inp = document.getElementById(`lockSlotInput_${i}`);
+          if (inp) {
+            inp.value = CONFIG.digitKartu[i];
+          }
+        }
+      }
+      document.getElementById("collectedDigitsModal").classList.remove("open");
+    }
+
+    /**
+     * ========================================================================
+     * HALAMAN 6: LOGIKA MISI 2 (PAHAMI TAKSON)
+     * ========================================================================
+     */
+    function renderMisi2() {
+      // Sub Bagian A (Isian Singkat)
+      const containerA = document.getElementById("containerSectionA");
+      containerA.innerHTML = "";
+
+      CONFIG.misi2SectionA.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "quiz-card";
+        card.id = `quizCard_${item.id}`;
+
+        const isAnswered = AppState.misi2UserAnswersA[item.id] !== undefined;
+
+        card.innerHTML = `
+          <div style="font-weight: 800; color: var(--brand-amber); margin-bottom: 6px;">Soal #${idx + 1}</div>
+          <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">${item.question}</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="text" class="text-input" id="inputA_${item.id}" style="max-width: 320px;" placeholder="Ketik jawaban..." ${isAnswered ? "disabled" : ""}>
+            <button class="btn btn-primary" id="btnCheckA_${item.id}" ${isAnswered ? "disabled" : ""}>Periksa</button>
+          </div>
+          <div class="feedback-message" id="feedbackA_${item.id}"></div>
+        `;
+
+        containerA.appendChild(card);
+
+        const inputEl = card.querySelector(`#inputA_${item.id}`);
+        const btnCheck = card.querySelector(`#btnCheckA_${item.id}`);
+        const feedbackEl = card.querySelector(`#feedbackA_${item.id}`);
+
+        if (isAnswered) {
+          inputEl.value = AppState.misi2UserAnswersA[item.id];
+          card.classList.add("answered");
+          feedbackEl.className = "feedback-message success";
+          feedbackEl.innerHTML = `✓ Terjawab. ${item.explanation}`;
+          feedbackEl.style.display = "block";
+        }
+
+        btnCheck.addEventListener("click", () => {
+          const userVal = normalizeInput(inputEl.value);
+          const isRight = item.answers.some(ans => normalizeInput(ans) === userVal);
+
+          if (isRight) {
+            SoundEffects.playSuccess();
+            card.classList.add("answered");
+            card.classList.remove("answered-wrong");
+            feedbackEl.className = "feedback-message success";
+            feedbackEl.innerHTML = `✓ Tepat Sekali! ${item.explanation}`;
+            feedbackEl.style.display = "block";
+            inputEl.disabled = true;
+            btnCheck.disabled = true;
+            AppState.misi2UserAnswersA[item.id] = inputEl.value;
+            AppState.save();
+          } else {
+            SoundEffects.playError();
+            card.classList.add("answered-wrong");
+            feedbackEl.className = "feedback-message error";
+            feedbackEl.innerHTML = `Jawaban belum tepat. Coba telaah kembali materi bab 5.`;
+            feedbackEl.style.display = "block";
+            AppState.misi2Errors[item.id] = (AppState.misi2Errors[item.id] || 0) + 1;
+            AppState.save();
+          }
+        });
+      });
+
+      // Sub Bagian B (Benar atau Salah)
+      const containerB = document.getElementById("containerSectionB");
+      containerB.innerHTML = "";
+
+      CONFIG.misi2SectionB.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "quiz-card";
+        card.id = `quizCard_${item.id}`;
+
+        const isAnswered = AppState.misi2UserAnswersB[item.id] !== undefined;
+
+        card.innerHTML = `
+          <div style="font-weight: 800; color: var(--brand-amber); margin-bottom: 6px;">Pernyataan #${idx + 1}</div>
+          <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">“${item.statement}”</div>
+          <div class="tf-options-group">
+            <button class="tf-btn" id="btnTrue_${item.id}" ${isAnswered ? "disabled" : ""}>BENAR</button>
+            <button class="tf-btn" id="btnFalse_${item.id}" ${isAnswered ? "disabled" : ""}>SALAH</button>
+          </div>
+          <div class="feedback-message" id="feedbackB_${item.id}"></div>
+        `;
+
+        containerB.appendChild(card);
+
+        const btnT = card.querySelector(`#btnTrue_${item.id}`);
+        const btnF = card.querySelector(`#btnFalse_${item.id}`);
+        const feedbackEl = card.querySelector(`#feedbackB_${item.id}`);
+
+        if (isAnswered) {
+          const userChoice = AppState.misi2UserAnswersB[item.id];
+          if (userChoice) btnT.classList.add("selected-true");
+          else btnF.classList.add("selected-false");
+          card.classList.add("answered");
+          feedbackEl.className = "feedback-message success";
+          feedbackEl.innerHTML = item.explanation;
+          feedbackEl.style.display = "block";
+        }
+
+        const handleChoice = (choiceBool) => {
+          btnT.disabled = true;
+          btnF.disabled = true;
+          if (choiceBool) btnT.classList.add("selected-true");
+          else btnF.classList.add("selected-false");
+
+          if (choiceBool === item.answer) {
+            SoundEffects.playSuccess();
+            card.classList.add("answered");
+            feedbackEl.className = "feedback-message success";
+            feedbackEl.innerHTML = `✓ Tepat! ${item.explanation}`;
+            AppState.misi2UserAnswersB[item.id] = choiceBool;
+            AppState.save();
+          } else {
+            SoundEffects.playError();
+            card.classList.add("answered-wrong");
+            feedbackEl.className = "feedback-message error";
+            feedbackEl.innerHTML = `Kurang tepat. ${item.explanation}`;
+            AppState.misi2Errors[item.id] = (AppState.misi2Errors[item.id] || 0) + 1;
+            AppState.misi2UserAnswersB[item.id] = choiceBool;
+            AppState.save();
+          }
+          feedbackEl.style.display = "block";
+        };
+
+        btnT.addEventListener("click", () => handleChoice(true));
+        btnF.addEventListener("click", () => handleChoice(false));
+      });
+
+      // Sub Bagian C (Menjodohkan)
+      renderMatchingSectionC();
+    }
+
+    let selectedLeftMatchId = null;
+    let selectedRightMatchKey = null;
+
+    function renderMatchingSectionC() {
+      const leftCol = document.getElementById("matchingLeftCol");
+      const rightCol = document.getElementById("matchingRightCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      // Acak kolom kanan
+      const shuffledRight = [...CONFIG.misi2SectionC].sort(() => Math.random() - 0.5);
+
+      CONFIG.misi2SectionC.forEach(item => {
+        const leftEl = document.createElement("div");
+        leftEl.className = "match-item";
+        leftEl.id = `matchLeft_${item.id}`;
+        leftEl.setAttribute("data-id", item.id);
+        leftEl.setAttribute("data-key", item.matchKey);
+
+        const isPaired = !!AppState.misi2UserPairsC[item.id];
+        if (isPaired) leftEl.classList.add("paired");
+        leftEl.setAttribute("draggable", !isPaired);
+
+        leftEl.innerHTML = `
+          <span>${item.left}</span>
+          ${isPaired ? `<span class="pair-tag">✓ Terpasang</span>` : `<span style="font-size: 0.85rem; color: var(--text-muted); opacity: 0.8;">⠿ Geser / Sentuh</span>`}
+        `;
+
+        // Tap-to-pair
+        leftEl.addEventListener("click", () => {
+          if (leftEl.classList.contains("paired")) return;
+          SoundEffects.playClick();
+          document.querySelectorAll("#matchingLeftCol .match-item").forEach(el => el.classList.remove("selected"));
+          leftEl.classList.add("selected");
+          selectedLeftMatchId = item.id;
+          tryPairItems();
+        });
+
+        // HTML5 Drag and Drop
+        leftEl.addEventListener("dragstart", (e) => {
+          if (leftEl.classList.contains("paired")) return;
+          e.dataTransfer.setData("text/plain", item.id);
+          selectedLeftMatchId = item.id;
+          leftEl.classList.add("selected");
+        });
+
+        leftEl.addEventListener("dragend", () => {
+          leftEl.classList.remove("selected");
+        });
+
+        leftCol.appendChild(leftEl);
+      });
+
+      shuffledRight.forEach(item => {
+        const rightEl = document.createElement("div");
+        rightEl.className = "match-item";
+        rightEl.id = `matchRight_${item.matchKey}`;
+        rightEl.setAttribute("data-key", item.matchKey);
+
+        const isPaired = Object.values(AppState.misi2UserPairsC).includes(item.matchKey);
+        if (isPaired) rightEl.classList.add("paired");
+
+        rightEl.innerHTML = `
+          <span>${item.rightText}</span>
+          ${isPaired ? `<span class="pair-tag">✓</span>` : ""}
+        `;
+
+        // Tap-to-pair
+        rightEl.addEventListener("click", () => {
+          if (rightEl.classList.contains("paired")) return;
+          SoundEffects.playClick();
+          document.querySelectorAll("#matchingRightCol .match-item").forEach(el => el.classList.remove("selected"));
+          rightEl.classList.add("selected");
+          selectedRightMatchKey = item.matchKey;
+          tryPairItems();
+        });
+
+        // HTML5 Drag and Drop dropzone
+        rightEl.addEventListener("dragover", (e) => {
+          if (!rightEl.classList.contains("paired")) {
+            e.preventDefault();
+            rightEl.classList.add("selected");
+          }
+        });
+
+        rightEl.addEventListener("dragleave", () => {
+          rightEl.classList.remove("selected");
+        });
+
+        rightEl.addEventListener("drop", (e) => {
+          e.preventDefault();
+          rightEl.classList.remove("selected");
+          const draggedId = e.dataTransfer.getData("text/plain");
+          if (draggedId && !rightEl.classList.contains("paired")) {
+            selectedLeftMatchId = draggedId;
+            selectedRightMatchKey = item.matchKey;
+            tryPairItems();
+          }
+        });
+
+        rightCol.appendChild(rightEl);
+      });
+    }
+
+    function tryPairItems() {
+      if (!selectedLeftMatchId || !selectedRightMatchKey) return;
+
+      const targetData = CONFIG.misi2SectionC.find(c => c.id === selectedLeftMatchId);
+      const isCorrect = (targetData && targetData.matchKey === selectedRightMatchKey);
+
+      const leftEl = document.getElementById(`matchLeft_${selectedLeftMatchId}`);
+      const rightEl = document.getElementById(`matchRight_${selectedRightMatchKey}`);
+
+      if (isCorrect) {
+        SoundEffects.playSuccess();
+        AppState.misi2UserPairsC[selectedLeftMatchId] = selectedRightMatchKey;
+        AppState.save();
+
+        leftEl.classList.remove("selected");
+        rightEl.classList.remove("selected");
+        leftEl.classList.add("paired");
+        rightEl.classList.add("paired");
+        leftEl.innerHTML = `<span>${targetData.left}</span><span class="pair-tag">✓ Terpasang</span>`;
+        rightEl.innerHTML = `<span>${targetData.rightText}</span><span class="pair-tag">✓</span>`;
+      } else {
+        SoundEffects.playError();
+        leftEl.classList.add("shake");
+        rightEl.classList.add("shake");
+        AppState.misi2Errors[selectedLeftMatchId] = (AppState.misi2Errors[selectedLeftMatchId] || 0) + 1;
+        AppState.save();
+        setTimeout(() => {
+          leftEl.classList.remove("shake", "selected");
+          rightEl.classList.remove("shake", "selected");
+        }, 500);
+      }
+
+      selectedLeftMatchId = null;
+      selectedRightMatchKey = null;
+    }
+
+    function switchMisi2SubTab(tabChar) {
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-section") === tabChar);
+      });
+      document.querySelectorAll(".sub-section-content").forEach(content => {
+        content.style.display = "none";
+      });
+      const target = document.getElementById(`subSection${tabChar}`);
+      if (target) target.style.display = "block";
+    }
+
+    function finishMisi2Summary() {
+      SoundEffects.playSuccess();
+      const summaryBox = document.getElementById("misi2SummaryBox");
+      const scoreText = document.getElementById("misi2ScoreText");
+      const listEl = document.getElementById("misi2MistakesList");
+
+      summaryBox.style.display = "block";
+      summaryBox.scrollIntoView({ behavior: "smooth" });
+
+      const errorKeys = Object.keys(AppState.misi2Errors).filter(k => AppState.misi2Errors[k] > 0);
+
+      if (errorKeys.length === 0) {
+        scoreText.textContent = "Luar biasa, Tim Kode! Seluruh soal dijawab dengan sempurna tanpa kesalahan.";
+        listEl.innerHTML = `
+          <div style="background: var(--brand-emerald-light); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--brand-emerald); color: var(--brand-emerald); font-weight: 700;">
+            🌟 Penguasaan konsep sangat matang! Kamu siap melanjutkan ke Dekode untuk pengayaan.
+          </div>
+        `;
+      } else {
+        scoreText.textContent = `Terdapat ${errorKeys.length} aspek materi yang sempat mengalami percobaan berulang:`;
+        let html = `<ul style="list-style-type: none; display: flex; flex-direction: column; gap: 8px;">`;
+        errorKeys.forEach(k => {
+          const count = AppState.misi2Errors[k];
+          html += `
+            <li style="background: var(--bg-surface); padding: 10px 14px; border-radius: var(--radius-sm); border-left: 4px solid var(--brand-amber);">
+              <strong>Soal ${k}:</strong> Mengalami kesalahan sebanyak <strong>${count} kali</strong> saat pengerjaan.
+            </li>
+          `;
+        });
+        html += `</ul>`;
+        listEl.innerHTML = html;
+      }
+    }
+
+    /**
+     * ========================================================================
+     * HALAMAN 7: LOGIKA DEKODE (PENGUATAN KONSEP)
+     * ========================================================================
+     */
+    function evaluateDekodeRecommendation() {
+      const err = AppState.misi2Errors;
+      let recModul = 1; // Default
+      let reason = "";
+
+      const orderErrors = (err["A1"] || 0) + (err["B1"] || 0) + (err["B2"] || 0);
+      const suffixErrors = (err["A2"] || 0) + (err["A3"] || 0);
+      const binomialErrors = (err["A4"] || 0) + (err["A5"] || 0) + (err["B3"] || 0) + (err["B4"] || 0) + (err["B5"] || 0) + (err["C1"] || 0) + (err["C2"] || 0) + (err["C3"] || 0) + (err["C4"] || 0) + (err["C5"] || 0);
+
+      if (suffixErrors > orderErrors && suffixErrors >= binomialErrors) {
+        recModul = 2;
+        reason = "Berdasarkan evaluasi Misi 2, tim kamu paling banyak menemui kesulitan pada akhiran nama takson tumbuhan (-phyta, -opsida, -aceae).";
+      } else if (binomialErrors > orderErrors && binomialErrors >= suffixErrors) {
+        recModul = 3;
+        reason = "Berdasarkan evaluasi Misi 2, tim kamu paling banyak menemui tantangan pada aturan penulisan nama spesies, varietas, dan kultivar.";
+      } else {
+        recModul = 1;
+        reason = "Berdasarkan evaluasi Misi 2, kami merekomendasikan simulasi urutan tingkatan takson untuk mengukuhkan hierarki taksonomi.";
+      }
+
+      document.getElementById("recBannerDesc").textContent = reason;
+      document.getElementById("badgeRec1").style.display = (recModul === 1) ? "block" : "none";
+      document.getElementById("badgeRec2").style.display = (recModul === 2) ? "block" : "none";
+      document.getElementById("badgeRec3").style.display = (recModul === 3) ? "block" : "none";
+
+      switchDekodeModul(recModul);
+    }
+
+    function switchDekodeModul(modulNum) {
+      document.querySelectorAll(".module-card-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-modul") == modulNum);
+      });
+      document.querySelectorAll(".modul-view").forEach(view => {
+        view.style.display = "none";
+      });
+      const target = document.getElementById(`modulView${modulNum}`);
+      if (target) target.style.display = "block";
+    }
+
+    // Modul 1: Susun Urutan Takson
+    const correctTaksonOrder = ["kingdom", "filum", "kelas", "ordo", "famili", "genus", "spesies"];
+    let currentTaksonOrder = [];
+
+    function renderDekodeModul1() {
+      const container = document.getElementById("sortableTaksonList");
+      container.innerHTML = "";
+
+      // Acak jika kosong
+      if (currentTaksonOrder.length === 0) {
+        currentTaksonOrder = [...correctTaksonOrder].sort(() => Math.random() - 0.5);
+      }
+
+      currentTaksonOrder.forEach((name, idx) => {
+        const item = document.createElement("div");
+        item.className = "sortable-item";
+        item.setAttribute("draggable", "true");
+        item.style.cursor = "grab";
+
+        item.innerHTML = `
+          <span><span style="opacity: 0.6; margin-right: 6px;">⠿</span>${idx + 1}. <strong style="text-transform: capitalize;">${name}</strong></span>
+          <div class="sort-controls">
+            <button class="sort-btn" data-dir="-1" data-idx="${idx}" title="Geser ke atas" aria-label="Geser ke atas">▲</button>
+            <button class="sort-btn" data-dir="1" data-idx="${idx}" title="Geser ke bawah" aria-label="Geser ke bawah">▼</button>
+          </div>
+        `;
+
+        // HTML5 drag and drop untuk urutan takson
+        item.addEventListener("dragstart", (e) => {
+          e.dataTransfer.setData("text/plain", idx);
+          item.style.opacity = "0.4";
+        });
+
+        item.addEventListener("dragend", () => {
+          item.style.opacity = "1";
+        });
+
+        item.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          item.style.borderColor = "var(--brand-amber)";
+        });
+
+        item.addEventListener("dragleave", () => {
+          item.style.borderColor = "";
+        });
+
+        item.addEventListener("drop", (e) => {
+          e.preventDefault();
+          item.style.borderColor = "";
+          const fromIdx = parseInt(e.dataTransfer.getData("text/plain"), 10);
+          if (!isNaN(fromIdx) && fromIdx !== idx) {
+            SoundEffects.playClick();
+            const moved = currentTaksonOrder.splice(fromIdx, 1)[0];
+            currentTaksonOrder.splice(idx, 0, moved);
+            renderDekodeModul1();
+          }
+        });
+
+        container.appendChild(item);
+      });
+
+      container.querySelectorAll(".sort-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundEffects.playClick();
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          const dir = parseInt(btn.getAttribute("data-dir"), 10);
+          const targetIdx = idx + dir;
+          if (targetIdx >= 0 && targetIdx < currentTaksonOrder.length) {
+            const temp = currentTaksonOrder[idx];
+            currentTaksonOrder[idx] = currentTaksonOrder[targetIdx];
+            currentTaksonOrder[targetIdx] = temp;
+            renderDekodeModul1();
+          }
+        });
+      });
+    }
+
+    function checkOrderTakson() {
+      const isCorrect = currentTaksonOrder.every((val, idx) => val === correctTaksonOrder[idx]);
+      const fb = document.getElementById("feedbackModul1");
+
+      if (isCorrect) {
+        SoundEffects.playSuccess();
+        fb.className = "feedback-message success";
+        fb.innerHTML = `✓ Urutan Tepat! Urutan takson dari tertinggi: <strong>kingdom, filum, kelas, ordo, famili, genus, spesies</strong>.`;
+      } else {
+        SoundEffects.playError();
+        fb.className = "feedback-message error";
+        fb.innerHTML = `Urutan belum tepat. Ingat: tingkatan tertinggi dimulai dari kingdom, lalu filum, kelas, ordo, famili, genus, dan terendah spesies.`;
+      }
+      fb.style.display = "block";
+    }
+
+    // Modul 2: Akhiran Takson Tumbuhan
+    function checkSuffixes() {
+      const sPhyta = document.getElementById("selectSuffixPhyta").value;
+      const sOpsida = document.getElementById("selectSuffixOpsida").value;
+      const sAceae = document.getElementById("selectSuffixAceae").value;
+      const fb = document.getElementById("feedbackModul2");
+
+      if (sPhyta === "divisi" && sOpsida === "kelas" && sAceae === "famili") {
+        SoundEffects.playSuccess();
+        fb.className = "feedback-message success";
+        fb.innerHTML = `✓ Sangat Tepat! Sesuai buku hlm. 147: akhiran <strong>-phyta</strong> untuk divisi, <strong>-opsida</strong> untuk kelas, dan <strong>-aceae</strong> untuk famili tumbuhan.`;
+      } else {
+        SoundEffects.playError();
+        fb.className = "feedback-message error";
+        fb.innerHTML = `Masih ada yang keliru. Rujuk kembali buku hlm. 147 untuk mencocokkan akhiran divisi, kelas, dan famili.`;
+      }
+      fb.style.display = "block";
+    }
+
+    // Modul 3: Nama Spesies
+    function checkModul3() {
+      const rGenus = document.getElementById("selectRosaGenus").value;
+      const sSpec = document.getElementById("selectSinensisSpec").value;
+      const vVar = document.getElementById("selectVarietas").value;
+      const kKul = document.getElementById("selectKultivar").value;
+      const fb = document.getElementById("feedbackModul3");
+
+      if (rGenus === "genus" && sSpec === "spesifik" && vVar === "benar" && kKul === "benar") {
+        SoundEffects.playSuccess();
+        fb.className = "feedback-message success";
+        fb.innerHTML = `✓ Luar Biasa! <i>Rosa</i> adalah genus, <i>sinensis</i> adalah nama spesifik. Varietas ditulis <i>Zea mays</i> var <i>tunicata</i> dan kultivar diberi tanda petik tunggal <i>Zea mays</i> 'tunicata' (buku hlm. 148).`;
+      } else {
+        SoundEffects.playError();
+        fb.className = "feedback-message error";
+        fb.innerHTML = `Periksa kembali: kata pertama nama latin adalah genus, kata kedua nama spesifik. Varietas disingkat 'var', kultivar menggunakan tanda petik tunggal.`;
+      }
+      fb.style.display = "block";
+    }
+
+    /**
+     * ========================================================================
+     * TIMER INTERAKTIF (MISI 3)
+     * ========================================================================
+     */
+    function updateTimerDisplay() {
+      const mins = Math.floor(AppState.timerSeconds / 60);
+      const secs = AppState.timerSeconds % 60;
+      document.getElementById("timerDisplay").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      SoundEffects.playClick();
+      if (AppState.timerRunning) return;
+      AppState.timerRunning = true;
+      AppState.timerInterval = setInterval(() => {
+        if (AppState.timerSeconds > 0) {
+          AppState.timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(AppState.timerInterval);
+          AppState.timerRunning = false;
+          SoundEffects.playSuccess();
+          alert("⏰ Waktu pengerjaan LKPD telah selesai!");
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      SoundEffects.playClick();
+      clearInterval(AppState.timerInterval);
+      AppState.timerRunning = false;
+    }
+
+    function resetTimer() {
+      SoundEffects.playClick();
+      pauseTimer();
+      AppState.timerSeconds = 15 * 60;
+      updateTimerDisplay();
+    }
+
+    /**
+     * ========================================================================
+     * EVENT LISTENERS UTAMA
+     * ========================================================================
+     */
+    function initEventListeners() {
+      // Navigasi Bawah
+      document.getElementById("btnPrevPage").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(AppState.currentPage - 1);
+      });
+
+      document.getElementById("btnNextPage").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(AppState.currentPage + 1);
+      });
+
+      // Cover Mulai Misi
+      document.getElementById("btnStartMission").addEventListener("click", () => {
+        SoundEffects.playClick();
+        const inputName = document.getElementById("inputTeamName").value.trim();
+        if (inputName) {
+          AppState.teamName = inputName;
+          document.getElementById("headerTeamPill").textContent = inputName;
+          AppState.save();
+        }
+        goToPage(2);
+      });
+
+      // Sinkronisasi realtime nama tim pada input cover
+      const teamInputEl = document.getElementById("inputTeamName");
+      if (teamInputEl) {
+        teamInputEl.addEventListener("input", (e) => {
+          const val = e.target.value.trim() || "Tim Kode";
+          AppState.teamName = val;
+          document.getElementById("headerTeamPill").textContent = val;
+          AppState.save();
+        });
+        teamInputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            document.getElementById("btnStartMission").click();
+          }
+        });
+      }
+
+      // Navigasi Cepat Antar Misi
+      document.getElementById("btnGoToPadlock").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(5);
+      });
+
+      document.getElementById("btnProceedToMission2").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(6);
+      });
+
+      document.getElementById("btnGoToDekode").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(7);
+      });
+
+      document.getElementById("btnDoneMission3").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(9);
+      });
+
+      document.getElementById("btnProceedToProfile").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(10);
+      });
+
+      document.getElementById("btnBackToCover").addEventListener("click", () => {
+        SoundEffects.playClick();
+        goToPage(1);
+      });
+
+      // Reset Aplikasi
+      document.getElementById("btnRestartApp").addEventListener("click", () => {
+        if (confirm("Mulai sesi baru? Seluruh progres pengerjaan kartu dan jawaban akan diatur ulang.")) {
+          AppState.reset();
+          location.reload();
+        }
+      });
+
+      // Tombol Header
+      document.getElementById("btnToggleTheme").addEventListener("click", toggleTheme);
+
+      document.getElementById("btnToggleSound").addEventListener("click", () => {
+        SoundEffects.muted = !SoundEffects.muted;
+        document.getElementById("soundIcon").textContent = SoundEffects.muted ? "🔇" : "🔊";
+      });
+
+      // Modal Kartu Kode
+      document.getElementById("btnCloseCardModal").addEventListener("click", () => {
+        document.getElementById("cardQuestionModal").classList.remove("open");
+      });
+
+      document.getElementById("btnCheckCardAnswer").addEventListener("click", checkActiveCardAnswer);
+      document.getElementById("inputCardAnswer").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkActiveCardAnswer();
+      });
+
+      // Gembok Takson
+      document.getElementById("btnUnlockPadlock").addEventListener("click", checkPadlockCode);
+      document.getElementById("btnShowCollectedDigits").addEventListener("click", showCollectedDigitsModal);
+      document.getElementById("btnCloseCollectedModal").addEventListener("click", () => {
+        document.getElementById("collectedDigitsModal").classList.remove("open");
+      });
+      document.getElementById("btnAutoFillLockDigits").addEventListener("click", autofillCollectedDigits);
+
+      // Sub-tabs Misi 2
+      document.getElementById("tabBtnSectionA").addEventListener("click", () => switchMisi2SubTab("A"));
+      document.getElementById("tabBtnSectionB").addEventListener("click", () => switchMisi2SubTab("B"));
+      document.getElementById("tabBtnSectionC").addEventListener("click", () => switchMisi2SubTab("C"));
+
+      document.getElementById("btnNextToSectionB").addEventListener("click", () => {
+        SoundEffects.playClick();
+        switchMisi2SubTab("B");
+      });
+
+      document.getElementById("btnNextToSectionC").addEventListener("click", () => {
+        SoundEffects.playClick();
+        switchMisi2SubTab("C");
+      });
+
+      document.getElementById("btnResetMatching").addEventListener("click", () => {
+        SoundEffects.playClick();
+        AppState.misi2UserPairsC = {};
+        AppState.save();
+        renderMatchingSectionC();
+      });
+
+      document.getElementById("btnFinishSectionC").addEventListener("click", finishMisi2Summary);
+
+      // Dekode Modul Navigasi
+      document.getElementById("btnModul1").addEventListener("click", () => switchDekodeModul(1));
+      document.getElementById("btnModul2").addEventListener("click", () => switchDekodeModul(2));
+      document.getElementById("btnModul3").addEventListener("click", () => switchDekodeModul(3));
+
+      document.getElementById("btnCheckOrderTakson").addEventListener("click", checkOrderTakson);
+      document.getElementById("btnResetOrderTakson").addEventListener("click", () => {
+        currentTaksonOrder = [...correctTaksonOrder].sort(() => Math.random() - 0.5);
+        renderDekodeModul1();
+        document.getElementById("feedbackModul1").style.display = "none";
+      });
+
+      document.getElementById("btnCheckSuffixes").addEventListener("click", checkSuffixes);
+      document.getElementById("btnResetSuffixes").addEventListener("click", () => {
+        document.getElementById("selectSuffixPhyta").value = "";
+        document.getElementById("selectSuffixOpsida").value = "";
+        document.getElementById("selectSuffixAceae").value = "";
+        document.getElementById("feedbackModul2").style.display = "none";
+      });
+
+      document.getElementById("btnCheckModul3").addEventListener("click", checkModul3);
+      document.getElementById("btnResetModul3").addEventListener("click", () => {
+        document.getElementById("selectRosaGenus").value = "";
+        document.getElementById("selectSinensisSpec").value = "";
+        document.getElementById("selectVarietas").value = "";
+        document.getElementById("selectKultivar").value = "";
+        document.getElementById("feedbackModul3").style.display = "none";
+      });
+
+      // Timer Kontrol
+      document.getElementById("btnTimerStart").addEventListener("click", startTimer);
+      document.getElementById("btnTimerPause").addEventListener("click", pauseTimer);
+      document.getElementById("btnTimerReset").addEventListener("click", resetTimer);
+
+      // Mode Guru
+      const teacherModal = document.getElementById("teacherModeModal");
+      document.getElementById("btnTeacherMode").addEventListener("click", () => {
+        SoundEffects.playClick();
+        teacherModal.classList.add("open");
+      });
+
+      document.getElementById("btnCloseTeacherModal").addEventListener("click", () => {
+        teacherModal.classList.remove("open");
+      });
+
+      document.getElementById("btnVerifyTeacherPin").addEventListener("click", verifyTeacherPin);
+      document.getElementById("inputTeacherPin").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verifyTeacherPin();
+      });
+
+      document.getElementById("btnForceUnlockPadlock").addEventListener("click", () => {
+        SoundEffects.playUnlock();
+        AppState.padlockUnlocked = true;
+        AppState.save();
+        setPadlockVisualUnlocked();
+        alert("Gembok Takson berhasil dibuka secara paksa melalui Mode Guru.");
+      });
+
+      document.getElementById("btnTeacherResetProgress").addEventListener("click", () => {
+        if (confirm("Reset seluruh data murid sekarang?")) {
+          AppState.reset();
+          location.reload();
+        }
+      });
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById("inputTeacherPin").value.trim();
+      const fb = document.getElementById("teacherPinFeedback");
+
+      if (pin === CONFIG.teacherPin) {
+        SoundEffects.playSuccess();
+        AppState.teacherModeActive = true;
+        document.getElementById("teacherPinEntryBox").style.display = "none";
+        document.getElementById("teacherControlsBox").style.display = "block";
+      } else {
+        SoundEffects.playError();
+        fb.className = "feedback-message error";
+        fb.textContent = "PIN Guru salah! Periksa kembali kode PIN di CONFIG.";
+        fb.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
