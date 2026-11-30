@@ -1625,6 +1625,909 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* ==========================================================================
+       15. MODE KELOMPOK LAYAR PENUH (SPLIT SCREEN & KEYBOARD KHUSUS TIAP KELOMPOK)
+       ========================================================================== */
+    .multi-group-fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 20, 15, 0.98);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #f8fafc;
+      font-family: var(--font-stack, system-ui, -apple-system, sans-serif);
+    }
+
+    .mg-top-bar {
+      flex-shrink: 0;
+      height: 62px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 2px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .mg-top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mg-logo-badge {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1e1b4b;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .mg-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .mg-mode-indicator {
+      background: #334155;
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #475569;
+      white-space: nowrap;
+    }
+
+    .mg-top-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mg-btn-sub {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .mg-btn-sub:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .mg-btn-sub.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+    }
+
+    .mg-top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mg-close-btn {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .mg-close-btn:hover {
+      background: #dc2626;
+      transform: scale(1.08);
+    }
+
+    .mg-columns-container {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      gap: 10px;
+      padding: 10px;
+      box-sizing: border-box;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .mg-columns-2 {
+      grid-template-columns: repeat(2, minmax(360px, 1fr));
+    }
+
+    .mg-columns-3 {
+      grid-template-columns: repeat(3, minmax(320px, 1fr));
+    }
+
+    .mg-columns-4 {
+      grid-template-columns: repeat(4, minmax(290px, 1fr));
+    }
+
+    .mg-group-column {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-height: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      border: 3px solid #64748b;
+      position: relative;
+      color: #1e293b;
+    }
+
+    [data-theme="dark"] .mg-group-column {
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+
+    /* THEME WARNA KELOMPOK 1-4 */
+    .mg-theme-1 {
+      border-color: #f59e0b;
+    }
+    .mg-theme-1 .mg-group-header {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+    }
+    .mg-theme-1 .mg-active-card-box {
+      border-left: 5px solid #f59e0b;
+    }
+    .mg-theme-1 .mg-card-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .mg-theme-1 .mg-key-check {
+      background: #d97706 !important;
+      color: #ffffff !important;
+      border-color: #b45309 !important;
+    }
+
+    .mg-theme-2 {
+      border-color: #10b981;
+    }
+    .mg-theme-2 .mg-group-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    }
+    .mg-theme-2 .mg-active-card-box {
+      border-left: 5px solid #10b981;
+    }
+    .mg-theme-2 .mg-card-badge {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .mg-theme-2 .mg-key-check {
+      background: #059669 !important;
+      color: #ffffff !important;
+      border-color: #047857 !important;
+    }
+
+    .mg-theme-3 {
+      border-color: #0ea5e9;
+    }
+    .mg-theme-3 .mg-group-header {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+    }
+    .mg-theme-3 .mg-active-card-box {
+      border-left: 5px solid #0ea5e9;
+    }
+    .mg-theme-3 .mg-card-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .mg-theme-3 .mg-key-check {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0369a1 !important;
+    }
+
+    .mg-theme-4 {
+      border-color: #8b5cf6;
+    }
+    .mg-theme-4 .mg-group-header {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+    }
+    .mg-theme-4 .mg-active-card-box {
+      border-left: 5px solid #8b5cf6;
+    }
+    .mg-theme-4 .mg-card-badge {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+    .mg-theme-4 .mg-key-check {
+      background: #7c3aed !important;
+      color: #ffffff !important;
+      border-color: #6d28d9 !important;
+    }
+
+    /* HEADER PER KELOMPOK */
+    .mg-group-header {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mg-group-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mg-group-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .mg-group-progress-badge {
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .mg-progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mg-progress-bar-fill {
+      height: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* BODY SCROLL INDEPENDEN TANPA MENGGANGGU LAYAR KELOMPOK LAIN */
+    .mg-group-scroll-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mg-group-scroll-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .mg-group-scroll-body::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    .mg-group-scroll-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* CARD PICKER GRID */
+    .mg-card-nav-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .mg-card-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mg-card-nav-btn {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 2px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    [data-theme="dark"] .mg-card-nav-btn {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+
+    .mg-card-nav-btn:hover {
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    .mg-card-nav-btn.active {
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
+      background: #eff6ff !important;
+    }
+    [data-theme="dark"] .mg-card-nav-btn.active {
+      background: #1e3a8a !important;
+    }
+
+    .mg-card-nav-btn.solved {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+    }
+    [data-theme="dark"] .mg-card-nav-btn.solved {
+      background: #064e3b !important;
+      border-color: #059669 !important;
+    }
+
+    .mg-nav-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .mg-card-nav-btn.solved .mg-nav-num {
+      color: #059669;
+    }
+    [data-theme="dark"] .mg-card-nav-btn.solved .mg-nav-num {
+      color: #6ee7b7;
+    }
+
+    .mg-nav-val {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    [data-theme="dark"] .mg-nav-val {
+      color: #f8fafc;
+    }
+    .mg-card-nav-btn.solved .mg-nav-val {
+      color: #047857;
+    }
+    [data-theme="dark"] .mg-card-nav-btn.solved .mg-nav-val {
+      color: #a7f3d0;
+    }
+
+    /* ACTIVE CARD BOX */
+    .mg-active-card-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    [data-theme="dark"] .mg-active-card-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .mg-card-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mg-card-badge {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .mg-page-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .mg-question-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+    [data-theme="dark"] .mg-question-text {
+      color: #f1f5f9;
+    }
+
+    /* CUSTOM VIRTUAL INPUT (NO NATIVE KEYBOARD) */
+    .mg-virtual-input-display {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      min-height: 42px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #0f172a;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    [data-theme="dark"] .mg-virtual-input-display {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .mg-placeholder {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: normal;
+    }
+
+    .mg-blinking-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: #2563eb;
+      font-weight: 900;
+      animation: mgCursorBlink 1s infinite;
+    }
+
+    @keyframes mgCursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .mg-input-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .mg-action-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .mg-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mg-btn-clear {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+    [data-theme="dark"] .mg-btn-clear {
+      background: #1e293b;
+      color: #94a3b8;
+      border-color: #475569;
+    }
+
+    .mg-btn-backspace {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .mg-btn-check {
+      background: #059669;
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .mg-feedback-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      animation: modalFadeIn 0.2s ease;
+    }
+    .mg-feedback-box.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #10b981;
+    }
+    .mg-feedback-box.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #ef4444;
+    }
+
+    /* SOLVED CALLOUT */
+    .mg-solved-callout {
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    [data-theme="dark"] .mg-solved-callout {
+      background: #064e3b;
+    }
+
+    .mg-solved-check {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #059669;
+    }
+    [data-theme="dark"] .mg-solved-check {
+      color: #34d399;
+    }
+
+    .mg-solved-ans {
+      font-size: 0.9rem;
+      color: #065f46;
+    }
+    [data-theme="dark"] .mg-solved-ans {
+      color: #a7f3d0;
+    }
+
+    .mg-solved-digit-banner {
+      background: #ffffff;
+      border: 2px dashed #059669;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+    [data-theme="dark"] .mg-solved-digit-banner {
+      background: #0f172a;
+    }
+
+    .mg-revealed-digit {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #059669;
+    }
+    [data-theme="dark"] .mg-revealed-digit {
+      color: #34d399;
+    }
+
+    .mg-next-unsolved-btn {
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .mg-next-unsolved-btn:hover {
+      background: #047857;
+    }
+
+    /* VIRTUAL KEYBOARD DOCKED TIAP KELOMPOK */
+    .mg-group-keyboard-container {
+      flex-shrink: 0;
+      background: #f1f5f9;
+      border-top: 2px solid #e2e8f0;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    [data-theme="dark"] .mg-group-keyboard-container {
+      background: #0f172a;
+      border-top-color: #334155;
+    }
+
+    .mg-kb-row {
+      display: flex;
+      gap: 3px;
+      justify-content: center;
+    }
+
+    .mg-key {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: 0 2px 0 #94a3b8;
+      transition: all 0.08s ease;
+    }
+    [data-theme="dark"] .mg-key {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #475569;
+      box-shadow: 0 2px 0 #0f172a;
+    }
+
+    .mg-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 transparent;
+      background: #e2e8f0;
+    }
+    [data-theme="dark"] .mg-key:active {
+      background: #334155;
+    }
+
+    .mg-key-dash {
+      flex: 1.2;
+    }
+
+    .mg-key-backspace {
+      flex: 2;
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+      box-shadow: 0 2px 0 #f87171;
+      font-size: 0.85rem;
+    }
+    [data-theme="dark"] .mg-key-backspace {
+      background: #451010;
+      color: #fca5a5;
+      border-color: #7f1d1d;
+      box-shadow: 0 2px 0 #3b0707;
+    }
+
+    .mg-key-space {
+      flex: 3.5;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .mg-key-check {
+      flex: 2.5;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       16. SUARA PENGANTAR MISI ALA COC (CLASH OF CHAMPIONS)
+       ========================================================================== */
+    .coc-narrator-banner {
+      position: fixed;
+      bottom: 85px;
+      right: 20px;
+      max-width: 480px;
+      width: calc(100vw - 40px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(245, 158, 11, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: cocSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      color: #f8fafc;
+    }
+
+    @keyframes cocSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .coc-narrator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .coc-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .coc-badge {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1e1b4b;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Equalizer Animasi */
+    .coc-equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .coc-eq-bar {
+      width: 3px;
+      background: #38bdf8;
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.1s;
+    }
+
+    .coc-narrator-banner.speaking .coc-eq-bar:nth-child(1) {
+      animation: cocEq 0.6s infinite ease-in-out;
+    }
+    .coc-narrator-banner.speaking .coc-eq-bar:nth-child(2) {
+      animation: cocEq 0.4s infinite ease-in-out 0.15s;
+    }
+    .coc-narrator-banner.speaking .coc-eq-bar:nth-child(3) {
+      animation: cocEq 0.7s infinite ease-in-out 0.3s;
+    }
+    .coc-narrator-banner.speaking .coc-eq-bar:nth-child(4) {
+      animation: cocEq 0.5s infinite ease-in-out 0.08s;
+    }
+
+    @keyframes cocEq {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    .coc-close-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.15s;
+    }
+
+    .coc-close-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .coc-narrator-body {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      font-style: italic;
+      max-height: 80px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .coc-narrator-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 8px;
+    }
+
+    .coc-ctrl-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .coc-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .coc-ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Tombol Narasi COC pada Banner Plakat Kayu Halaman */
+    .btn-coc-narrator-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #fbbf24;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 10px rgba(245, 158, 11, 0.2);
+      transition: all 0.2s ease;
+      margin: 8px auto 14px;
+    }
+
+    .btn-coc-narrator-plaque:hover {
+      transform: scale(1.04);
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1e1b4b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+    }
+
+    .btn-coc-narrator-plaque:active {
+      transform: scale(0.97);
+    }
   </style>
 </head>
 <body>
@@ -1725,6 +2628,68 @@
           osc.start(now);
           osc.stop(now + 0.6);
         } catch (e) {}
+      },
+      playCocStinger() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+
+          // 1. Cinematic Low Bass Impact (Sub-boom 140Hz -> 35Hz)
+          const subOsc = this.ctx.createOscillator();
+          const subGain = this.ctx.createGain();
+          subOsc.type = "sine";
+          subOsc.frequency.setValueAtTime(140, now);
+          subOsc.frequency.exponentialRampToValueAtTime(35, now + 0.6);
+          subGain.gain.setValueAtTime(0.3, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+          subOsc.connect(subGain);
+          subGain.connect(this.ctx.destination);
+          subOsc.start(now);
+          subOsc.stop(now + 0.7);
+
+          // 2. Brass / Synth Horn Power Tension Stinger (D-minor Tension Chord)
+          const chordFreqs = [146.83, 220.0, 293.66, 369.99]; // D3, A3, D4, F#4
+          chordFreqs.forEach((freq) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const filter = this.ctx.createBiquadFilter();
+
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now + 0.05);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.01, now + 0.4);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(800, now + 0.05);
+            filter.frequency.exponentialRampToValueAtTime(2600, now + 0.16);
+            filter.frequency.exponentialRampToValueAtTime(600, now + 0.8);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now + 0.05);
+            osc.stop(now + 0.8);
+          });
+
+          // 3. High Attention Shimmer
+          const bellOsc = this.ctx.createOscillator();
+          const bellGain = this.ctx.createGain();
+          bellOsc.type = "triangle";
+          bellOsc.frequency.setValueAtTime(1174.66, now + 0.08); // D6
+          bellOsc.frequency.exponentialRampToValueAtTime(1760.0, now + 0.25); // A6
+          bellGain.gain.setValueAtTime(0.12, now + 0.08);
+          bellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          bellOsc.connect(bellGain);
+          bellGain.connect(this.ctx.destination);
+          bellOsc.start(now + 0.08);
+          bellOsc.stop(now + 0.6);
+        } catch (e) {}
       }
     };
   </script>
@@ -1750,6 +2715,11 @@
         <!-- Tombol Efek Suara -->
         <button class="icon-btn" id="btnToggleSound" title="Aktifkan/Matikan Suara" aria-label="Pengaturan Suara">
           <span id="soundIcon">🔊</span>
+        </button>
+
+        <!-- Tombol Suara Pengantar Misi COC -->
+        <button class="icon-btn" id="btnToggleCocVoice" title="Pengantar Suara Misi (COC): Aktif/Mati" aria-label="Suara Pengantar COC">
+          <span id="cocVoiceIcon">🎙️</span>
         </button>
 
         <!-- Tombol Mode Gelap/Terang -->
@@ -1794,6 +2764,13 @@
           <button class="cover-btn-overlay" id="btnStartMission" title="Mulai Misi Sekarang!" aria-label="Mulai Misi Sekarang">
             <span class="sr-only">Mulai Misi Sekarang</span>
             <span class="cover-btn-pulse-ring"></span>
+          </button>
+        </div>
+
+        <!-- Tombol Narasi Suara Pengantar Cover -->
+        <div style="text-align: center; margin-top: 10px;">
+          <button type="button" class="btn-coc-narrator-plaque" onclick="CocNarrator.userInteracted = true; CocNarrator.play(1);" title="Dengarkan Suara Pengantar TAKSOKODE ala COC">
+            🎙️ Dengarkan Pengantar Misi (Ala COC)
           </button>
         </div>
 
@@ -1952,6 +2929,11 @@
               <button class="mode-pill-btn" id="btnModeKelompok4" data-mode="kelompok4">👥 4 Kelompok</button>
             </div>
           </div>
+
+          <!-- TOMBOL BUKA LAYAR PENUH MULTI-KELOMPOK -->
+          <button class="btn btn-primary" id="btnOpenMultiGroupFullscreen" style="display: none; width: 100%; margin-top: 8px; font-size: 1rem; font-weight: 800; background: linear-gradient(135deg, #059669 0%, #047857 100%); justify-content: center; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);">
+            🖥️ Buka Layar Penuh Multi-Kelompok (Split Screen & Keyboard Mandiri)
+          </button>
 
           <!-- TAB KELOMPOK (Muncul saat mode kelompok aktif) -->
           <div id="groupTabsContainer" style="display: none; border-top: 1px dashed #d97706; padding-top: 12px; margin-top: 8px;">
@@ -2576,6 +3558,79 @@
   </div>
 
   <!-- ==========================================================================
+       MODAL / OVERLAY: MODE KELOMPOK LAYAR PENUH (SPLIT SCREEN & KEYBOARD MANDIRI)
+       ========================================================================== -->
+  <div class="multi-group-fullscreen-overlay" id="multiGroupFullscreenOverlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Layar Penuh Mode Kelompok">
+    <!-- BAR NAVIGASI ATAS -->
+    <header class="mg-top-bar">
+      <div class="mg-top-left">
+        <span class="mg-logo-badge">🃏 KARTU KODE</span>
+        <h2 class="mg-title">Misi 1: Layar Penuh Kelompok</h2>
+        <span class="mg-mode-indicator" id="mgCurrentModeBadge">👥 2 Kelompok</span>
+      </div>
+      <div class="mg-top-center">
+        <span style="font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-right: 4px;">Bagi Layar:</span>
+        <button type="button" class="mg-btn-sub" id="mgBtnMode2" data-mode="kelompok2">👥 2 Layar</button>
+        <button type="button" class="mg-btn-sub" id="mgBtnMode3" data-mode="kelompok3">👥 3 Layar</button>
+        <button type="button" class="mg-btn-sub" id="mgBtnMode4" data-mode="kelompok4">👥 4 Layar</button>
+      </div>
+      <div class="mg-top-right">
+        <button type="button" class="btn-coc-narrator-plaque" id="mgBtnCocVoice" style="margin: 0; padding: 5px 12px; font-size: 0.82rem;" title="Dengarkan Pengantar Misi 1 (COC)">
+          🎙️ Narasi Misi
+        </button>
+        <button type="button" class="btn btn-secondary" id="mgBtnToggleBrowserFs" style="padding: 6px 12px; font-size: 0.85rem;" title="Toggle Mode Layar Penuh Peramban">
+          ⛶ Layar Penuh
+        </button>
+        <button type="button" class="btn btn-primary" id="mgBtnGoToPadlock" style="padding: 6px 14px; font-size: 0.85rem; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+          Menuju Gembok ➜
+        </button>
+        <button type="button" class="mg-close-btn" id="mgBtnClose" title="Tutup Layar Penuh & Kembali ke Menu Utama" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+    </header>
+
+    <!-- WADAH KOLOM SPLIT SCREEN TIAP KELOMPOK -->
+    <div class="mg-columns-container" id="mgColumnsContainer">
+      <!-- Diisi secara dinamis oleh JavaScript berdasarkan jumlah kelompok yang dipilih -->
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       BANNER SUARA PENGANTAR MISI ALA COC (CLASH OF CHAMPIONS)
+       ========================================================================== -->
+  <div class="coc-narrator-banner" id="cocNarratorBanner" style="display: none;" role="region" aria-live="polite" aria-label="Pengumuman Misi COC">
+    <div class="coc-narrator-header">
+      <div class="coc-badge-group">
+        <span class="coc-badge">🏆 PENGUMUMAN RESMI</span>
+        <div class="coc-equalizer" id="cocEqualizer" aria-hidden="true">
+          <span class="coc-eq-bar"></span>
+          <span class="coc-eq-bar"></span>
+          <span class="coc-eq-bar"></span>
+          <span class="coc-eq-bar"></span>
+        </div>
+      </div>
+      <button class="coc-close-btn" id="btnCocCloseBanner" title="Tutup Pengumuman" aria-label="Tutup">×</button>
+    </div>
+    <div class="coc-narrator-body" id="cocNarratorTranscript">
+      "Perhatian para champions! Misi kalian dimulai sekarang..."
+    </div>
+    <div class="coc-narrator-controls">
+      <div style="font-size: 0.78rem; color: #94a3b8; font-weight: 700;">
+        <span id="cocVoiceStatusLabel">🎙️ Pengantar Misi COC</span>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button type="button" class="coc-ctrl-btn" id="btnCocReplay" title="Putar Ulang Pengantar">
+          🔁 Putar Ulang
+        </button>
+        <button type="button" class="coc-ctrl-btn" id="btnCocStop" title="Hentikan Suara">
+          ⏹️ Hentikan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        SCRIPT UTAMA & KONFIGURASI TAKSOKODE
        ========================================================================== -->
   <script>
@@ -2843,6 +3898,29 @@
         this.save();
       },
 
+      getGroupDigits(groupIndex) {
+        const presets = CONFIG.groupDigitPresets[this.playMode] || CONFIG.groupDigitPresets.individu;
+        return presets[groupIndex] || presets[0] || CONFIG.digitKartu;
+      },
+
+      getGroupCardsSolved(groupIndex) {
+        const key = `${this.playMode}_${groupIndex}`;
+        if (!this.groupCardsSolved[key]) {
+          this.groupCardsSolved[key] = {};
+        }
+        return this.groupCardsSolved[key];
+      },
+
+      isGroupCardSolved(groupIndex, cardId) {
+        return !!this.getGroupCardsSolved(groupIndex)[cardId];
+      },
+
+      setGroupCardSolved(groupIndex, cardId) {
+        this.getGroupCardsSolved(groupIndex)[cardId] = true;
+        this.cardsSolved[cardId] = true;
+        this.save();
+      },
+
       isPadlockUnlocked() {
         return this.padlockUnlocked || !!this.groupPadlockUnlocked[this.getActiveGroupKey()];
       },
@@ -2933,6 +4011,9 @@
       renderMisi2();
       renderDekodeModul1();
       initEventListeners();
+      if (typeof CocNarrator !== "undefined") {
+        CocNarrator.init();
+      }
       goToPage(AppState.currentPage);
     });
 
@@ -3024,6 +4105,195 @@
 
     /**
      * ========================================================================
+     * PENGANTAR SUARA MISI ALA COC (CLASH OF CHAMPIONS)
+     * Menggunakan kombinasi Web Audio API Synthesizer (Stinger Tension Horn &
+     * Sub-boom) + Web Speech Synthesis Bahasa Indonesia (100% Offline & Luring)
+     * ========================================================================
+     */
+    const CocNarrator = {
+      enabled: true,
+      isSpeaking: false,
+      userInteracted: false,
+      currentPageAnnounced: null,
+      autoHideTimer: null,
+      scripts: {
+        1: "Selamat datang para champions di arena TAKSOKODE, Misi Klasifikasi Makhluk Hidup! Siapkan konsentrasi, kekompakan tim, dan strategi terbaik kalian. Masukkan nama tim dan klik Mulai Misi Sekarang!",
+        2: "Perhatian seluruh peserta! Sebelum memasuki arena kompetisi, pahami target capaian pembelajaran kita hari ini. Kuasai urutan tingkatan takson dan tata nama binomial dengan sempurna!",
+        3: "Inilah alur kompetisi TAKSOKODE! Kalian akan melewati empat misi krusial: mengumpulkan kode, memecahkan gembok, menguji pemahaman konsep, hingga penerapan nyata. Pelajari strateginya sekarang!",
+        4: "Perhatian seluruh tim champions! Misi Satu: Kumpulkan Kode resmi dimulai! Analisis setiap kartu soal berdasarkan buku bacaan, temukan jawaban yang tepat, dan kumpulkan sepuluh digit kode rahasia untuk membuka Gembok Takson. Berdiskusilah bersama tim, waktu kalian dimulai sekarang!",
+        5: "Babak Penentuan Gembok Takson! Masukkan sepuluh digit kode rahasia yang telah kalian peroleh secara berurutan. Ketepatan kode tim kalian akan menentukan apakah gerbang Misi Dua terbuka untuk kalian!",
+        6: "Tantangan intelektual: Misi Dua, Pahami Takson! Tiga babak pengujian menanti kalian: Isian Singkat, Benar atau Salah, dan Menjodohkan Takson. Konsentrasi tinggi, buktikan kecepatan dan ketepatan analisis kalian!",
+        7: "Fase Dekode! Sistem telah menganalisis hasil Misi Dua. Amati modul penguatan konsep ini untuk menambal kelemahan dan memperkuat pemahaman sebelum melangkah ke babak aplikasi!",
+        8: "Misi Tiga: Terapkan Takson! Saatnya mengaplikasikan seluruh pemahaman kalian pada lembar kerja klasifikasi. Tuliskan nama ilmiah makhluk hidup sesuai kaidah binomial nomenclature dengan tepat dan presisi!",
+        9: "Babak Akhir: Misi Empat, Refleksi Belajar! Evaluasi capaian kalian hari ini, kenali kekuatan serta strategi belajar kalian ke depan. Selamat atas perjuangan hebat kalian para champions!",
+        10: "Kalian telah berhasil menuntaskan seluruh rangkaian misi TAKSOKODE! Selamat atas dedikasi dan kegigihan kalian. Teruslah bereksplorasi dan kuasai dunia sains!"
+      },
+
+      init() {
+        const saved = localStorage.getItem("TAKSOKODE_COC_VOICE");
+        if (saved !== null) {
+          this.enabled = (saved === "true");
+        }
+        this.updateHeaderToggleBtn();
+        this.injectPlaqueButtons();
+
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.onvoiceschanged = () => {
+            this.getIndonesianVoice();
+          };
+        }
+      },
+
+      injectPlaqueButtons() {
+        for (let i = 2; i <= 10; i++) {
+          const pageEl = document.getElementById(`page-${i}`);
+          if (!pageEl) continue;
+          const plaque = pageEl.querySelector(".wood-plaque-banner");
+          if (plaque && !pageEl.querySelector(".btn-coc-narrator-plaque")) {
+            const btnWrap = document.createElement("div");
+            btnWrap.style.textAlign = "center";
+            btnWrap.style.margin = "4px 0 12px 0";
+            btnWrap.innerHTML = `
+              <button type="button" class="btn-coc-narrator-plaque" onclick="CocNarrator.play(${i})" title="Dengarkan Pengantar Misi ala COC">
+                🎙️ Dengarkan Pengantar Misi (Ala COC)
+              </button>
+            `;
+            plaque.insertAdjacentElement("afterend", btnWrap);
+          }
+        }
+      },
+
+      updateHeaderToggleBtn() {
+        const icon = document.getElementById("cocVoiceIcon");
+        const btn = document.getElementById("btnToggleCocVoice");
+        if (icon) {
+          icon.textContent = this.enabled ? "🎙️" : "🔇";
+        }
+        if (btn) {
+          btn.title = this.enabled ? "Suara Pengantar Misi (COC): Aktif (Klik untuk Matikan)" : "Suara Pengantar Misi (COC): Mati (Klik untuk Nyalakan)";
+          btn.style.opacity = this.enabled ? "1" : "0.5";
+        }
+      },
+
+      toggle() {
+        SoundEffects.playClick();
+        this.enabled = !this.enabled;
+        localStorage.setItem("TAKSOKODE_COC_VOICE", this.enabled);
+        this.updateHeaderToggleBtn();
+        if (!this.enabled) {
+          this.stop(true);
+        } else {
+          this.play(AppState.currentPage);
+        }
+      },
+
+      getIndonesianVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || voices.length === 0) return null;
+        const idVoice = voices.find(v => v.lang && (v.lang.toLowerCase() === "id-id" || v.lang.toLowerCase().startsWith("id")));
+        if (idVoice) return idVoice;
+        const nameVoice = voices.find(v => v.name && v.name.toLowerCase().includes("indonesia"));
+        if (nameVoice) return nameVoice;
+        return null;
+      },
+
+      play(pageNum) {
+        if (!this.enabled || SoundEffects.muted) return;
+        const script = this.scripts[pageNum];
+        if (!script) return;
+
+        this.currentPageAnnounced = pageNum;
+        this.stop(false);
+
+        // Mainkan stinger horn & sub-boom ala COC
+        SoundEffects.playCocStinger();
+
+        // Tampilkan Banner Toast
+        const banner = document.getElementById("cocNarratorBanner");
+        const transcript = document.getElementById("cocNarratorTranscript");
+        if (transcript) transcript.textContent = `“${script}”`;
+        if (banner) {
+          banner.style.display = "flex";
+          banner.classList.add("speaking");
+        }
+
+        if (this.autoHideTimer) clearTimeout(this.autoHideTimer);
+
+        if (!("speechSynthesis" in window)) {
+          this.autoHideTimer = setTimeout(() => this.hideBanner(), 7000);
+          return;
+        }
+
+        // Beri jeda 350ms agar stinger musik terdengar megah sebelum narator berbicara
+        setTimeout(() => {
+          if (!this.enabled || SoundEffects.muted) return;
+          try {
+            const utter = new SpeechSynthesisUtterance(script);
+            utter.lang = "id-ID";
+            utter.rate = 1.02;
+            utter.pitch = 1.05;
+
+            const voice = this.getIndonesianVoice();
+            if (voice) utter.voice = voice;
+
+            utter.onstart = () => {
+              this.isSpeaking = true;
+              if (banner) banner.classList.add("speaking");
+            };
+
+            utter.onend = () => {
+              this.isSpeaking = false;
+              if (banner) banner.classList.remove("speaking");
+              this.autoHideTimer = setTimeout(() => this.hideBanner(), 4000);
+            };
+
+            utter.onerror = () => {
+              this.isSpeaking = false;
+              if (banner) banner.classList.remove("speaking");
+            };
+
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            console.warn("Speech error:", e);
+          }
+        }, 350);
+      },
+
+      stop(hideBanner = true) {
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+        this.isSpeaking = false;
+        const banner = document.getElementById("cocNarratorBanner");
+        if (banner) {
+          banner.classList.remove("speaking");
+          if (hideBanner) {
+            banner.style.display = "none";
+          }
+        }
+        if (this.autoHideTimer) clearTimeout(this.autoHideTimer);
+      },
+
+      hideBanner() {
+        const banner = document.getElementById("cocNarratorBanner");
+        if (banner) {
+          banner.style.display = "none";
+          banner.classList.remove("speaking");
+        }
+      },
+
+      replay() {
+        SoundEffects.playClick();
+        const page = this.currentPageAnnounced || AppState.currentPage || 1;
+        this.play(page);
+      }
+    };
+
+    /**
+     * ========================================================================
      * NAVIGASI HALAMAN (1 - 10)
      * ========================================================================
      */
@@ -3067,9 +4337,435 @@
         evaluateDekodeRecommendation();
       }
 
+      // Suara pengantar misi ala COC (Clash of Champions)
+      // Hanya jika bukan initial load halaman 1 tanpa interaksi
+      if (typeof CocNarrator !== "undefined") {
+        if (pageNum > 1 || CocNarrator.userInteracted) {
+          CocNarrator.play(pageNum);
+        }
+      }
+
       // Gulir ke atas
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    /**
+     * ========================================================================
+     * CONTROLLER: MODE KELOMPOK LAYAR PENUH (SPLIT SCREEN & KEYBOARD MANDIRI)
+     * Aturan: Layar terbagi berdasarkan kelompok yang dipilih, masing-masing
+     * kelompok memiliki layar dengan scroll mandiri tanpa mengganggu kelompok
+     * lain, serta memiliki keyboard virtual sendiri tanpa keyboard bawaan/OS.
+     * ========================================================================
+     */
+    const MultiGroupController = {
+      isOpen: false,
+      state: [
+        { activeCardId: 1, currentInput: "", feedback: { type: "", text: "" } },
+        { activeCardId: 1, currentInput: "", feedback: { type: "", text: "" } },
+        { activeCardId: 1, currentInput: "", feedback: { type: "", text: "" } },
+        { activeCardId: 1, currentInput: "", feedback: { type: "", text: "" } }
+      ],
+
+      open(mode) {
+        if (mode && mode !== "individu") {
+          AppState.playMode = mode;
+          AppState.save();
+        }
+        if (AppState.playMode === "individu") {
+          AppState.playMode = "kelompok2";
+          AppState.save();
+        }
+
+        this.isOpen = true;
+        const overlay = document.getElementById("multiGroupFullscreenOverlay");
+        if (overlay) {
+          overlay.style.display = "flex";
+        }
+
+        // Permintaan layar penuh peramban (IFP / Smartboard / Desktop)
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } catch (e) {}
+
+        // Inisialisasi kartu aktif tiap kelompok ke kartu pertama yang belum dipecahkan
+        const groupCount = AppState.getActiveGroupCount();
+        for (let i = 0; i < groupCount; i++) {
+          if (!this.state[i]) {
+            this.state[i] = { activeCardId: 1, currentInput: "", feedback: { type: "", text: "" } };
+          }
+          let firstUnsolved = CONFIG.cardsData.find(c => !AppState.isGroupCardSolved(i, c.id));
+          this.state[i].activeCardId = firstUnsolved ? firstUnsolved.id : 1;
+          this.state[i].currentInput = "";
+          this.state[i].feedback = { type: "", text: "" };
+        }
+
+        this.render();
+      },
+
+      close() {
+        this.isOpen = false;
+        const overlay = document.getElementById("multiGroupFullscreenOverlay");
+        if (overlay) {
+          overlay.style.display = "none";
+        }
+        renderModeSelector();
+        renderGroupTabs();
+        renderCardsGrid();
+        renderLockSlots();
+      },
+
+      toggleFullscreen() {
+        SoundEffects.playClick();
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            }
+          } else {
+            if (document.exitFullscreen) {
+              document.exitFullscreen().catch(() => {});
+            }
+          }
+        } catch (e) {}
+      },
+
+      switchMode(newMode) {
+        SoundEffects.playClick();
+        AppState.playMode = newMode;
+        AppState.save();
+        renderModeSelector();
+        this.open(newMode);
+      },
+
+      selectCard(groupIdx, cardId) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        this.state[groupIdx].activeCardId = cardId;
+        this.state[groupIdx].currentInput = "";
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.renderGroupColumn(groupIdx);
+      },
+
+      pressKey(groupIdx, char) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        if (this.state[groupIdx].currentInput.length >= 25) return;
+        this.state[groupIdx].currentInput += char;
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.updateInputDisplay(groupIdx);
+      },
+
+      backspace(groupIdx) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        this.state[groupIdx].currentInput = this.state[groupIdx].currentInput.slice(0, -1);
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.updateInputDisplay(groupIdx);
+      },
+
+      clear(groupIdx) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        this.state[groupIdx].currentInput = "";
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.updateInputDisplay(groupIdx);
+      },
+
+      updateInputDisplay(groupIdx) {
+        const textEl = document.getElementById(`mgInputText_${groupIdx}`);
+        const feedbackEl = document.getElementById(`mgFeedbackBox_${groupIdx}`);
+        if (textEl) {
+          const val = this.state[groupIdx].currentInput;
+          if (val) {
+            textEl.textContent = val;
+          } else {
+            textEl.innerHTML = '<span class="mg-placeholder">Ketik jawaban di sini...</span>';
+          }
+        }
+        if (feedbackEl) {
+          feedbackEl.style.display = "none";
+          feedbackEl.textContent = "";
+        }
+      },
+
+      submit(groupIdx) {
+        if (!this.state[groupIdx]) return;
+        const curCardId = this.state[groupIdx].activeCardId;
+        const card = CONFIG.cardsData.find(c => c.id === curCardId);
+        if (!card) return;
+
+        const userText = normalizeInput(this.state[groupIdx].currentInput);
+        if (!userText) {
+          SoundEffects.playError();
+          this.state[groupIdx].feedback = {
+            type: "error",
+            text: "Ketik jawaban terlebih dahulu lewat keyboard virtual di bawah!"
+          };
+          this.renderFeedback(groupIdx);
+          return;
+        }
+
+        const isMatch = card.answers.some(ans => normalizeInput(ans) === userText);
+        if (isMatch) {
+          SoundEffects.playSuccess();
+          AppState.setGroupCardSolved(groupIdx, card.id);
+          this.state[groupIdx].feedback = {
+            type: "success",
+            text: `🎉 Jawaban Tepat! Digit kode rahasia berhasil dipecahkan.`
+          };
+          this.renderGroupColumn(groupIdx);
+          renderCardsGrid();
+          renderGroupTabs();
+        } else {
+          SoundEffects.playError();
+          this.state[groupIdx].feedback = {
+            type: "error",
+            text: `❌ Belum tepat. Baca kembali buku IPA hlm. ${card.page}.`
+          };
+          this.renderFeedback(groupIdx);
+        }
+      },
+
+      renderFeedback(groupIdx) {
+        const feedbackEl = document.getElementById(`mgFeedbackBox_${groupIdx}`);
+        if (!feedbackEl) return;
+        const fb = this.state[groupIdx].feedback;
+        if (fb && fb.text) {
+          feedbackEl.className = `mg-feedback-box ${fb.type}`;
+          feedbackEl.textContent = fb.text;
+          feedbackEl.style.display = "block";
+        } else {
+          feedbackEl.style.display = "none";
+        }
+      },
+
+      nextUnsolved(groupIdx) {
+        SoundEffects.playClick();
+        const curCardId = this.state[groupIdx].activeCardId;
+        let nextCard = null;
+        for (let i = curCardId + 1; i <= 10; i++) {
+          if (!AppState.isGroupCardSolved(groupIdx, i)) {
+            nextCard = i;
+            break;
+          }
+        }
+        if (!nextCard) {
+          for (let i = 1; i <= 10; i++) {
+            if (!AppState.isGroupCardSolved(groupIdx, i)) {
+              nextCard = i;
+              break;
+            }
+          }
+        }
+        if (nextCard) {
+          this.selectCard(groupIdx, nextCard);
+        }
+      },
+
+      render() {
+        const groupCount = AppState.getActiveGroupCount();
+
+        // Update badge dan status tombol di top bar
+        const badge = document.getElementById("mgCurrentModeBadge");
+        if (badge) badge.textContent = `👥 ${groupCount} Kelompok (${groupCount} Layar)`;
+
+        ["mgBtnMode2", "mgBtnMode3", "mgBtnMode4"].forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-mode") === AppState.playMode);
+          }
+        });
+
+        // Setup container kolom
+        const container = document.getElementById("mgColumnsContainer");
+        if (!container) return;
+        container.className = `mg-columns-container mg-columns-${groupCount}`;
+        container.innerHTML = "";
+
+        for (let i = 0; i < groupCount; i++) {
+          const colEl = document.createElement("div");
+          colEl.className = `mg-group-column mg-theme-${i + 1}`;
+          colEl.id = `mgColGroup_${i}`;
+          container.appendChild(colEl);
+          this.renderGroupColumn(i);
+        }
+      },
+
+      renderGroupColumn(groupIdx) {
+        const colEl = document.getElementById(`mgColGroup_${groupIdx}`);
+        if (!colEl) return;
+
+        const groupDigits = AppState.getGroupDigits(groupIdx);
+        const solvedMap = AppState.getGroupCardsSolved(groupIdx);
+        let solvedCount = 0;
+        CONFIG.cardsData.forEach(c => {
+          if (solvedMap[c.id]) solvedCount++;
+        });
+
+        const activeCardId = (this.state[groupIdx] && this.state[groupIdx].activeCardId) || 1;
+        const activeCard = CONFIG.cardsData.find(c => c.id === activeCardId) || CONFIG.cardsData[0];
+        const isCurSolved = !!solvedMap[activeCard.id];
+        const curDigit = groupDigits[activeCard.id - 1];
+        const curInput = (this.state[groupIdx] && this.state[groupIdx].currentInput) || "";
+        const curFb = (this.state[groupIdx] && this.state[groupIdx].feedback) || { type: "", text: "" };
+
+        let html = `
+          <div class="mg-group-header">
+            <div class="mg-group-title-row">
+              <div class="mg-group-name">
+                <span>👥 Kelompok ${groupIdx + 1}</span>
+              </div>
+              <div class="mg-group-progress-badge" id="mgProgressBadge_${groupIdx}">
+                ${solvedCount === 10 ? "🎉 SELESAI (10/10)" : `${solvedCount}/10 Kartu`}
+              </div>
+            </div>
+            <div class="mg-progress-bar-bg">
+              <div class="mg-progress-bar-fill" id="mgProgressBarFill_${groupIdx}" style="width: ${(solvedCount / 10) * 100}%;"></div>
+            </div>
+          </div>
+
+          <div class="mg-group-scroll-body" id="mgScrollBody_${groupIdx}">
+            <div class="mg-card-nav-title">Pilih Kartu Soal (1–10):</div>
+            <div class="mg-card-nav-grid">
+        `;
+
+        // 10 Tombol Kartu Soal
+        CONFIG.cardsData.forEach(card => {
+          const isCardSolved = !!solvedMap[card.id];
+          const digit = groupDigits[card.id - 1];
+          const isActive = card.id === activeCardId;
+          html += `
+            <button type="button" class="mg-card-nav-btn ${isActive ? "active" : ""} ${isCardSolved ? "solved" : ""}"
+                    onclick="MultiGroupController.selectCard(${groupIdx}, ${card.id})"
+                    aria-label="Kelompok ${groupIdx + 1} Kartu ${card.id}">
+              <span class="mg-nav-num">K-${card.id}</span>
+              <span class="mg-nav-val">${isCardSolved ? `✓ ${digit}` : "?"}</span>
+            </button>
+          `;
+        });
+
+        html += `
+            </div>
+
+            <!-- Detail Pertanyaan Kartu Aktif -->
+            <div class="mg-active-card-box">
+              <div class="mg-card-header-bar">
+                <span class="mg-card-badge">KARTU #${activeCard.id}</span>
+                <span class="mg-page-badge">📖 Buku IPA Hlm. ${activeCard.page}</span>
+              </div>
+              <div class="mg-question-text">
+                ${activeCard.question}
+              </div>
+        `;
+
+        if (isCurSolved) {
+          html += `
+              <div class="mg-solved-callout">
+                <div class="mg-solved-check">✓ JAWABAN TEPAT!</div>
+                <div class="mg-solved-ans">Jawaban: <strong>${activeCard.answers[0]}</strong></div>
+                <div class="mg-solved-digit-banner">
+                  <span>DIGIT KODE:</span>
+                  <span class="mg-revealed-digit">${curDigit}</span>
+                </div>
+                ${solvedCount < 10 ? `
+                  <button type="button" class="mg-next-unsolved-btn" onclick="MultiGroupController.nextUnsolved(${groupIdx})">
+                    Lanjut ke Kartu Belum Terjawab ➜
+                  </button>
+                ` : `
+                  <div style="font-weight: 900; color: #047857; font-size: 0.9rem;">
+                    🎉 Luar biasa! Seluruh 10 digit kode kelompok ${groupIdx + 1} telah terkumpul!
+                  </div>
+                `}
+              </div>
+          `;
+        } else {
+          html += `
+              <div class="mg-input-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <span style="font-size: 0.82rem; font-weight: 800; color: #475569;">Jawaban Kelompok ${groupIdx + 1}:</span>
+                  <span style="font-size: 0.72rem; color: #64748b;">(Gunakan keyboard di bawah)</span>
+                </div>
+                <!-- Custom display div - NO NATIVE KEYBOARD -->
+                <div class="mg-virtual-input-display" id="mgInputDisplay_${groupIdx}">
+                  <span class="mg-input-text" id="mgInputText_${groupIdx}">${curInput ? curInput : '<span class="mg-placeholder">Ketik jawaban di sini...</span>'}</span>
+                  <span class="mg-blinking-cursor">|</span>
+                </div>
+                <div class="mg-input-actions">
+                  <button type="button" class="mg-action-btn mg-btn-clear" onclick="MultiGroupController.clear(${groupIdx})" title="Kosongkan jawaban">
+                    🗑️ Reset
+                  </button>
+                  <button type="button" class="mg-action-btn mg-btn-backspace" onclick="MultiGroupController.backspace(${groupIdx})" title="Hapus huruf terakhir">
+                    ⌫ Hapus
+                  </button>
+                  <button type="button" class="mg-action-btn mg-btn-check" onclick="MultiGroupController.submit(${groupIdx})" title="Periksa jawaban">
+                    ✓ Periksa Jawaban
+                  </button>
+                </div>
+              </div>
+              <div class="mg-feedback-box ${curFb.type}" id="mgFeedbackBox_${groupIdx}" style="display: ${curFb.text ? "block" : "none"};">
+                ${curFb.text}
+              </div>
+          `;
+        }
+
+        html += `
+            </div>
+          </div>
+
+          <!-- KEYBOARD VIRTUAL MANDIRI DOCKED DI BAWAH TIAP KOLOM -->
+          <div class="mg-group-keyboard-container">
+            <div class="mg-kb-row">
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'Q')">Q</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'W')">W</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'E')">E</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'R')">R</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'T')">T</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'Y')">Y</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'U')">U</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'I')">I</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'O')">O</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'P')">P</button>
+            </div>
+            <div class="mg-kb-row">
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'A')">A</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'S')">S</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'D')">D</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'F')">F</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'G')">G</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'H')">H</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'J')">J</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'K')">K</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'L')">L</button>
+            </div>
+            <div class="mg-kb-row">
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'Z')">Z</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'X')">X</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'C')">C</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'V')">V</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'B')">B</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'N')">N</button>
+              <button type="button" class="mg-key" onclick="MultiGroupController.pressKey(${groupIdx}, 'M')">M</button>
+              <button type="button" class="mg-key mg-key-dash" onclick="MultiGroupController.pressKey(${groupIdx}, '-')">-</button>
+            </div>
+            <div class="mg-kb-row">
+              <button type="button" class="mg-key mg-key-backspace" onclick="MultiGroupController.backspace(${groupIdx})" title="Hapus Huruf">
+                ⌫ Hapus
+              </button>
+              <button type="button" class="mg-key mg-key-space" onclick="MultiGroupController.pressKey(${groupIdx}, ' ')" title="Spasi">
+                Spasi
+              </button>
+              <button type="button" class="mg-key mg-key-check" onclick="MultiGroupController.submit(${groupIdx})" title="Periksa Jawaban">
+                ✓ Periksa
+              </button>
+            </div>
+          </div>
+        `;
+
+        colEl.innerHTML = html;
+      }
+    };
 
     /**
      * ========================================================================
@@ -3091,18 +4787,35 @@
         if (!btn) return;
         btn.classList.toggle("active", AppState.playMode === b.mode);
         btn.onclick = () => {
-          if (AppState.playMode !== b.mode) {
-            SoundEffects.playClick();
-            AppState.playMode = b.mode;
+          SoundEffects.playClick();
+          const changed = AppState.playMode !== b.mode;
+          AppState.playMode = b.mode;
+          if (changed) {
             AppState.activeGroupIndex = 0;
-            AppState.save();
-            renderModeSelector();
-            renderGroupTabs();
-            renderCardsGrid();
-            renderLockSlots();
+          }
+          AppState.save();
+          renderModeSelector();
+          renderGroupTabs();
+          renderCardsGrid();
+          renderLockSlots();
+
+          // KHUSUS MODE KELOMPOK: Langsung buka layar penuh multi-kelompok
+          if (b.mode !== "individu") {
+            MultiGroupController.open(b.mode);
+          } else if (MultiGroupController.isOpen) {
+            MultiGroupController.close();
           }
         };
       });
+
+      const btnOpenFs = document.getElementById("btnOpenMultiGroupFullscreen");
+      if (btnOpenFs) {
+        btnOpenFs.style.display = AppState.playMode === "individu" ? "none" : "flex";
+        btnOpenFs.onclick = () => {
+          SoundEffects.playClick();
+          MultiGroupController.open(AppState.playMode);
+        };
+      }
 
       renderGroupTabs();
     }
@@ -4021,6 +5734,9 @@
       // Cover Mulai Misi
       document.getElementById("btnStartMission").addEventListener("click", () => {
         SoundEffects.playClick();
+        if (typeof CocNarrator !== "undefined") {
+          CocNarrator.userInteracted = true;
+        }
         const inputName = document.getElementById("inputTeamName").value.trim();
         if (inputName) {
           AppState.teamName = inputName;
@@ -4091,6 +5807,57 @@
       document.getElementById("btnToggleSound").addEventListener("click", () => {
         SoundEffects.muted = !SoundEffects.muted;
         document.getElementById("soundIcon").textContent = SoundEffects.muted ? "🔇" : "🔊";
+        if (SoundEffects.muted && typeof CocNarrator !== "undefined") {
+          CocNarrator.stop(true);
+        }
+      });
+
+      // Tombol Toggle Narasi Suara COC
+      const btnToggleCoc = document.getElementById("btnToggleCocVoice");
+      if (btnToggleCoc) {
+        btnToggleCoc.addEventListener("click", () => {
+          CocNarrator.userInteracted = true;
+          CocNarrator.toggle();
+        });
+      }
+
+      // Tombol Kontrol Banner Toast COC
+      const btnCocClose = document.getElementById("btnCocCloseBanner");
+      if (btnCocClose) btnCocClose.addEventListener("click", () => CocNarrator.hideBanner());
+
+      const btnCocReplay = document.getElementById("btnCocReplay");
+      if (btnCocReplay) btnCocReplay.addEventListener("click", () => CocNarrator.replay());
+
+      const btnCocStop = document.getElementById("btnCocStop");
+      if (btnCocStop) btnCocStop.addEventListener("click", () => CocNarrator.stop(true));
+
+      // Tombol Narasi COC di Layar Penuh Multi-Kelompok
+      const mgBtnCoc = document.getElementById("mgBtnCocVoice");
+      if (mgBtnCoc) mgBtnCoc.addEventListener("click", () => CocNarrator.play(4));
+
+      // Multi-Group Layar Penuh Top Bar Events
+      const mgCloseBtn = document.getElementById("mgBtnClose");
+      if (mgCloseBtn) mgCloseBtn.addEventListener("click", () => MultiGroupController.close());
+
+      const mgFsToggleBtn = document.getElementById("mgBtnToggleBrowserFs");
+      if (mgFsToggleBtn) mgFsToggleBtn.addEventListener("click", () => MultiGroupController.toggleFullscreen());
+
+      const mgGoPadlockBtn = document.getElementById("mgBtnGoToPadlock");
+      if (mgGoPadlockBtn) {
+        mgGoPadlockBtn.addEventListener("click", () => {
+          MultiGroupController.close();
+          goToPage(5);
+        });
+      }
+
+      ["mgBtnMode2", "mgBtnMode3", "mgBtnMode4"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener("click", () => {
+            const mode = btn.getAttribute("data-mode");
+            MultiGroupController.switchMode(mode);
+          });
+        }
       });
 
       // Modal Kartu Kode
