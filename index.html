@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
   <title>TAKSOKODE - Media Pembelajaran Digital IPA Kelas VII</title>
   <style>
     /* ==========================================================================
@@ -66,6 +66,13 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       font-family: var(--font-stack);
       background: #0d2818 url('Taksokode_%20Misi%20Klasifikasi%20Makhluk%20Hidup.png') no-repeat center center fixed;
@@ -73,12 +80,16 @@
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
-      font-size: clamp(16px, 1.1vw, 20px);
+      font-size: clamp(15px, 1.1vw, 19px);
       transition: background-color var(--transition-standard), color var(--transition-standard);
       overflow-x: hidden;
       position: relative;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     /* Backdrop blur & ambient dark overlay untuk memastikan kontras teks tinggi */
@@ -575,11 +586,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       text-align: center;
     }
-      justify-content: center;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
 
     .cover-emblem svg {
       width: 58px;
@@ -919,72 +925,504 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 18px;
       margin-bottom: 24px;
     }
 
+    /* KARTU KODE (GAYA CYBER-FOREST MYSTERY CIPHER) */
     .code-card-btn {
-      background: rgba(255, 255, 255, 0.95);
-      border: 3px solid #1d4ed8;
+      background: linear-gradient(145deg, #fffdf5 0%, #fef3c7 50%, #fde68a 100%);
+      border: 3px solid #d97706;
+      outline: 2px dashed rgba(217, 119, 6, 0.4);
+      outline-offset: -6px;
       border-radius: 20px;
-      padding: 20px 14px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      min-height: 200px;
+      box-shadow: 0 8px 20px rgba(69, 26, 3, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .code-card-btn {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border-color: #f59e0b;
+      outline-color: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .code-card-btn:hover {
+      transform: translateY(-6px) scale(1.025);
+      border-color: #f59e0b;
+      outline-color: #f59e0b;
+      box-shadow: 0 14px 30px rgba(217, 119, 6, 0.35), 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+
+    /* KARTU SOLVED (SUDAH TERPECAHKAN) */
+    .code-card-btn.solved {
+      background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 50%, #a7f3d0 100%);
+      border-color: #059669;
+      outline-color: rgba(5, 150, 105, 0.45);
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="dark"] .code-card-btn.solved {
+      background: linear-gradient(145deg, #064e3b 0%, #047857 50%, #022c22 100%);
+      border-color: #10b981;
+      outline-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .code-card-btn.solved:hover {
+      box-shadow: 0 14px 30px rgba(5, 150, 105, 0.4), 0 0 18px rgba(16, 185, 129, 0.35);
+    }
+
+    /* BARIS ATAS KARTU */
+    .card-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-chip-badge {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .code-card-btn.solved .card-chip-badge {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+
+    .card-page-hint {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #78350f;
+      background: rgba(217, 119, 6, 0.12);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    [data-theme="dark"] .card-page-hint {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .code-card-btn.solved .card-page-hint {
+      color: #065f46;
+      background: rgba(5, 150, 105, 0.15);
+    }
+
+    [data-theme="dark"] .code-card-btn.solved .card-page-hint {
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    /* EMBLEM NOMOR KARTU (WARNA-WARNI DENGAN NOMOR BESAR, TANPA TANDA TANYA) */
+    .card-num-emblem {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      text-align: center;
-      transition: all var(--transition-standard);
+      gap: 6px;
       position: relative;
-      min-height: 145px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      padding: 4px 0;
     }
 
-    .code-card-btn:hover {
-      border-color: #f59e0b;
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.4);
+    .card-num-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .code-card-btn.solved {
-      background: linear-gradient(145deg, #d1fae5 0%, #a7f3d0 100%);
-      border-color: #059669;
-      color: var(--text-main);
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+    .code-card-btn:hover .card-num-circle {
+      transform: scale(1.12);
     }
 
-    .card-number-label {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
+    .card-big-num {
+      font-size: 2.3rem;
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -1px;
+      font-family: inherit;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
     }
 
-    .card-digit-display {
-      font-size: 1.8rem;
+    .card-topic-name {
+      font-size: 0.88rem;
       font-weight: 900;
-      color: var(--brand-amber);
+      margin-top: 2px;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
     }
 
-    .code-card-btn.solved .card-digit-display {
-      color: var(--brand-emerald);
+    /* 10 PALET WARNA KHAS UNTUK TIAP KARTU (1-10) */
+    /* Kartu 1: Crimson / Ruby */
+    .code-card-btn.card-c1 {
+      background: linear-gradient(145deg, #fff5f5 0%, #fee2e2 55%, #fecaca 100%);
+      border-color: #ef4444;
+      outline-color: rgba(239, 68, 68, 0.45);
+    }
+    .code-card-btn.card-c1:hover {
+      border-color: #dc2626; outline-color: #dc2626;
+      box-shadow: 0 14px 30px rgba(239, 68, 68, 0.35);
+    }
+    .code-card-btn.card-c1 .card-chip-badge {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    }
+    .code-card-btn.card-c1 .card-page-hint {
+      color: #991b1b; background: rgba(239, 68, 68, 0.14);
+    }
+    .code-card-btn.card-c1 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #fee2e2 60%, #fca5a5 100%);
+      border-color: #ef4444; color: #b91c1c;
+    }
+    .code-card-btn.card-c1 .card-topic-name { color: #991b1b; }
+    .code-card-btn.card-c1 .card-footer-badge.locked {
+      background: #fee2e2; color: #991b1b; border: 1px solid #ef4444;
     }
 
-    .card-status-badge {
+    /* Kartu 2: Sapphire / Royal Blue */
+    .code-card-btn.card-c2 {
+      background: linear-gradient(145deg, #f0f7ff 0%, #dbeafe 55%, #bfdbfe 100%);
+      border-color: #2563eb;
+      outline-color: rgba(37, 99, 235, 0.45);
+    }
+    .code-card-btn.card-c2:hover {
+      border-color: #1d4ed8; outline-color: #1d4ed8;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+    }
+    .code-card-btn.card-c2 .card-chip-badge {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+    .code-card-btn.card-c2 .card-page-hint {
+      color: #1e40af; background: rgba(37, 99, 235, 0.14);
+    }
+    .code-card-btn.card-c2 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #dbeafe 60%, #93c5fd 100%);
+      border-color: #2563eb; color: #1d4ed8;
+    }
+    .code-card-btn.card-c2 .card-topic-name { color: #1e40af; }
+    .code-card-btn.card-c2 .card-footer-badge.locked {
+      background: #dbeafe; color: #1e40af; border: 1px solid #2563eb;
+    }
+
+    /* Kartu 3: Emerald / Jade Green */
+    .code-card-btn.card-c3 {
+      background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 55%, #bbf7d0 100%);
+      border-color: #059669;
+      outline-color: rgba(5, 150, 105, 0.45);
+    }
+    .code-card-btn.card-c3:hover {
+      border-color: #047857; outline-color: #047857;
+      box-shadow: 0 14px 30px rgba(5, 150, 105, 0.35);
+    }
+    .code-card-btn.card-c3 .card-chip-badge {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    }
+    .code-card-btn.card-c3 .card-page-hint {
+      color: #065f46; background: rgba(5, 150, 105, 0.14);
+    }
+    .code-card-btn.card-c3 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #dcfce7 60%, #86efac 100%);
+      border-color: #059669; color: #047857;
+    }
+    .code-card-btn.card-c3 .card-topic-name { color: #065f46; }
+    .code-card-btn.card-c3 .card-footer-badge.locked {
+      background: #dcfce7; color: #065f46; border: 1px solid #059669;
+    }
+
+    /* Kartu 4: Amber / Warm Gold */
+    .code-card-btn.card-c4 {
+      background: linear-gradient(145deg, #fffdf5 0%, #fef3c7 55%, #fde68a 100%);
+      border-color: #d97706;
+      outline-color: rgba(217, 119, 6, 0.45);
+    }
+    .code-card-btn.card-c4:hover {
+      border-color: #b45309; outline-color: #b45309;
+      box-shadow: 0 14px 30px rgba(217, 119, 6, 0.35);
+    }
+    .code-card-btn.card-c4 .card-chip-badge {
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    }
+    .code-card-btn.card-c4 .card-page-hint {
+      color: #78350f; background: rgba(217, 119, 6, 0.14);
+    }
+    .code-card-btn.card-c4 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #fef3c7 60%, #fcd34d 100%);
+      border-color: #d97706; color: #b45309;
+    }
+    .code-card-btn.card-c4 .card-topic-name { color: #78350f; }
+    .code-card-btn.card-c4 .card-footer-badge.locked {
+      background: #fef3c7; color: #78350f; border: 1px solid #d97706;
+    }
+
+    /* Kartu 5: Amethyst / Royal Purple */
+    .code-card-btn.card-c5 {
+      background: linear-gradient(145deg, #faf5ff 0%, #f3e8ff 55%, #e9d5ff 100%);
+      border-color: #7c3aed;
+      outline-color: rgba(124, 58, 237, 0.45);
+    }
+    .code-card-btn.card-c5:hover {
+      border-color: #6d28d9; outline-color: #6d28d9;
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.35);
+    }
+    .code-card-btn.card-c5 .card-chip-badge {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    }
+    .code-card-btn.card-c5 .card-page-hint {
+      color: #5b21b6; background: rgba(124, 58, 237, 0.14);
+    }
+    .code-card-btn.card-c5 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #f3e8ff 60%, #d8b4fe 100%);
+      border-color: #7c3aed; color: #6d28d9;
+    }
+    .code-card-btn.card-c5 .card-topic-name { color: #5b21b6; }
+    .code-card-btn.card-c5 .card-footer-badge.locked {
+      background: #f3e8ff; color: #5b21b6; border: 1px solid #7c3aed;
+    }
+
+    /* Kartu 6: Teal / Ocean Cyan */
+    .code-card-btn.card-c6 {
+      background: linear-gradient(145deg, #ecfeff 0%, #cffafe 55%, #a5f3fc 100%);
+      border-color: #0891b2;
+      outline-color: rgba(8, 145, 178, 0.45);
+    }
+    .code-card-btn.card-c6:hover {
+      border-color: #0e7490; outline-color: #0e7490;
+      box-shadow: 0 14px 30px rgba(8, 145, 178, 0.35);
+    }
+    .code-card-btn.card-c6 .card-chip-badge {
+      background: linear-gradient(135deg, #06b6d4 0%, #0e7490 100%);
+    }
+    .code-card-btn.card-c6 .card-page-hint {
+      color: #155e75; background: rgba(8, 145, 178, 0.14);
+    }
+    .code-card-btn.card-c6 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #cffafe 60%, #67e8f9 100%);
+      border-color: #0891b2; color: #0e7490;
+    }
+    .code-card-btn.card-c6 .card-topic-name { color: #155e75; }
+    .code-card-btn.card-c6 .card-footer-badge.locked {
+      background: #cffafe; color: #155e75; border: 1px solid #0891b2;
+    }
+
+    /* Kartu 7: Magenta / Rose Pink */
+    .code-card-btn.card-c7 {
+      background: linear-gradient(145deg, #fdf2f8 0%, #fce7f3 55%, #fbcfe8 100%);
+      border-color: #db2777;
+      outline-color: rgba(219, 39, 119, 0.45);
+    }
+    .code-card-btn.card-c7:hover {
+      border-color: #be185d; outline-color: #be185d;
+      box-shadow: 0 14px 30px rgba(219, 39, 119, 0.35);
+    }
+    .code-card-btn.card-c7 .card-chip-badge {
+      background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+    }
+    .code-card-btn.card-c7 .card-page-hint {
+      color: #9d174d; background: rgba(219, 39, 119, 0.14);
+    }
+    .code-card-btn.card-c7 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #fce7f3 60%, #f9a8d4 100%);
+      border-color: #db2777; color: #be185d;
+    }
+    .code-card-btn.card-c7 .card-topic-name { color: #9d174d; }
+    .code-card-btn.card-c7 .card-footer-badge.locked {
+      background: #fce7f3; color: #9d174d; border: 1px solid #db2777;
+    }
+
+    /* Kartu 8: Lime / Chartreuse */
+    .code-card-btn.card-c8 {
+      background: linear-gradient(145deg, #f7fee7 0%, #ecfccb 55%, #d9f99d 100%);
+      border-color: #65a30d;
+      outline-color: rgba(101, 163, 13, 0.45);
+    }
+    .code-card-btn.card-c8:hover {
+      border-color: #4d7c0f; outline-color: #4d7c0f;
+      box-shadow: 0 14px 30px rgba(101, 163, 13, 0.35);
+    }
+    .code-card-btn.card-c8 .card-chip-badge {
+      background: linear-gradient(135deg, #84cc16 0%, #4d7c0f 100%);
+    }
+    .code-card-btn.card-c8 .card-page-hint {
+      color: #3f6212; background: rgba(101, 163, 13, 0.14);
+    }
+    .code-card-btn.card-c8 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #ecfccb 60%, #bef264 100%);
+      border-color: #65a30d; color: #4d7c0f;
+    }
+    .code-card-btn.card-c8 .card-topic-name { color: #3f6212; }
+    .code-card-btn.card-c8 .card-footer-badge.locked {
+      background: #ecfccb; color: #3f6212; border: 1px solid #65a30d;
+    }
+
+    /* Kartu 9: Indigo / Cobalt */
+    .code-card-btn.card-c9 {
+      background: linear-gradient(145deg, #eef2ff 0%, #e0e7ff 55%, #c7d2fe 100%);
+      border-color: #4f46e5;
+      outline-color: rgba(79, 70, 229, 0.45);
+    }
+    .code-card-btn.card-c9:hover {
+      border-color: #4338ca; outline-color: #4338ca;
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.35);
+    }
+    .code-card-btn.card-c9 .card-chip-badge {
+      background: linear-gradient(135deg, #6366f1 0%, #3730a3 100%);
+    }
+    .code-card-btn.card-c9 .card-page-hint {
+      color: #3730a3; background: rgba(79, 70, 229, 0.14);
+    }
+    .code-card-btn.card-c9 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #e0e7ff 60%, #a5b4fc 100%);
+      border-color: #4f46e5; color: #3730a3;
+    }
+    .code-card-btn.card-c9 .card-topic-name { color: #3730a3; }
+    .code-card-btn.card-c9 .card-footer-badge.locked {
+      background: #e0e7ff; color: #3730a3; border: 1px solid #4f46e5;
+    }
+
+    /* Kartu 10: Tangerine / Sunset Orange */
+    .code-card-btn.card-c10 {
+      background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 55%, #fed7aa 100%);
+      border-color: #ea580c;
+      outline-color: rgba(234, 88, 12, 0.45);
+    }
+    .code-card-btn.card-c10:hover {
+      border-color: #c2410c; outline-color: #c2410c;
+      box-shadow: 0 14px 30px rgba(234, 88, 12, 0.35);
+    }
+    .code-card-btn.card-c10 .card-chip-badge {
+      background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+    }
+    .code-card-btn.card-c10 .card-page-hint {
+      color: #9a3412; background: rgba(234, 88, 12, 0.14);
+    }
+    .code-card-btn.card-c10 .card-num-circle {
+      background: radial-gradient(circle, #ffffff 0%, #ffedd5 60%, #fdba74 100%);
+      border-color: #ea580c; color: #c2410c;
+    }
+    .code-card-btn.card-c10 .card-topic-name { color: #9a3412; }
+    .code-card-btn.card-c10 .card-footer-badge.locked {
+      background: #ffedd5; color: #9a3412; border: 1px solid #ea580c;
+    }
+
+    /* Penyesuaian Dark Theme untuk Tiap Kartu */
+    [data-theme="dark"] .code-card-btn.card-c1 { background: linear-gradient(145deg, #3f0d0d 0%, #1e0606 100%); border-color: #f87171; }
+    [data-theme="dark"] .code-card-btn.card-c2 { background: linear-gradient(145deg, #0e2042 0%, #071126 100%); border-color: #60a5fa; }
+    [data-theme="dark"] .code-card-btn.card-c3 { background: linear-gradient(145deg, #082918 0%, #04160d 100%); border-color: #34d399; }
+    [data-theme="dark"] .code-card-btn.card-c4 { background: linear-gradient(145deg, #381a05 0%, #1c0c02 100%); border-color: #fbbf24; }
+    [data-theme="dark"] .code-card-btn.card-c5 { background: linear-gradient(145deg, #2b0b4a 0%, #140424 100%); border-color: #a78bfa; }
+    [data-theme="dark"] .code-card-btn.card-c6 { background: linear-gradient(145deg, #082935 0%, #03141a 100%); border-color: #22d3ee; }
+    [data-theme="dark"] .code-card-btn.card-c7 { background: linear-gradient(145deg, #3b0920 0%, #1c040e 100%); border-color: #f472b6; }
+    [data-theme="dark"] .code-card-btn.card-c8 { background: linear-gradient(145deg, #1b2908 0%, #0d1603 100%); border-color: #a3e635; }
+    [data-theme="dark"] .code-card-btn.card-c9 { background: linear-gradient(145deg, #161845 0%, #0a0b24 100%); border-color: #818cf8; }
+    [data-theme="dark"] .code-card-btn.card-c10 { background: linear-gradient(145deg, #381406 0%, #1a0802 100%); border-color: #fb923c; }
+
+    [data-theme="dark"] .code-card-btn .card-page-hint { color: #f8fafc; background: rgba(255, 255, 255, 0.12); }
+    [data-theme="dark"] .code-card-btn .card-topic-name { color: #f8fafc; }
+    [data-theme="dark"] .code-card-btn .card-num-circle { background: radial-gradient(circle, #334155 0%, #1e293b 100%); color: #f8fafc; }
+    [data-theme="dark"] .code-card-btn .card-footer-badge.locked { background: rgba(255, 255, 255, 0.08); color: #f8fafc; border-color: currentColor; }
+
+    /* EMBLEM DIGIT UNTUK KARTU SUDAH TERBUKA */
+    .card-solved-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    .digit-ring {
+      width: 64px;
+      height: 64px;
+      background: radial-gradient(circle, #ffffff 0%, #d1fae5 60%, #10b981 100%);
+      border: 3px solid #059669;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="dark"] .digit-ring {
+      background: radial-gradient(circle, #065f46 0%, #047857 70%, #064e3b 100%);
+      border-color: #34d399;
+    }
+
+    .digit-value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #065f46;
+      line-height: 1;
+    }
+
+    [data-theme="dark"] .digit-value {
+      color: #a7f3d0;
+    }
+
+    .card-solved-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #059669;
+      letter-spacing: 0.5px;
+    }
+
+    [data-theme="dark"] .card-solved-label {
+      color: #34d399;
+    }
+
+    /* FOOTER BADGE STATUS */
+    .card-footer-badge {
+      width: 100%;
       font-size: 0.8rem;
-      font-weight: 700;
-      padding: 3px 10px;
+      font-weight: 800;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
 
-    .code-card-btn.solved .card-status-badge {
-      background: var(--brand-emerald);
+    .card-footer-badge.locked {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #d97706;
+    }
+
+    [data-theme="dark"] .card-footer-badge.locked {
+      background: #332f27;
+      color: #fde68a;
+      border-color: #f59e0b;
+    }
+
+    .card-footer-badge.solved {
+      background: #059669;
       color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
     }
 
     /* Modal / Pertanyaan Kartu */
@@ -1964,17 +2402,19 @@
     }
 
     .mg-card-nav-btn {
-      background: #f1f5f9;
+      background: #ffffff;
       border: 2px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 4px 2px;
+      border-radius: 10px;
+      padding: 8px 4px;
+      min-height: 42px;
       text-align: center;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
+      position: relative;
+      transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
     [data-theme="dark"] .mg-card-nav-btn {
@@ -1985,13 +2425,15 @@
 
     .mg-card-nav-btn:hover {
       border-color: #94a3b8;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
     }
 
     .mg-card-nav-btn.active {
       border-color: #2563eb !important;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.45);
       background: #eff6ff !important;
+      transform: scale(1.05);
     }
     [data-theme="dark"] .mg-card-nav-btn.active {
       background: #1e3a8a !important;
@@ -2006,32 +2448,56 @@
       border-color: #059669 !important;
     }
 
-    .mg-nav-num {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #64748b;
+    .mg-nav-num-only {
+      font-size: 1.18rem;
+      font-weight: 950;
+      color: #1e293b;
+      line-height: 1;
+      font-family: inherit;
     }
-    .mg-card-nav-btn.solved .mg-nav-num {
-      color: #059669;
-    }
-    [data-theme="dark"] .mg-card-nav-btn.solved .mg-nav-num {
-      color: #6ee7b7;
-    }
-
-    .mg-nav-val {
-      font-size: 0.95rem;
-      font-weight: 900;
-      color: #0f172a;
-    }
-    [data-theme="dark"] .mg-nav-val {
+    [data-theme="dark"] .mg-nav-num-only {
       color: #f8fafc;
     }
-    .mg-card-nav-btn.solved .mg-nav-val {
+
+    .mg-card-nav-btn.solved .mg-nav-num-only {
       color: #047857;
     }
-    [data-theme="dark"] .mg-card-nav-btn.solved .mg-nav-val {
+    [data-theme="dark"] .mg-card-nav-btn.solved .mg-nav-num-only {
       color: #a7f3d0;
     }
+
+    .mg-nav-check {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      font-size: 0.65rem;
+      font-weight: 950;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.2);
+      border-radius: 50%;
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    [data-theme="dark"] .mg-nav-check {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.25);
+    }
+
+    /* Aksen Warna Tombol Mini Navigasi Kartu Kelompok */
+    .mg-card-nav-btn.mg-card-c1 { border-top: 3px solid #ef4444; }
+    .mg-card-nav-btn.mg-card-c2 { border-top: 3px solid #2563eb; }
+    .mg-card-nav-btn.mg-card-c3 { border-top: 3px solid #059669; }
+    .mg-card-nav-btn.mg-card-c4 { border-top: 3px solid #d97706; }
+    .mg-card-nav-btn.mg-card-c5 { border-top: 3px solid #7c3aed; }
+    .mg-card-nav-btn.mg-card-c6 { border-top: 3px solid #0891b2; }
+    .mg-card-nav-btn.mg-card-c7 { border-top: 3px solid #db2777; }
+    .mg-card-nav-btn.mg-card-c8 { border-top: 3px solid #65a30d; }
+    .mg-card-nav-btn.mg-card-c9 { border-top: 3px solid #4f46e5; }
+    .mg-card-nav-btn.mg-card-c10 { border-top: 3px solid #ea580c; }
 
     /* ACTIVE CARD BOX */
     .mg-active-card-box {
@@ -2528,6 +2994,871 @@
     .btn-coc-narrator-plaque:active {
       transform: scale(0.97);
     }
+
+    /* ==========================================================================
+       17. MODE LAYAR PENUH APLIKASI SECARA KESELURUHAN (FULLSCREEN)
+       ========================================================================== */
+    :fullscreen body, :-webkit-full-screen body {
+      overflow-y: auto;
+    }
+
+    #btnToggleAppFullscreen.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(2, 132, 199, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .fullscreen-btn-label {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       18. KARTU SOAL & MULTI-KELOMPOK HALAMAN 6 (MISI 2: PAHAMI TAKSON)
+       ========================================================================== */
+    .code-card-btn.answered-wrong {
+      background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 50%, #fecdd3 100%);
+      border-color: #e11d48;
+      outline-color: rgba(225, 29, 72, 0.45);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    [data-theme="dark"] .code-card-btn.answered-wrong {
+      background: linear-gradient(145deg, #4c0519 0%, #881337 50%, #2a0410 100%);
+      border-color: #fb7185;
+      outline-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .code-card-btn.answered-wrong .card-chip-badge {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    }
+
+    .code-card-btn.answered-wrong .card-page-hint {
+      color: #9f1239;
+      background: rgba(225, 29, 72, 0.14);
+    }
+
+    [data-theme="dark"] .code-card-btn.answered-wrong .card-page-hint {
+      color: #fecdd3;
+      background: rgba(251, 113, 133, 0.2);
+    }
+
+    .card-footer-badge.wrong-done {
+      background: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.3);
+    }
+
+    .digit-ring.wrong-ring {
+      background: radial-gradient(circle, #ffffff 0%, #ffe4e6 60%, #fb7185 100%);
+      border-color: #e11d48;
+    }
+
+    [data-theme="dark"] .digit-ring.wrong-ring {
+      background: radial-gradient(circle, #881337 0%, #9f1239 70%, #4c0519 100%);
+      border-color: #fb7185;
+    }
+
+    .digit-ring.wrong-ring .digit-value {
+      color: #9f1239;
+    }
+
+    [data-theme="dark"] .digit-ring.wrong-ring .digit-value {
+      color: #fecdd3;
+    }
+
+    /* Tag tipe soal mini pada grid navigasi multi-kelompok Misi 2 */
+    .mg-card-nav-btn.m2-nav-btn {
+      flex-direction: column;
+      gap: 2px;
+      padding: 5px 3px;
+      min-height: 46px;
+    }
+
+    .mg-nav-type-tag {
+      font-size: 0.58rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.2px;
+      line-height: 1;
+    }
+
+    [data-theme="dark"] .mg-nav-type-tag {
+      color: #94a3b8;
+    }
+
+    .mg-card-nav-btn.solved .mg-nav-type-tag {
+      color: #065f46;
+    }
+
+    [data-theme="dark"] .mg-card-nav-btn.solved .mg-nav-type-tag {
+      color: #a7f3d0;
+    }
+
+    .mg-card-nav-btn.wrong-done {
+      background: #fff1f2 !important;
+      border-color: #e11d48 !important;
+    }
+
+    [data-theme="dark"] .mg-card-nav-btn.wrong-done {
+      background: #4c0519 !important;
+      border-color: #fb7185 !important;
+    }
+
+    .mg-nav-wrong {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      font-size: 0.65rem;
+      font-weight: 950;
+      color: #e11d48;
+      background: rgba(225, 29, 72, 0.18);
+      border-radius: 50%;
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Kontrol Benar/Salah & Menjodohkan di Kolom Multi-Kelompok & Modal */
+    .mg-tf-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .mg-tf-btn {
+      flex: 1;
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    [data-theme="dark"] .mg-tf-btn {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .mg-tf-btn.btn-benar:hover {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .mg-tf-btn.btn-salah:hover {
+      border-color: #e11d48;
+      background: #fff1f2;
+      color: #9f1239;
+    }
+
+    .mg-match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .mg-match-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    [data-theme="dark"] .mg-match-option-btn {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+
+    .mg-match-option-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+      transform: translateX(2px);
+    }
+
+    [data-theme="dark"] .mg-match-option-btn:hover:not(:disabled) {
+      background: #1e3a8a;
+    }
+
+    .mg-match-option-btn.paired-used {
+      opacity: 0.55;
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      cursor: default;
+    }
+
+    [data-theme="dark"] .mg-match-option-btn.paired-used {
+      background: #064e3b;
+      border-color: #059669;
+      color: #a7f3d0;
+    }
+
+    .mg-wrong-callout {
+      background: #fff1f2;
+      border: 2px solid #e11d48;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    [data-theme="dark"] .mg-wrong-callout {
+      background: #4c0519;
+    }
+
+    .mg-wrong-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #be123c;
+    }
+
+    [data-theme="dark"] .mg-wrong-title {
+      color: #fda4af;
+    }
+
+    .mg-wrong-exp {
+      font-size: 0.84rem;
+      color: #881337;
+      line-height: 1.4;
+    }
+
+    [data-theme="dark"] .mg-wrong-exp {
+      color: #fecdd3;
+    }
+
+    .m2-modal-match-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all var(--transition-standard);
+    }
+
+    .m2-modal-match-btn:hover:not(:disabled) {
+      border-color: var(--brand-amber);
+      background: var(--bg-subtle);
+      transform: translateX(3px);
+    }
+
+    .m2-modal-match-btn.paired-used {
+      opacity: 0.6;
+      background: var(--brand-emerald-light);
+      border-color: var(--brand-emerald);
+      cursor: default;
+    }
+
+    /* ==========================================================================
+       19. MODAL PENAMPIL GAMBAR LKPD (MEMAHAMI, MENGAPLIKASI, MEREFLEKSI)
+       ========================================================================== */
+    #lkpdImageModal {
+      z-index: 10500;
+    }
+
+    .lkpd-image-modal-content {
+      max-width: 920px;
+      width: 95vw;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .lkpd-image-preview {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .btn-lkpd-image {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      font-weight: 800;
+    }
+
+    .btn-lkpd-image:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
+    }
+
+    /* ==========================================================================
+       20. RESPONSIVITAS PONSEL (ANDROID & IPHONE - ANTI TERHAMBUR & FONT NYAMAN)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .mg-top-bar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .mg-top-left,
+      .mg-top-center,
+      .mg-top-right {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .mg-title {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-header {
+        padding: 8px 12px;
+        padding-top: max(8px, env(safe-area-inset-top));
+      }
+
+      .header-container {
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .brand-group {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .brand-icon-svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .app-title-badge {
+        font-size: 1.15rem;
+        letter-spacing: 1.2px;
+      }
+
+      .team-pill {
+        font-size: 0.78rem;
+        padding: 3px 10px;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .icon-btn {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+
+      .page-indicator-text {
+        font-size: 0.78rem;
+        padding: 3px 8px;
+      }
+
+      .main-wrapper {
+        padding: 14px 10px 28px;
+      }
+
+      .bottom-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 20px;
+        padding: 12px;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      #navStatusLabel {
+        width: 100%;
+        text-align: center;
+        order: -1;
+        font-size: 0.85rem;
+      }
+
+      #btnPrevPage,
+      #btnNextPage {
+        flex: 1 1 44%;
+        min-width: 110px;
+      }
+
+      #btnBottomNavCover,
+      #btnBottomNavFullscreen {
+        font-size: 0.82rem;
+        padding: 8px 12px;
+        min-height: 40px;
+      }
+
+      /* Split-screen multi-kelompok pada layar ponsel potret agar tidak terhambur menyamping */
+      .mg-columns-container.mg-columns-2,
+      .mg-columns-container.mg-columns-3,
+      .mg-columns-container.mg-columns-4 {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 8px;
+        gap: 12px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .mg-group-column {
+        height: auto;
+        max-height: none;
+        min-height: 440px;
+      }
+
+      .mg-group-scroll-body {
+        max-height: 340px;
+      }
+
+      .mg-key {
+        height: 36px;
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+
+      .card-panel {
+        padding: 18px 14px;
+        border-radius: 20px;
+        border-width: 3px;
+        margin-bottom: 16px;
+      }
+
+      .wood-plaque-banner {
+        padding: 10px 12px;
+        gap: 8px;
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+
+      .wood-plaque-banner .page-title {
+        font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+        line-height: 1.25;
+        gap: 6px;
+      }
+
+      .plaque-leaf {
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .page-subtitle {
+        font-size: 0.94rem;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .btn {
+        min-width: 0;
+        max-width: 100%;
+        padding: 10px 16px;
+        font-size: 0.92rem;
+        min-height: 44px;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .btn-large {
+        font-size: 1rem;
+        padding: 12px 18px;
+        width: 100%;
+      }
+
+      /* Cover Page di ponsel */
+      .cover-canvas-ratio {
+        border-radius: 18px;
+        border-width: 3px;
+      }
+
+      .cover-interactive-input {
+        font-size: 16px; /* >= 16px mencegah auto-zoom iOS Safari */
+        padding-left: 10%;
+        padding-right: 4%;
+        border-width: 2px;
+      }
+
+      .cover-footer-bar {
+        border-radius: 16px;
+        padding: 8px 14px;
+        font-size: 0.82rem;
+        margin-top: 12px;
+      }
+
+      /* Input & Select >= 16px agar iOS tidak auto-zoom saat diketik */
+      .text-input,
+      select.text-input {
+        font-size: 16px;
+        padding: 10px 12px;
+        min-height: 44px;
+      }
+
+      /* Halaman 2: Tabel Meta & Capaian */
+      .meta-table,
+      .meta-table tbody,
+      .meta-table tr,
+      .meta-table th,
+      .meta-table td {
+        display: block;
+        width: 100% !important;
+      }
+
+      .meta-table tr {
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .meta-table th {
+        padding: 8px 12px 4px;
+        font-size: 0.85rem;
+        border-bottom: none;
+      }
+
+      .meta-table td {
+        padding: 2px 12px 10px;
+        font-size: 0.94rem;
+        border-bottom: none;
+      }
+
+      .objective-callout,
+      .cp-section {
+        padding: 14px 14px;
+      }
+
+      .objective-callout h3 {
+        font-size: 1.08rem;
+      }
+
+      /* Halaman 3: Petunjuk Misi */
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .step-card {
+        padding: 16px 14px;
+      }
+
+      /* Halaman 4 & 6: Mode Pengerjaan & Kartu Soal */
+      .mode-selection-panel {
+        padding: 12px 12px;
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+
+      .mode-btn-group {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 6px !important;
+      }
+
+      .mode-pill-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 8px;
+        font-size: 0.84rem;
+      }
+
+      .group-tab-btn {
+        padding: 6px 12px;
+        font-size: 0.82rem;
+      }
+
+      .mission-header-stats {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 12px;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .mission-header-stats > div {
+        justify-content: center;
+      }
+
+      .sub-section-tabs {
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+      }
+
+      .sub-tab-btn {
+        padding: 7px 11px;
+        font-size: 0.82rem;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .code-card-btn {
+        min-height: 158px;
+        padding: 11px 9px;
+        border-radius: 16px;
+        gap: 8px;
+        outline-offset: -4px;
+      }
+
+      .card-top-row {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .card-chip-badge {
+        font-size: 0.68rem;
+        padding: 2px 7px;
+      }
+
+      .card-page-hint {
+        font-size: 0.66rem;
+        padding: 2px 6px;
+      }
+
+      .card-num-circle,
+      .digit-ring {
+        width: 50px;
+        height: 50px;
+      }
+
+      .card-big-num,
+      .digit-value {
+        font-size: 1.55rem;
+      }
+
+      .card-topic-name {
+        font-size: 0.78rem;
+        line-height: 1.2;
+      }
+
+      .card-solved-label {
+        font-size: 0.7rem;
+      }
+
+      .card-footer-badge {
+        font-size: 0.7rem;
+        padding: 4px 6px;
+      }
+
+      /* Halaman 5: Gembok Takson */
+      .padlock-visual {
+        transform: scale(0.85);
+        margin-bottom: 14px;
+      }
+
+      .lock-slots-container {
+        gap: 6px;
+      }
+
+      .slot-input,
+      .slot-step-btn {
+        width: 44px;
+      }
+
+      .slot-input {
+        height: 50px;
+        font-size: 1.45rem;
+      }
+
+      /* Halaman 7: Dekode */
+      .recommendation-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px 12px;
+        gap: 8px;
+      }
+
+      .modules-nav {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .module-card-btn {
+        padding: 14px;
+      }
+
+      .modul-view select.text-input {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-top: 6px;
+        display: block !important;
+      }
+
+      .sortable-item {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+      }
+
+      /* Halaman 8 & 9: Timer & Refleksi */
+      .timer-card {
+        padding: 16px 14px;
+      }
+
+      .timer-display {
+        font-size: 2.5rem;
+      }
+
+      .timer-controls {
+        flex-wrap: wrap;
+      }
+
+      .reflection-card {
+        padding: 14px 14px;
+      }
+
+      .reflection-text {
+        font-size: 0.98rem;
+      }
+
+      /* Halaman 10: Profil & Tabel Tools */
+      .profile-card {
+        padding: 18px 14px;
+        gap: 14px;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .profile-avatar {
+        width: 96px;
+        height: 96px;
+      }
+
+      .profile-info {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .profile-name {
+        font-size: 1.25rem;
+      }
+
+      .tools-table th,
+      .tools-table td {
+        padding: 9px 10px;
+        font-size: 0.85rem;
+        word-break: break-word;
+      }
+
+      /* Modals pada ponsel */
+      .modal-overlay {
+        padding: 10px;
+      }
+
+      .modal-content {
+        padding: 20px 14px;
+        border-radius: 20px;
+        max-height: 92vh;
+        max-height: 92dvh;
+      }
+
+      .question-box {
+        font-size: 1.05rem;
+        margin: 12px 0 14px;
+        line-height: 1.45;
+      }
+
+      .tf-options-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .tf-btn {
+        font-size: 1rem;
+        padding: 12px 14px;
+        min-height: 46px;
+      }
+
+      .lkpd-image-modal-content {
+        padding: 14px 10px;
+        width: 96vw;
+      }
+
+      .lkpd-image-preview {
+        max-height: 78vh;
+        max-height: 78dvh;
+      }
+
+      /* Banner Pengumuman COC di ponsel */
+      .coc-narrator-banner {
+        bottom: 12px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-width: none;
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2699,7 +4030,7 @@
        ========================================================================== -->
   <header class="app-header">
     <div class="header-container">
-      <div class="brand-group">
+      <div class="brand-group" id="headerBrandGroup" title="Klik untuk Kembali ke Halaman Cover" style="cursor: pointer;">
         <!-- SVG Gembok Minimalis -->
         <svg class="brand-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="4" y="10" width="16" height="12" rx="3" />
@@ -2710,6 +4041,11 @@
       </div>
 
       <div class="header-actions">
+        <!-- Tombol Kembali ke Halaman Cover -->
+        <button class="icon-btn" id="btnHeaderGoCover" title="Kembali ke Halaman Cover (Halaman 1)" aria-label="Kembali ke Cover" style="display: none; font-size: 0.85rem; font-weight: 800; gap: 4px; padding: 6px 14px; width: auto; border-radius: 999px; background: rgba(245, 158, 11, 0.15); border: 1.5px solid var(--brand-amber); color: var(--brand-amber);">
+          🏠 Cover
+        </button>
+
         <span class="page-indicator-text" id="pageIndicatorText">Halaman 1 / 10</span>
 
         <!-- Tombol Efek Suara -->
@@ -2725,6 +4061,12 @@
         <!-- Tombol Mode Gelap/Terang -->
         <button class="icon-btn" id="btnToggleTheme" title="Ganti Tema Gelap/Terang" aria-label="Ganti Tema">
           <span id="themeIcon">🌓</span>
+        </button>
+
+        <!-- Tombol Layar Penuh Aplikasi Keseluruhan -->
+        <button class="icon-btn" id="btnToggleAppFullscreen" title="Tampilkan Layar Penuh Aplikasi (⛶)" aria-label="Toggle Layar Penuh">
+          <span id="fullscreenIcon">⛶</span>
+          <span class="fullscreen-btn-label" style="font-size: 0.85rem; font-weight: 800;">Layar Penuh</span>
         </button>
 
         <!-- Tombol Mode Guru -->
@@ -2767,10 +4109,13 @@
           </button>
         </div>
 
-        <!-- Tombol Narasi Suara Pengantar Cover -->
-        <div style="text-align: center; margin-top: 10px;">
-          <button type="button" class="btn-coc-narrator-plaque" onclick="CocNarrator.userInteracted = true; CocNarrator.play(1);" title="Dengarkan Suara Pengantar TAKSOKODE ala COC">
-            🎙️ Dengarkan Pengantar Misi (Ala COC)
+        <!-- Tombol Aksi Cepat Cover (Narasi & Layar Penuh) -->
+        <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-coc-narrator-plaque" onclick="CocNarrator.userInteracted = true; CocNarrator.play(1);" title="Dengarkan Suara Pengantar TAKSOKODE ala COC" style="margin: 0;">
+            🎙️ Narasi Pembuka (COC)
+          </button>
+          <button type="button" class="btn-coc-narrator-plaque" id="btnCoverFullscreen" onclick="AppFullscreen.toggle()" title="Tampilkan Aplikasi dalam Mode Layar Penuh" style="margin: 0; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border-color: #38bdf8; color: #ffffff;">
+            ⛶ Tampilkan Layar Penuh
           </button>
         </div>
 
@@ -2839,6 +4184,15 @@
             </li>
           </ul>
         </div>
+
+        <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+            🏠 Kembali ke Cover
+          </button>
+          <button class="btn btn-primary" onclick="goToPage(3)">
+            Lanjut ke Alur Misi ➜
+          </button>
+        </div>
       </div>
     </section>
 
@@ -2899,6 +4253,15 @@
             <p class="step-desc">Lanjutkan kegiatan Mengaplikasi dan Refleksi pada lembar LKPD cetak masing-masing secara individu.</p>
           </div>
         </div>
+
+        <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+            🏠 Kembali ke Cover
+          </button>
+          <button class="btn btn-primary" onclick="goToPage(4)">
+            Mulai Misi 1: Kumpulkan Kode ➜
+          </button>
+        </div>
       </div>
     </section>
 
@@ -2951,14 +4314,25 @@
           <span style="font-weight: 800; font-size: 1.1rem; color: var(--brand-amber);">
             Progres <span id="activeGroupStatsLabel">Tim Kode</span>: <span id="cardsSolvedCount">0</span> dari 10 kartu terjawab
           </span>
-          <button class="btn btn-secondary" id="btnGoToPadlock">
-            Menuju Gembok Takson ➜
-          </button>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+              🏠 Cover
+            </button>
+            <button class="btn btn-secondary" id="btnGoToPadlock">
+              Menuju Gembok Takson ➜
+            </button>
+          </div>
         </div>
 
         <!-- Grid 10 Kartu -->
         <div class="cards-grid" id="cardsGridContainer">
           <!-- Dibuat dinamis oleh JavaScript -->
+        </div>
+
+        <div style="margin-top: 20px; text-align: center;">
+          <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+            🏠 Kembali ke Cover
+          </button>
         </div>
       </div>
     </section>
@@ -3008,6 +4382,9 @@
             <button class="btn btn-secondary" id="btnShowCollectedDigits">
               📋 Lihat Digit yang Sudah Terkumpul
             </button>
+            <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+              🏠 Kembali ke Cover
+            </button>
           </div>
 
           <div id="lockSuccessCallout" style="display: none; margin-top: 24px; text-align: center; background: var(--brand-emerald-light); border: 2px solid var(--brand-emerald); padding: 18px 24px; border-radius: var(--radius-md);">
@@ -3034,84 +4411,99 @@
           <span class="plaque-leaf">🌿</span>
         </div>
         <p class="page-subtitle">
-          Selesaikan tiga tahapan kegiatan memahami bersama Tim Kode: Isian Singkat, Benar atau Salah, dan Menjodohkan.
+          Klik setiap <strong>Kartu Soal Memahami</strong> di bawah ini untuk menyelesaikan tantangan Isian Singkat (5 soal), Benar atau Salah (5 soal), dan Menjodohkan (5 pasangan).
         </p>
 
-        <!-- Sub-tabs Navigasi Misi 2 -->
+        <!-- PANEL PILIHAN MODE PENGERJAAN KARTU SOAL MEMAHAMI (INDIVIDU & KELOMPOK) -->
+        <div class="mode-selection-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;">
+            <div style="font-weight: 900; font-size: 1.05rem; color: #451a03; display: flex; align-items: center; gap: 8px;">
+              <span>🎯 Mode Pengerjaan:</span>
+            </div>
+            <div class="mode-btn-group" style="display: flex; flex-wrap: wrap; gap: 8px;" role="radiogroup" aria-label="Pilih Mode Pengerjaan Misi 2">
+              <button class="mode-pill-btn active" id="m2BtnModeIndividu" data-mode="individu">👤 Individu</button>
+              <button class="mode-pill-btn" id="m2BtnModeKelompok2" data-mode="kelompok2">👥 2 Kelompok</button>
+              <button class="mode-pill-btn" id="m2BtnModeKelompok3" data-mode="kelompok3">👥 3 Kelompok</button>
+              <button class="mode-pill-btn" id="m2BtnModeKelompok4" data-mode="kelompok4">👥 4 Kelompok</button>
+            </div>
+          </div>
+
+          <!-- TOMBOL BUKA LAYAR PENUH MULTI-KELOMPOK MISI 2 -->
+          <button class="btn btn-primary" id="m2BtnOpenMultiGroupFullscreen" style="display: none; width: 100%; margin-top: 8px; font-size: 1rem; font-weight: 800; background: linear-gradient(135deg, #059669 0%, #047857 100%); justify-content: center; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);">
+            🖥️ Buka Layar Penuh Multi-Kelompok (Split Screen &amp; Keyboard Mandiri)
+          </button>
+
+          <!-- TAB KELOMPOK MISI 2 (Muncul saat mode kelompok aktif) -->
+          <div id="m2GroupTabsContainer" style="display: none; border-top: 1px dashed #d97706; padding-top: 12px; margin-top: 8px;">
+            <div style="font-size: 0.9rem; font-weight: 800; color: #78350f; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+              <span>Pilih Kelompok Aktif (Setiap kelompok mengerjakan 15 kartu soal secara mandiri):</span>
+              <span style="font-size: 0.8rem; background: #fef3c7; color: #92400e; padding: 2px 10px; border-radius: 999px; border: 1px solid #d97706;">Progres mandiri tiap kelompok</span>
+            </div>
+            <div class="group-tabs-list" id="m2GroupTabsList" style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <!-- Tab kelompok diisi dinamis oleh JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-header-stats">
+          <span style="font-weight: 800; font-size: 1.1rem; color: var(--brand-amber);">
+            Progres <span id="m2ActiveGroupStatsLabel">Tim Kode</span>: <span id="m2CardsSolvedCount">0</span> dari 15 kartu soal terjawab
+          </span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-lkpd-image" id="btnShowImgMemahami" title="Lihat Gambar LKPD Memahami">
+              🖼️ Gambar Memahami
+            </button>
+            <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+              🏠 Cover
+            </button>
+            <button class="btn btn-success" id="btnFinishMisi2Summary">
+              📊 Ringkasan &amp; Lanjut Dekode ➜
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-tabs Filter Kartu Soal Misi 2 -->
         <div class="sub-section-tabs" role="tablist">
-          <button class="sub-tab-btn active" id="tabBtnSectionA" data-section="A">
-            1. Isian Singkat
+          <button class="sub-tab-btn active" id="tabBtnM2All" data-filter="ALL">
+            🃏 Semua Kartu (15)
           </button>
-          <button class="sub-tab-btn" id="tabBtnSectionB" data-section="B">
-            2. Benar atau Salah
+          <button class="sub-tab-btn" id="tabBtnSectionA" data-filter="A">
+            1. Isian Singkat (5)
           </button>
-          <button class="sub-tab-btn" id="tabBtnSectionC" data-section="C">
-            3. Menjodohkan
+          <button class="sub-tab-btn" id="tabBtnSectionB" data-filter="B">
+            2. Benar atau Salah (5)
+          </button>
+          <button class="sub-tab-btn" id="tabBtnSectionC" data-filter="C">
+            3. Menjodohkan (5)
           </button>
         </div>
 
-        <!-- Bagian A: Isian Singkat -->
-        <div id="subSectionA" class="sub-section-content">
-          <h3 style="margin-bottom: 16px; color: var(--brand-amber);">Bagian A: Isian Singkat (5 Soal)</h3>
-          <div id="containerSectionA">
-            <!-- 5 Soal diisi via JS -->
-          </div>
-          <div style="text-align: right; margin-top: 20px;">
-            <button class="btn btn-primary" id="btnNextToSectionB">
-              Lanjut ke Benar atau Salah ➜
-            </button>
-          </div>
-        </div>
-
-        <!-- Bagian B: Benar atau Salah -->
-        <div id="subSectionB" class="sub-section-content" style="display: none;">
-          <h3 style="margin-bottom: 16px; color: var(--brand-amber);">Bagian B: Benar atau Salah (5 Soal)</h3>
-          <div id="containerSectionB">
-            <!-- 5 Soal diisi via JS -->
-          </div>
-          <div style="text-align: right; margin-top: 20px;">
-            <button class="btn btn-primary" id="btnNextToSectionC">
-              Lanjut ke Menjodohkan ➜
-            </button>
-          </div>
-        </div>
-
-        <!-- Bagian C: Menjodohkan -->
-        <div id="subSectionC" class="sub-section-content" style="display: none;">
-          <h3 style="margin-bottom: 8px; color: var(--brand-amber);">Bagian C: Menjodohkan Pasangan Takson</h3>
-          <p style="color: var(--text-muted); margin-bottom: 16px;">
-            Sentuh satu item di kolom kiri, lalu sentuh pasangannya di kolom kanan (bisa juga seret & lepaskan).
-          </p>
-
-          <div class="matching-container">
-            <div class="match-column" id="matchingLeftCol">
-              <!-- Item Kiri -->
-            </div>
-            <div class="match-column" id="matchingRightCol">
-              <!-- Item Kanan (Diacak) -->
-            </div>
-          </div>
-
-          <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-            <button class="btn btn-secondary" id="btnResetMatching">
-              🔄 Ulangi Menjodohkan
-            </button>
-            <button class="btn btn-success" id="btnFinishSectionC">
-              Selesaikan Misi 2 & Lihat Ringkasan ➜
-            </button>
-          </div>
+        <!-- Grid Kartu Soal Misi 2 -->
+        <div class="cards-grid" id="misi2CardsGridContainer">
+          <!-- 15 Kartu Soal diisi dinamis oleh JavaScript -->
         </div>
 
         <!-- Ringkasan Hasil Misi 2 -->
         <div id="misi2SummaryBox" style="display: none; margin-top: 30px; background: var(--bg-surface-elevated); border: 2px solid var(--brand-amber); border-radius: var(--radius-md); padding: 24px;">
-          <h3 style="color: var(--brand-amber); font-size: 1.4rem; margin-bottom: 12px;">📊 Ringkasan Hasil Belajar Tim Kode</h3>
+          <h3 id="misi2SummaryTitle" style="color: var(--brand-amber); font-size: 1.4rem; margin-bottom: 12px;">📊 Ringkasan Hasil Belajar Tim Kode</h3>
           <p id="misi2ScoreText" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 14px;"></p>
+          <div id="misi2GroupSummaryBar" style="display: none; margin-bottom: 16px;"></div>
           <div id="misi2MistakesList" style="margin-bottom: 20px;"></div>
-          <button class="btn btn-primary btn-large" id="btnGoToDekode">
-            Lanjut ke Dekode (Penguatan) ➜
-          </button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+              🏠 Kembali ke Cover
+            </button>
+            <button class="btn btn-primary btn-large" id="btnGoToDekode">
+              Lanjut ke Dekode (Penguatan) ➜
+            </button>
+          </div>
         </div>
 
+        <div style="margin-top: 20px; text-align: center;">
+          <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+            🏠 Kembali ke Cover
+          </button>
+        </div>
       </div>
     </section>
 
@@ -3287,6 +4679,14 @@
           </div>
         </div>
 
+        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+            🏠 Kembali ke Cover
+          </button>
+          <button class="btn btn-primary" onclick="goToPage(8)">
+            Lanjut ke Misi 3: Terapkan Takson ➜
+          </button>
+        </div>
       </div>
     </section>
 
@@ -3309,6 +4709,11 @@
           <p style="font-size: 1.15rem; font-weight: 700;">
             “Kerjakan kegiatan <strong>Mengaplikasi</strong> di LKPD cetak secara individu.”
           </p>
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn btn-lkpd-image" id="btnShowImgMengaplikasi" title="Lihat Gambar LKPD Mengaplikasi">
+              🖼️ Lihat Gambar LKPD Mengaplikasi
+            </button>
+          </div>
         </div>
 
         <!-- Kotak Catatan Guru -->
@@ -3334,7 +4739,10 @@
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 30px;">
+        <div style="text-align: center; margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+            🏠 Kembali ke Cover
+          </button>
           <button class="btn btn-success btn-large" id="btnDoneMission3">
             Saya Sudah Selesai Mengerjakan LKPD ➜
           </button>
@@ -3361,6 +4769,11 @@
           <p style="font-size: 1.15rem; font-weight: 700;">
             “Kerjakan kegiatan <strong>Merefleksi</strong> di LKPD cetak secara individu.”
           </p>
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn btn-lkpd-image" id="btnShowImgMerefleksi" title="Lihat Gambar LKPD Merefleksi">
+              🖼️ Lihat Gambar LKPD Merefleksi
+            </button>
+          </div>
         </div>
 
         <p style="margin-bottom: 16px; font-weight: 700; color: var(--text-muted);">
@@ -3371,7 +4784,10 @@
           <!-- 3 Pertanyaan Refleksi diisi dari CONFIG -->
         </div>
 
-        <div style="text-align: center; margin-top: 32px;">
+        <div style="text-align: center; margin-top: 32px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-secondary" onclick="goToPage(1)" title="Kembali ke Halaman Cover">
+            🏠 Kembali ke Cover
+          </button>
           <button class="btn btn-primary btn-large" id="btnProceedToProfile">
             Lihat Profil Pengembang & Ringkasan Akhir ➜
           </button>
@@ -3444,6 +4860,12 @@
       <button class="btn btn-secondary" id="btnPrevPage">
         ⬅ Kembali
       </button>
+      <button class="btn btn-secondary" id="btnBottomNavCover" title="Kembali ke Halaman Cover" style="display: none;">
+        🏠 Cover
+      </button>
+      <button class="btn btn-secondary" id="btnBottomNavFullscreen" title="Layar Penuh Aplikasi (⛶)" onclick="AppFullscreen.toggle()">
+        ⛶ Layar Penuh
+      </button>
       <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-muted);" id="navStatusLabel">
         Halaman 1 dari 10
       </div>
@@ -3471,7 +4893,7 @@
         <label for="inputCardAnswer" style="font-weight: 700; font-size: 0.95rem;">
           Jawabanmu (satu kata):
         </label>
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <input type="text" id="inputCardAnswer" class="text-input" placeholder="Ketik satu kata..." autocomplete="off">
           <button class="btn btn-primary" id="btnCheckCardAnswer">Periksa</button>
         </div>
@@ -3528,7 +4950,7 @@
 
       <div id="teacherPinEntryBox">
         <label for="inputTeacherPin" style="font-weight: 700; font-size: 0.95rem;">PIN Guru:</label>
-        <div style="display: flex; gap: 10px; margin-top: 6px;">
+        <div style="display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap;">
           <input type="password" id="inputTeacherPin" class="text-input" placeholder="Masukkan PIN" maxlength="10">
           <button class="btn btn-primary" id="btnVerifyTeacherPin">Masuk</button>
         </div>
@@ -3575,6 +4997,9 @@
         <button type="button" class="mg-btn-sub" id="mgBtnMode4" data-mode="kelompok4">👥 4 Layar</button>
       </div>
       <div class="mg-top-right">
+        <button type="button" class="btn btn-secondary" id="mgBtnGoToCover" style="padding: 6px 12px; font-size: 0.85rem;" title="Kembali ke Halaman Cover">
+          🏠 Cover
+        </button>
         <button type="button" class="btn-coc-narrator-plaque" id="mgBtnCocVoice" style="margin: 0; padding: 5px 12px; font-size: 0.82rem;" title="Dengarkan Pengantar Misi 1 (COC)">
           🎙️ Narasi Misi
         </button>
@@ -3593,6 +5018,96 @@
     <!-- WADAH KOLOM SPLIT SCREEN TIAP KELOMPOK -->
     <div class="mg-columns-container" id="mgColumnsContainer">
       <!-- Diisi secara dinamis oleh JavaScript berdasarkan jumlah kelompok yang dipilih -->
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: KARTU SOAL MEMAHAMI (MISI 2)
+       ========================================================================== -->
+  <div class="modal-overlay" id="misi2CardModal" role="dialog" aria-modal="true" aria-labelledby="m2ModalSubtitle">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="btnCloseM2CardModal" aria-label="Tutup">×</button>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-right: 44px;">
+        <div style="font-size: 0.9rem; font-weight: 800; color: var(--brand-amber); text-transform: uppercase;" id="m2ModalSubtitle">
+          Kartu Soal Memahami #1
+        </div>
+        <button type="button" class="btn btn-lkpd-image" id="btnModalShowImgMemahami" style="padding: 5px 12px; font-size: 0.8rem;" title="Lihat Gambar LKPD Memahami">
+          🖼️ Gambar Memahami
+        </button>
+      </div>
+      <h3 class="question-box" id="m2ModalQuestion">
+        Pertanyaan soal memahami...
+      </h3>
+
+      <div id="m2ModalInteractiveBody" style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Diisi dinamis sesuai tipe soal A (Isian), B (Benar/Salah), C (Menjodohkan) -->
+      </div>
+
+      <div class="feedback-message" id="m2ModalFeedback"></div>
+
+      <div id="m2ModalNextWrap" style="display: none; margin-top: 16px; text-align: right;">
+        <button type="button" class="btn btn-success" id="btnM2ModalNextUnsolved">
+          Lanjut ke Kartu Belum Terjawab ➜
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL / OVERLAY: MODE KELOMPOK LAYAR PENUH MISI 2 (PAHAMI TAKSON)
+       ========================================================================== -->
+  <div class="multi-group-fullscreen-overlay" id="misi2MultiGroupOverlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Layar Penuh Mode Kelompok Misi 2">
+    <!-- BAR NAVIGASI ATAS -->
+    <header class="mg-top-bar">
+      <div class="mg-top-left">
+        <span class="mg-logo-badge">🧠 PAHAMI TAKSON</span>
+        <h2 class="mg-title">Misi 2: Layar Penuh Kelompok</h2>
+        <span class="mg-mode-indicator" id="m2MgCurrentModeBadge">👥 2 Kelompok</span>
+      </div>
+      <div class="mg-top-center">
+        <span style="font-size: 0.85rem; font-weight: 700; color: #cbd5e1; margin-right: 4px;">Bagi Layar:</span>
+        <button type="button" class="mg-btn-sub" id="m2MgBtnMode2" data-mode="kelompok2">👥 2 Layar</button>
+        <button type="button" class="mg-btn-sub" id="m2MgBtnMode3" data-mode="kelompok3">👥 3 Layar</button>
+        <button type="button" class="mg-btn-sub" id="m2MgBtnMode4" data-mode="kelompok4">👥 4 Layar</button>
+      </div>
+      <div class="mg-top-right">
+        <button type="button" class="btn btn-lkpd-image" id="m2MgBtnShowImgMemahami" style="padding: 6px 12px; font-size: 0.84rem;" title="Lihat Gambar LKPD Memahami">
+          🖼️ Gambar Memahami
+        </button>
+        <button type="button" class="btn btn-secondary" id="m2MgBtnGoToCover" style="padding: 6px 12px; font-size: 0.85rem;" title="Kembali ke Halaman Cover">
+          🏠 Cover
+        </button>
+        <button type="button" class="btn-coc-narrator-plaque" id="m2MgBtnCocVoice" style="margin: 0; padding: 5px 12px; font-size: 0.82rem;" title="Dengarkan Pengantar Misi 2 (COC)">
+          🎙️ Narasi Misi
+        </button>
+        <button type="button" class="btn btn-secondary" id="m2MgBtnToggleBrowserFs" style="padding: 6px 12px; font-size: 0.85rem;" title="Toggle Mode Layar Penuh Peramban">
+          ⛶ Layar Penuh
+        </button>
+        <button type="button" class="btn btn-primary" id="m2MgBtnGoToSummary" style="padding: 6px 14px; font-size: 0.85rem; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+          Ringkasan &amp; Dekode ➜
+        </button>
+        <button type="button" class="mg-close-btn" id="m2MgBtnClose" title="Tutup Layar Penuh &amp; Kembali ke Halaman 6" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+    </header>
+
+    <!-- WADAH KOLOM SPLIT SCREEN TIAP KELOMPOK MISI 2 -->
+    <div class="mg-columns-container" id="m2MgColumnsContainer">
+      <!-- Diisi secara dinamis oleh JavaScript -->
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: PENAMPIL GAMBAR LKPD (MEMAHAMI / MENGAPLIKASI / MEREFLEKSI)
+       ========================================================================== -->
+  <div class="modal-overlay" id="lkpdImageModal" role="dialog" aria-modal="true" aria-labelledby="lkpdImageModalTitle">
+    <div class="modal-content lkpd-image-modal-content">
+      <button class="modal-close-btn" id="btnCloseLkpdImageModal" aria-label="Tutup">×</button>
+      <h3 style="color: var(--brand-amber); font-size: 1.35rem; margin-bottom: 14px; padding-right: 36px;" id="lkpdImageModalTitle">
+        🖼️ Lembar Kegiatan LKPD
+      </h3>
+      <img id="lkpdImageModalImg" class="lkpd-image-preview" src="" alt="Gambar Lembar Kegiatan LKPD">
     </div>
   </div>
 
@@ -3697,60 +5212,80 @@
       cardsData: [
         {
           id: 1,
+          topic: "Ilmu Klasifikasi",
+          icon: "🔬",
           question: "Ilmu tentang klasifikasi makhluk hidup disebut ...",
           answers: ["taksonomi"],
           page: 145
         },
         {
           id: 2,
+          topic: "Kelompok Takson",
+          icon: "🧬",
           question: "Hasil dari klasifikasi makhluk hidup adalah terbentuknya kelompok-kelompok makhluk hidup yang memiliki banyak persamaan disebut dengan ...",
           answers: ["takson"],
           page: 146
         },
         {
           id: 3,
+          topic: "Takson Tertinggi",
+          icon: "👑",
           question: "Kingdom (bagi hewan) dan ... (bagi tumbuhan) merupakan tingkatan takson tertinggi.",
           answers: ["regnum"],
           page: 146
         },
         {
           id: 4,
+          topic: "Anggota Takson",
+          icon: "📊",
           question: "Semakin tinggi tingkatan takson maka semakin ... anggota takson.",
           answers: ["banyak"],
           page: 146
         },
         {
           id: 5,
+          topic: "Divisi Tumbuhan",
+          icon: "🌱",
           question: "Khusus untuk divisi tumbuhan, nama divisi selalu menggunakan akhiran ...",
           answers: ["phyta", "-phyta"],
           page: 147
         },
         {
           id: 6,
+          topic: "Kelas Tumbuhan",
+          icon: "🍃",
           question: "Nama kelas pada tumbuhan diberi akhiran ...",
           answers: ["opsida", "-opsida"],
           page: 147
         },
         {
           id: 7,
+          topic: "Familia Tumbuhan",
+          icon: "🌺",
           question: "Nama akhiran takson familia pada tumbuhan menggunakan akhiran ...",
           answers: ["aceae", "-aceae"],
           page: 147
         },
         {
           id: 8,
+          topic: "Keturunan Fertil",
+          icon: "🐾",
           question: "Suatu organisme dikatakan satu spesies dengan organisme lainnya jika dikawinkan dapat menghasilkan keturunan yang ...",
           answers: ["fertil"],
           page: "147-148"
         },
         {
           id: 9,
+          topic: "Tata Nama Ilmiah",
+          icon: "📜",
           question: "Tata nama penulisan spesies menggunakan aturan ... nomenclature.",
           answers: ["binomial"],
           page: 148
         },
         {
           id: 10,
+          topic: "Kultivar Pertanian",
+          icon: "🌾",
           question: "Pada bidang pertanian, varietas disebut dengan ...",
           answers: ["kultivar"],
           page: 148
@@ -3829,7 +5364,25 @@
         { id: "C3", left: "<i>Rosa sinensis</i>", rightText: "Contoh penulisan nama spesies", matchKey: "c" },
         { id: "C4", left: "<i>Zea mays</i> var <i>tunicata</i>", rightText: "Contoh penulisan varietas", matchKey: "d" },
         { id: "C5", left: "<i>Zea mays</i> 'tunicata'", rightText: "Contoh penulisan kultivar", matchKey: "e" }
-      ]
+      ],
+      // Metadata 15 Kartu Soal Memahami (Misi 2)
+      misi2CardsMeta: {
+        A1: { cardNum: 1, topic: "Urutan Takson", icon: "🪜", typeLabel: "Isian Singkat", shortTag: "✏️ Isian", colorClass: "card-c1" },
+        A2: { cardNum: 2, topic: "Takson Divisi", icon: "🌱", typeLabel: "Isian Singkat", shortTag: "✏️ Isian", colorClass: "card-c2" },
+        A3: { cardNum: 3, topic: "Takson Kelas", icon: "🍃", typeLabel: "Isian Singkat", shortTag: "✏️ Isian", colorClass: "card-c3" },
+        A4: { cardNum: 4, topic: "Nama Genus", icon: "🧬", typeLabel: "Isian Singkat", shortTag: "✏️ Isian", colorClass: "card-c4" },
+        A5: { cardNum: 5, topic: "Varietas Khusus", icon: "🌺", typeLabel: "Isian Singkat", shortTag: "✏️ Isian", colorClass: "card-c5" },
+        B1: { cardNum: 6, topic: "Persamaan Takson", icon: "📊", typeLabel: "Benar / Salah", shortTag: "⚖️ B/S", colorClass: "card-c6" },
+        B2: { cardNum: 7, topic: "Famili vs Ordo", icon: "🔼", typeLabel: "Benar / Salah", shortTag: "⚖️ B/S", colorClass: "card-c7" },
+        B3: { cardNum: 8, topic: "Jumlah Kata Spesies", icon: "📜", typeLabel: "Benar / Salah", shortTag: "⚖️ B/S", colorClass: "card-c8" },
+        B4: { cardNum: 9, topic: "Kata Kedua Spesifik", icon: "🔍", typeLabel: "Benar / Salah", shortTag: "⚖️ B/S", colorClass: "card-c9" },
+        B5: { cardNum: 10, topic: "Penulisan Kultivar", icon: "🌾", typeLabel: "Benar / Salah", shortTag: "⚖️ B/S", colorClass: "card-c10" },
+        C1: { cardNum: 11, topic: "Pasangan: Rosa", icon: "🌹", typeLabel: "Menjodohkan", shortTag: "🔗 Jodoh", colorClass: "card-c1" },
+        C2: { cardNum: 12, topic: "Pasangan: sinensis", icon: "🏷️", typeLabel: "Menjodohkan", shortTag: "🔗 Jodoh", colorClass: "card-c2" },
+        C3: { cardNum: 13, topic: "Pasangan: Spesies", icon: "🌿", typeLabel: "Menjodohkan", shortTag: "🔗 Jodoh", colorClass: "card-c3" },
+        C4: { cardNum: 14, topic: "Pasangan: Varietas", icon: "🌽", typeLabel: "Menjodohkan", shortTag: "🔗 Jodoh", colorClass: "card-c4" },
+        C5: { cardNum: 15, topic: "Pasangan: Kultivar", icon: "🌾", typeLabel: "Menjodohkan", shortTag: "🔗 Jodoh", colorClass: "card-c5" }
+      }
     };
 
     /**
@@ -3848,6 +5401,10 @@
       cardsSolved: {}, // Fallback kompatibilitas
       padlockUnlocked: false,
       teacherModeActive: false,
+      misi2PlayMode: "individu", // "individu" | "kelompok2" | "kelompok3" | "kelompok4"
+      misi2ActiveGroupIndex: 0,
+      misi2Filter: "ALL", // "ALL" | "A" | "B" | "C"
+      misi2GroupData: {}, // { [key]: { answersA: {}, answersB: {}, pairsC: {}, errors: {} } }
       misi2Errors: {}, // { "A1": count, "B2": count, ... }
       misi2SectionCompleted: { A: false, B: false, C: false },
       misi2UserAnswersA: {},
@@ -3931,6 +5488,50 @@
         this.save();
       },
 
+      getMisi2GroupCount() {
+        if (this.misi2PlayMode === "kelompok2") return 2;
+        if (this.misi2PlayMode === "kelompok3") return 3;
+        if (this.misi2PlayMode === "kelompok4") return 4;
+        return 1;
+      },
+
+      getMisi2GroupKey(groupIdx = this.misi2ActiveGroupIndex) {
+        return `${this.misi2PlayMode}_${groupIdx}`;
+      },
+
+      getMisi2GroupName(groupIdx = this.misi2ActiveGroupIndex) {
+        if (this.misi2PlayMode === "individu") {
+          return this.teamName || "Individu";
+        }
+        return `Kelompok ${groupIdx + 1}`;
+      },
+
+      getMisi2GroupState(groupIdx = this.misi2ActiveGroupIndex) {
+        const key = this.getMisi2GroupKey(groupIdx);
+        if (!this.misi2GroupData[key]) {
+          this.misi2GroupData[key] = {
+            answersA: {},
+            answersB: {},
+            pairsC: {},
+            errors: {}
+          };
+        }
+        return this.misi2GroupData[key];
+      },
+
+      getMisi2SolvedCount(groupIdx = this.misi2ActiveGroupIndex) {
+        const st = this.getMisi2GroupState(groupIdx);
+        return Object.keys(st.answersA).length + Object.keys(st.answersB).length + Object.keys(st.pairsC).length;
+      },
+
+      syncActiveMisi2LegacyFields() {
+        const st = this.getMisi2GroupState(this.misi2ActiveGroupIndex);
+        this.misi2Errors = { ...st.errors };
+        this.misi2UserAnswersA = { ...st.answersA };
+        this.misi2UserAnswersB = { ...st.answersB };
+        this.misi2UserPairsC = { ...st.pairsC };
+      },
+
       load() {
         try {
           const raw = localStorage.getItem("TAKSOKODE_STATE_V1");
@@ -3943,6 +5544,16 @@
                 "individu_0": { ...this.cardsSolved }
               };
             }
+            if (!this.misi2GroupData || Object.keys(this.misi2GroupData).length === 0) {
+              this.misi2GroupData = {
+                "individu_0": {
+                  answersA: { ...(this.misi2UserAnswersA || {}) },
+                  answersB: { ...(this.misi2UserAnswersB || {}) },
+                  pairsC: { ...(this.misi2UserPairsC || {}) },
+                  errors: { ...(this.misi2Errors || {}) }
+                }
+              };
+            }
           }
         } catch (e) {
           console.warn("Storage tidak tersedia, menggunakan memori RAM.");
@@ -3951,6 +5562,7 @@
 
       save() {
         try {
+          this.syncActiveMisi2LegacyFields();
           const dump = {
             currentPage: this.currentPage,
             teamName: this.teamName,
@@ -3960,6 +5572,10 @@
             groupPadlockUnlocked: this.groupPadlockUnlocked,
             cardsSolved: this.cardsSolved,
             padlockUnlocked: this.padlockUnlocked,
+            misi2PlayMode: this.misi2PlayMode,
+            misi2ActiveGroupIndex: this.misi2ActiveGroupIndex,
+            misi2Filter: this.misi2Filter,
+            misi2GroupData: this.misi2GroupData,
             misi2Errors: this.misi2Errors,
             misi2SectionCompleted: this.misi2SectionCompleted,
             misi2UserAnswersA: this.misi2UserAnswersA,
@@ -3982,6 +5598,10 @@
         this.cardsSolved = {};
         this.padlockUnlocked = false;
         this.teacherModeActive = false;
+        this.misi2PlayMode = "individu";
+        this.misi2ActiveGroupIndex = 0;
+        this.misi2Filter = "ALL";
+        this.misi2GroupData = {};
         this.misi2Errors = {};
         this.misi2SectionCompleted = { A: false, B: false, C: false };
         this.misi2UserAnswersA = {};
@@ -4008,9 +5628,13 @@
       renderModeSelector();
       renderCardsGrid();
       renderLockSlots();
+      renderMisi2ModeSelector();
       renderMisi2();
       renderDekodeModul1();
       initEventListeners();
+      if (typeof AppFullscreen !== "undefined") {
+        AppFullscreen.init();
+      }
       if (typeof CocNarrator !== "undefined") {
         CocNarrator.init();
       }
@@ -4102,6 +5726,86 @@
         teacherJumpContainer.appendChild(btn);
       }
     }
+
+    /**
+     * ========================================================================
+     * CONTROLLER: LAYAR PENUH APLIKASI KESELURUHAN (FULLSCREEN API)
+     * Mengatur mode fullscreen untuk seluruh antarmuka TAKSOKODE pada IFP,
+     * Smartboard, Proyektor, Komputer, maupun Tablet.
+     * ========================================================================
+     */
+    const AppFullscreen = {
+      isFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      },
+
+      toggle() {
+        SoundEffects.playClick();
+        if (!this.isFullscreen()) {
+          const docEl = document.documentElement;
+          if (docEl.requestFullscreen) {
+            docEl.requestFullscreen().catch(err => console.warn("Fullscreen request:", err));
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+          } else if (docEl.msRequestFullscreen) {
+            docEl.msRequestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(err => console.warn("Exit fullscreen:", err));
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+        }
+        setTimeout(() => this.updateUI(), 100);
+      },
+
+      updateUI() {
+        const isFs = this.isFullscreen();
+
+        // Tombol Header
+        const icon = document.getElementById("fullscreenIcon");
+        const headerBtn = document.getElementById("btnToggleAppFullscreen");
+        if (icon) {
+          icon.textContent = isFs ? "🗗" : "⛶";
+        }
+        if (headerBtn) {
+          headerBtn.title = isFs ? "Keluar dari Layar Penuh (Esc)" : "Tampilkan Layar Penuh Aplikasi (⛶)";
+          headerBtn.classList.toggle("active", isFs);
+        }
+
+        // Tombol Cover (Page 1)
+        const coverFsBtn = document.getElementById("btnCoverFullscreen");
+        if (coverFsBtn) {
+          coverFsBtn.innerHTML = isFs ? "🗗 Keluar Layar Penuh" : "⛶ Tampilkan Layar Penuh";
+        }
+
+        // Tombol Navigasi Bawah
+        const bottomFsBtn = document.getElementById("btnBottomNavFullscreen");
+        if (bottomFsBtn) {
+          bottomFsBtn.innerHTML = isFs ? "🗗 Layar Normal" : "⛶ Layar Penuh";
+        }
+      },
+
+      init() {
+        document.addEventListener("fullscreenchange", () => this.updateUI());
+        document.addEventListener("webkitfullscreenchange", () => this.updateUI());
+        document.addEventListener("mozfullscreenchange", () => this.updateUI());
+        document.addEventListener("MSFullscreenChange", () => this.updateUI());
+
+        // Keyboard Shortcut 'F' untuk toggle fullscreen
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "f" || e.key === "F") {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+            if (activeTag !== "input" && activeTag !== "textarea") {
+              this.toggle();
+            }
+          }
+        });
+      }
+    };
 
     /**
      * ========================================================================
@@ -4328,9 +6032,19 @@
       document.getElementById("pageIndicatorText").textContent = `Halaman ${pageNum} / ${AppState.totalPages}`;
       document.getElementById("navStatusLabel").textContent = `Halaman ${pageNum} dari ${AppState.totalPages}`;
 
-      // Status Tombol Navigasi Bawah
+      // Status Tombol Navigasi Bawah & Tombol Cover
       document.getElementById("btnPrevPage").disabled = (pageNum === 1);
       document.getElementById("btnNextPage").disabled = (pageNum === AppState.totalPages);
+
+      const btnBottomCover = document.getElementById("btnBottomNavCover");
+      if (btnBottomCover) {
+        btnBottomCover.style.display = pageNum === 1 ? "none" : "inline-flex";
+      }
+
+      const btnHeaderCover = document.getElementById("btnHeaderGoCover");
+      if (btnHeaderCover) {
+        btnHeaderCover.style.display = pageNum === 1 ? "none" : "inline-flex";
+      }
 
       // Jika menuju Dekode, hitung rekomendasi modul otomatis
       if (pageNum === 7) {
@@ -4637,11 +6351,12 @@
           const digit = groupDigits[card.id - 1];
           const isActive = card.id === activeCardId;
           html += `
-            <button type="button" class="mg-card-nav-btn ${isActive ? "active" : ""} ${isCardSolved ? "solved" : ""}"
+            <button type="button" class="mg-card-nav-btn mg-card-c${card.id} ${isActive ? "active" : ""} ${isCardSolved ? "solved" : ""}"
                     onclick="MultiGroupController.selectCard(${groupIdx}, ${card.id})"
-                    aria-label="Kelompok ${groupIdx + 1} Kartu ${card.id}">
-              <span class="mg-nav-num">K-${card.id}</span>
-              <span class="mg-nav-val">${isCardSolved ? `✓ ${digit}` : "?"}</span>
+                    aria-label="Kelompok ${groupIdx + 1} Kartu ${card.id}"
+                    title="Kartu ${card.id}: ${card.topic || ''}">
+              <span class="mg-nav-num-only">${card.id}</span>
+              ${isCardSolved ? `<span class="mg-nav-check" title="Terjawab (Digit: ${digit})">✓</span>` : ""}
             </button>
           `;
         });
@@ -4652,7 +6367,7 @@
             <!-- Detail Pertanyaan Kartu Aktif -->
             <div class="mg-active-card-box">
               <div class="mg-card-header-bar">
-                <span class="mg-card-badge">KARTU #${activeCard.id}</span>
+                <span class="mg-card-badge">${activeCard.icon || ''} Kartu ${activeCard.id} • ${activeCard.topic || ''}</span>
                 <span class="mg-page-badge">📖 Buku IPA Hlm. ${activeCard.page}</span>
               </div>
               <div class="mg-question-text">
@@ -4889,16 +6604,33 @@
         if (isSolved) solvedCount++;
 
         const cardBtn = document.createElement("button");
-        cardBtn.className = `code-card-btn ${isSolved ? "solved" : ""}`;
-        cardBtn.setAttribute("aria-label", `Kartu ${card.id}: ${isSolved ? "Terjawab" : "Terkunci"}`);
+        cardBtn.className = `code-card-btn card-c${card.id} ${isSolved ? "solved" : ""}`;
+        cardBtn.setAttribute("aria-label", `Kartu ${card.id}: ${isSolved ? "Terjawab" : "Buka Kartu"}`);
 
         const digitVal = activeDigits[card.id - 1];
 
         cardBtn.innerHTML = `
-          <div class="card-number-label">Kartu #${card.id}</div>
-          <div class="card-digit-display">${isSolved ? digitVal : "?"}</div>
-          <div class="card-status-badge">
-            ${isSolved ? "✓ Kode Terbuka" : "Terkunci"}
+          <div class="card-top-row">
+            <span class="card-chip-badge">Kartu ${card.id}</span>
+            <span class="card-page-hint">📖 Hlm. ${card.page}</span>
+          </div>
+          ${isSolved ? `
+            <div class="card-solved-emblem">
+              <div class="digit-ring">
+                <span class="digit-value">${digitVal}</span>
+              </div>
+              <span class="card-solved-label">DIGIT TERBUKA</span>
+            </div>
+          ` : `
+            <div class="card-num-emblem">
+              <div class="card-num-circle">
+                <span class="card-big-num">${card.id}</span>
+              </div>
+              <div class="card-topic-name">${card.topic || `Materi ${card.id}`}</div>
+            </div>
+          `}
+          <div class="card-footer-badge ${isSolved ? "solved" : "locked"}">
+            ${isSolved ? `✓ Digit: ${digitVal}` : "⚡ Buka &amp; Jawab"}
           </div>
         `;
 
@@ -4926,7 +6658,7 @@
       const digitVal = AppState.getActiveDigits()[cardId - 1];
 
       const groupPrefix = AppState.playMode === "individu" ? "" : `[${AppState.getActiveGroupName()}] `;
-      document.getElementById("modalCardSubtitle").textContent = `${groupPrefix}Kartu Kode #${card.id}`;
+      document.getElementById("modalCardSubtitle").textContent = `${groupPrefix}${card.icon || '🔍'} Kartu ${card.id} • ${card.topic || ''}`;
       document.getElementById("modalCardQuestion").textContent = card.question;
 
       const inputAnswer = document.getElementById("inputCardAnswer");
@@ -5175,319 +6907,519 @@
 
     /**
      * ========================================================================
-     * HALAMAN 6: LOGIKA MISI 2 (PAHAMI TAKSON)
+     * HALAMAN 6: LOGIKA MISI 2 (PAHAMI TAKSON - KARTU SOAL & MULTI-KELOMPOK)
      * ========================================================================
      */
-    function renderMisi2() {
-      // Sub Bagian A (Isian Singkat)
-      const containerA = document.getElementById("containerSectionA");
-      containerA.innerHTML = "";
+    let activeMisi2CardNum = null;
+    let misi2ModalShuffledC = [];
 
-      CONFIG.misi2SectionA.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "quiz-card";
-        card.id = `quizCard_${item.id}`;
-
-        const isAnswered = AppState.misi2UserAnswersA[item.id] !== undefined;
-
-        card.innerHTML = `
-          <div style="font-weight: 800; color: var(--brand-amber); margin-bottom: 6px;">Soal #${idx + 1}</div>
-          <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">${item.question}</div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <input type="text" class="text-input" id="inputA_${item.id}" style="max-width: 320px;" placeholder="Ketik jawaban..." ${isAnswered ? "disabled" : ""}>
-            <button class="btn btn-primary" id="btnCheckA_${item.id}" ${isAnswered ? "disabled" : ""}>Periksa</button>
-          </div>
-          <div class="feedback-message" id="feedbackA_${item.id}"></div>
-        `;
-
-        containerA.appendChild(card);
-
-        const inputEl = card.querySelector(`#inputA_${item.id}`);
-        const btnCheck = card.querySelector(`#btnCheckA_${item.id}`);
-        const feedbackEl = card.querySelector(`#feedbackA_${item.id}`);
-
-        if (isAnswered) {
-          inputEl.value = AppState.misi2UserAnswersA[item.id];
-          card.classList.add("answered");
-          feedbackEl.className = "feedback-message success";
-          feedbackEl.innerHTML = `✓ Terjawab. ${item.explanation}`;
-          feedbackEl.style.display = "block";
-        }
-
-        btnCheck.addEventListener("click", () => {
-          const userVal = normalizeInput(inputEl.value);
-          const isRight = item.answers.some(ans => normalizeInput(ans) === userVal);
-
-          if (isRight) {
-            SoundEffects.playSuccess();
-            card.classList.add("answered");
-            card.classList.remove("answered-wrong");
-            feedbackEl.className = "feedback-message success";
-            feedbackEl.innerHTML = `✓ Tepat Sekali! ${item.explanation}`;
-            feedbackEl.style.display = "block";
-            inputEl.disabled = true;
-            btnCheck.disabled = true;
-            AppState.misi2UserAnswersA[item.id] = inputEl.value;
-            AppState.save();
-          } else {
-            SoundEffects.playError();
-            card.classList.add("answered-wrong");
-            feedbackEl.className = "feedback-message error";
-            feedbackEl.innerHTML = `Jawaban belum tepat. Coba telaah kembali materi bab 5.`;
-            feedbackEl.style.display = "block";
-            AppState.misi2Errors[item.id] = (AppState.misi2Errors[item.id] || 0) + 1;
-            AppState.save();
-          }
+    function getMisi2AllCards() {
+      const list = [];
+      CONFIG.misi2SectionA.forEach(item => {
+        const meta = CONFIG.misi2CardsMeta[item.id];
+        list.push({
+          cardNum: meta.cardNum,
+          id: item.id,
+          type: "A",
+          promptHtml: item.question,
+          item,
+          meta
         });
       });
-
-      // Sub Bagian B (Benar atau Salah)
-      const containerB = document.getElementById("containerSectionB");
-      containerB.innerHTML = "";
-
-      CONFIG.misi2SectionB.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "quiz-card";
-        card.id = `quizCard_${item.id}`;
-
-        const isAnswered = AppState.misi2UserAnswersB[item.id] !== undefined;
-
-        card.innerHTML = `
-          <div style="font-weight: 800; color: var(--brand-amber); margin-bottom: 6px;">Pernyataan #${idx + 1}</div>
-          <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">“${item.statement}”</div>
-          <div class="tf-options-group">
-            <button class="tf-btn" id="btnTrue_${item.id}" ${isAnswered ? "disabled" : ""}>BENAR</button>
-            <button class="tf-btn" id="btnFalse_${item.id}" ${isAnswered ? "disabled" : ""}>SALAH</button>
-          </div>
-          <div class="feedback-message" id="feedbackB_${item.id}"></div>
-        `;
-
-        containerB.appendChild(card);
-
-        const btnT = card.querySelector(`#btnTrue_${item.id}`);
-        const btnF = card.querySelector(`#btnFalse_${item.id}`);
-        const feedbackEl = card.querySelector(`#feedbackB_${item.id}`);
-
-        if (isAnswered) {
-          const userChoice = AppState.misi2UserAnswersB[item.id];
-          if (userChoice) btnT.classList.add("selected-true");
-          else btnF.classList.add("selected-false");
-          card.classList.add("answered");
-          feedbackEl.className = "feedback-message success";
-          feedbackEl.innerHTML = item.explanation;
-          feedbackEl.style.display = "block";
-        }
-
-        const handleChoice = (choiceBool) => {
-          btnT.disabled = true;
-          btnF.disabled = true;
-          if (choiceBool) btnT.classList.add("selected-true");
-          else btnF.classList.add("selected-false");
-
-          if (choiceBool === item.answer) {
-            SoundEffects.playSuccess();
-            card.classList.add("answered");
-            feedbackEl.className = "feedback-message success";
-            feedbackEl.innerHTML = `✓ Tepat! ${item.explanation}`;
-            AppState.misi2UserAnswersB[item.id] = choiceBool;
-            AppState.save();
-          } else {
-            SoundEffects.playError();
-            card.classList.add("answered-wrong");
-            feedbackEl.className = "feedback-message error";
-            feedbackEl.innerHTML = `Kurang tepat. ${item.explanation}`;
-            AppState.misi2Errors[item.id] = (AppState.misi2Errors[item.id] || 0) + 1;
-            AppState.misi2UserAnswersB[item.id] = choiceBool;
-            AppState.save();
-          }
-          feedbackEl.style.display = "block";
-        };
-
-        btnT.addEventListener("click", () => handleChoice(true));
-        btnF.addEventListener("click", () => handleChoice(false));
+      CONFIG.misi2SectionB.forEach(item => {
+        const meta = CONFIG.misi2CardsMeta[item.id];
+        list.push({
+          cardNum: meta.cardNum,
+          id: item.id,
+          type: "B",
+          promptHtml: `“${item.statement}”`,
+          item,
+          meta
+        });
       });
-
-      // Sub Bagian C (Menjodohkan)
-      renderMatchingSectionC();
-    }
-
-    let selectedLeftMatchId = null;
-    let selectedRightMatchKey = null;
-
-    function renderMatchingSectionC() {
-      const leftCol = document.getElementById("matchingLeftCol");
-      const rightCol = document.getElementById("matchingRightCol");
-      leftCol.innerHTML = "";
-      rightCol.innerHTML = "";
-
-      // Acak kolom kanan
-      const shuffledRight = [...CONFIG.misi2SectionC].sort(() => Math.random() - 0.5);
-
       CONFIG.misi2SectionC.forEach(item => {
-        const leftEl = document.createElement("div");
-        leftEl.className = "match-item";
-        leftEl.id = `matchLeft_${item.id}`;
-        leftEl.setAttribute("data-id", item.id);
-        leftEl.setAttribute("data-key", item.matchKey);
-
-        const isPaired = !!AppState.misi2UserPairsC[item.id];
-        if (isPaired) leftEl.classList.add("paired");
-        leftEl.setAttribute("draggable", !isPaired);
-
-        leftEl.innerHTML = `
-          <span>${item.left}</span>
-          ${isPaired ? `<span class="pair-tag">✓ Terpasang</span>` : `<span style="font-size: 0.85rem; color: var(--text-muted); opacity: 0.8;">⠿ Geser / Sentuh</span>`}
-        `;
-
-        // Tap-to-pair
-        leftEl.addEventListener("click", () => {
-          if (leftEl.classList.contains("paired")) return;
-          SoundEffects.playClick();
-          document.querySelectorAll("#matchingLeftCol .match-item").forEach(el => el.classList.remove("selected"));
-          leftEl.classList.add("selected");
-          selectedLeftMatchId = item.id;
-          tryPairItems();
+        const meta = CONFIG.misi2CardsMeta[item.id];
+        list.push({
+          cardNum: meta.cardNum,
+          id: item.id,
+          type: "C",
+          promptHtml: `Pasangkan pernyataan yang tepat untuk:<br><strong style="font-size: 1.2rem; color: var(--brand-amber);">${item.left}</strong>`,
+          item,
+          meta
         });
-
-        // HTML5 Drag and Drop
-        leftEl.addEventListener("dragstart", (e) => {
-          if (leftEl.classList.contains("paired")) return;
-          e.dataTransfer.setData("text/plain", item.id);
-          selectedLeftMatchId = item.id;
-          leftEl.classList.add("selected");
-        });
-
-        leftEl.addEventListener("dragend", () => {
-          leftEl.classList.remove("selected");
-        });
-
-        leftCol.appendChild(leftEl);
       });
-
-      shuffledRight.forEach(item => {
-        const rightEl = document.createElement("div");
-        rightEl.className = "match-item";
-        rightEl.id = `matchRight_${item.matchKey}`;
-        rightEl.setAttribute("data-key", item.matchKey);
-
-        const isPaired = Object.values(AppState.misi2UserPairsC).includes(item.matchKey);
-        if (isPaired) rightEl.classList.add("paired");
-
-        rightEl.innerHTML = `
-          <span>${item.rightText}</span>
-          ${isPaired ? `<span class="pair-tag">✓</span>` : ""}
-        `;
-
-        // Tap-to-pair
-        rightEl.addEventListener("click", () => {
-          if (rightEl.classList.contains("paired")) return;
-          SoundEffects.playClick();
-          document.querySelectorAll("#matchingRightCol .match-item").forEach(el => el.classList.remove("selected"));
-          rightEl.classList.add("selected");
-          selectedRightMatchKey = item.matchKey;
-          tryPairItems();
-        });
-
-        // HTML5 Drag and Drop dropzone
-        rightEl.addEventListener("dragover", (e) => {
-          if (!rightEl.classList.contains("paired")) {
-            e.preventDefault();
-            rightEl.classList.add("selected");
-          }
-        });
-
-        rightEl.addEventListener("dragleave", () => {
-          rightEl.classList.remove("selected");
-        });
-
-        rightEl.addEventListener("drop", (e) => {
-          e.preventDefault();
-          rightEl.classList.remove("selected");
-          const draggedId = e.dataTransfer.getData("text/plain");
-          if (draggedId && !rightEl.classList.contains("paired")) {
-            selectedLeftMatchId = draggedId;
-            selectedRightMatchKey = item.matchKey;
-            tryPairItems();
-          }
-        });
-
-        rightCol.appendChild(rightEl);
-      });
+      return list;
     }
 
-    function tryPairItems() {
-      if (!selectedLeftMatchId || !selectedRightMatchKey) return;
+    function getMisi2CardStatus(groupIdx, card) {
+      const st = AppState.getMisi2GroupState(groupIdx);
+      if (card.type === "A") {
+        const isDone = st.answersA[card.id] !== undefined;
+        return { isDone, isRight: isDone, userVal: st.answersA[card.id] };
+      }
+      if (card.type === "B") {
+        const isDone = st.answersB[card.id] !== undefined;
+        const isRight = isDone && (st.answersB[card.id] === card.item.answer);
+        return { isDone, isRight, userVal: st.answersB[card.id] };
+      }
+      const isDone = st.pairsC[card.id] !== undefined;
+      return { isDone, isRight: isDone, userVal: st.pairsC[card.id] };
+    }
 
-      const targetData = CONFIG.misi2SectionC.find(c => c.id === selectedLeftMatchId);
-      const isCorrect = (targetData && targetData.matchKey === selectedRightMatchKey);
+    function renderMisi2ModeSelector() {
+      const modeButtons = [
+        { id: "m2BtnModeIndividu", mode: "individu" },
+        { id: "m2BtnModeKelompok2", mode: "kelompok2" },
+        { id: "m2BtnModeKelompok3", mode: "kelompok3" },
+        { id: "m2BtnModeKelompok4", mode: "kelompok4" }
+      ];
 
-      const leftEl = document.getElementById(`matchLeft_${selectedLeftMatchId}`);
-      const rightEl = document.getElementById(`matchRight_${selectedRightMatchKey}`);
+      modeButtons.forEach(b => {
+        const btn = document.getElementById(b.id);
+        if (!btn) return;
+        btn.classList.toggle("active", AppState.misi2PlayMode === b.mode);
+        btn.onclick = () => {
+          SoundEffects.playClick();
+          const changed = AppState.misi2PlayMode !== b.mode;
+          AppState.misi2PlayMode = b.mode;
+          if (changed) {
+            AppState.misi2ActiveGroupIndex = 0;
+          }
+          AppState.save();
+          renderMisi2ModeSelector();
+          renderMisi2();
 
-      if (isCorrect) {
-        SoundEffects.playSuccess();
-        AppState.misi2UserPairsC[selectedLeftMatchId] = selectedRightMatchKey;
-        AppState.save();
+          if (b.mode !== "individu") {
+            Misi2MultiGroupController.open(b.mode);
+          } else if (Misi2MultiGroupController.isOpen) {
+            Misi2MultiGroupController.close();
+          }
+        };
+      });
 
-        leftEl.classList.remove("selected");
-        rightEl.classList.remove("selected");
-        leftEl.classList.add("paired");
-        rightEl.classList.add("paired");
-        leftEl.innerHTML = `<span>${targetData.left}</span><span class="pair-tag">✓ Terpasang</span>`;
-        rightEl.innerHTML = `<span>${targetData.rightText}</span><span class="pair-tag">✓</span>`;
-      } else {
-        SoundEffects.playError();
-        leftEl.classList.add("shake");
-        rightEl.classList.add("shake");
-        AppState.misi2Errors[selectedLeftMatchId] = (AppState.misi2Errors[selectedLeftMatchId] || 0) + 1;
-        AppState.save();
-        setTimeout(() => {
-          leftEl.classList.remove("shake", "selected");
-          rightEl.classList.remove("shake", "selected");
-        }, 500);
+      const btnOpenFs = document.getElementById("m2BtnOpenMultiGroupFullscreen");
+      if (btnOpenFs) {
+        btnOpenFs.style.display = AppState.misi2PlayMode === "individu" ? "none" : "flex";
+        btnOpenFs.onclick = () => {
+          SoundEffects.playClick();
+          Misi2MultiGroupController.open(AppState.misi2PlayMode);
+        };
       }
 
-      selectedLeftMatchId = null;
-      selectedRightMatchKey = null;
+      renderMisi2GroupTabs();
     }
 
-    function switchMisi2SubTab(tabChar) {
-      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-section") === tabChar);
-      });
-      document.querySelectorAll(".sub-section-content").forEach(content => {
-        content.style.display = "none";
-      });
-      const target = document.getElementById(`subSection${tabChar}`);
-      if (target) target.style.display = "block";
+    function renderMisi2GroupTabs() {
+      const container = document.getElementById("m2GroupTabsContainer");
+      const list = document.getElementById("m2GroupTabsList");
+      const statsLabel = document.getElementById("m2ActiveGroupStatsLabel");
+
+      if (AppState.misi2PlayMode === "individu") {
+        if (container) container.style.display = "none";
+        if (statsLabel) statsLabel.textContent = AppState.teamName || "Individu";
+        return;
+      }
+
+      if (container) container.style.display = "block";
+      if (list) list.innerHTML = "";
+
+      const groupCount = AppState.getMisi2GroupCount();
+      for (let i = 0; i < groupCount; i++) {
+        const solvedCount = AppState.getMisi2SolvedCount(i);
+        const tabBtn = document.createElement("button");
+        tabBtn.className = `group-tab-btn ${AppState.misi2ActiveGroupIndex === i ? "active" : ""}`;
+        tabBtn.innerHTML = `
+          <span>Kelompok ${i + 1}</span>
+          <span class="group-tab-badge">${solvedCount}/15</span>
+        `;
+
+        const groupIdx = i;
+        tabBtn.addEventListener("click", () => {
+          SoundEffects.playClick();
+          AppState.misi2ActiveGroupIndex = groupIdx;
+          AppState.save();
+          renderMisi2GroupTabs();
+          renderMisi2();
+          const summaryBox = document.getElementById("misi2SummaryBox");
+          if (summaryBox && summaryBox.style.display === "block") {
+            finishMisi2Summary(true);
+          }
+        });
+
+        if (list) list.appendChild(tabBtn);
+      }
+
+      if (statsLabel) statsLabel.textContent = `Kelompok ${AppState.misi2ActiveGroupIndex + 1}`;
     }
 
-    function finishMisi2Summary() {
-      SoundEffects.playSuccess();
+    function switchMisi2SubTab(filterKey) {
+      AppState.misi2Filter = filterKey || "ALL";
+      AppState.save();
+      renderMisi2();
+    }
+
+    function renderMisi2() {
+      const allCards = getMisi2AllCards();
+      const groupIdx = AppState.misi2ActiveGroupIndex;
+      const filter = AppState.misi2Filter || "ALL";
+
+      // Hitung progres per bagian & total
+      let totalDone = 0;
+      let doneA = 0, doneB = 0, doneC = 0;
+      allCards.forEach(c => {
+        const st = getMisi2CardStatus(groupIdx, c);
+        if (st.isDone) {
+          totalDone++;
+          if (c.type === "A") doneA++;
+          else if (c.type === "B") doneB++;
+          else doneC++;
+        }
+      });
+
+      const countEl = document.getElementById("m2CardsSolvedCount");
+      if (countEl) countEl.textContent = totalDone;
+
+      const statsLabel = document.getElementById("m2ActiveGroupStatsLabel");
+      if (statsLabel) statsLabel.textContent = AppState.getMisi2GroupName(groupIdx);
+
+      // Update status tab filter
+      const tabMap = [
+        { id: "tabBtnM2All", key: "ALL", completed: totalDone === 15 },
+        { id: "tabBtnSectionA", key: "A", completed: doneA === 5 },
+        { id: "tabBtnSectionB", key: "B", completed: doneB === 5 },
+        { id: "tabBtnSectionC", key: "C", completed: doneC === 5 }
+      ];
+      tabMap.forEach(t => {
+        const btn = document.getElementById(t.id);
+        if (!btn) return;
+        btn.classList.toggle("active", filter === t.key);
+        btn.classList.toggle("completed", t.completed);
+      });
+
+      // Render Grid Kartu Soal
+      const grid = document.getElementById("misi2CardsGridContainer");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const visibleCards = filter === "ALL" ? allCards : allCards.filter(c => c.type === filter);
+
+      visibleCards.forEach(card => {
+        const status = getMisi2CardStatus(groupIdx, card);
+        const cardBtn = document.createElement("button");
+        let statusClass = "";
+        if (status.isDone) {
+          statusClass = status.isRight ? "solved" : "answered-wrong";
+        }
+        cardBtn.className = `code-card-btn ${card.meta.colorClass} ${statusClass}`;
+        cardBtn.setAttribute("aria-label", `Kartu Soal ${card.cardNum}: ${card.meta.topic}`);
+
+        let centerHtml = "";
+        let footerHtml = "";
+
+        if (status.isDone) {
+          if (status.isRight) {
+            centerHtml = `
+              <div class="card-solved-emblem">
+                <div class="digit-ring">
+                  <span class="digit-value">✓</span>
+                </div>
+                <span class="card-solved-label">TERJAWAB TEPAT</span>
+              </div>
+            `;
+            footerHtml = `<div class="card-footer-badge solved">✓ ${card.meta.topic}</div>`;
+          } else {
+            centerHtml = `
+              <div class="card-solved-emblem">
+                <div class="digit-ring wrong-ring">
+                  <span class="digit-value">!</span>
+                </div>
+                <span class="card-solved-label" style="color: #e11d48;">PERLU PENGUATAN</span>
+              </div>
+            `;
+            footerHtml = `<div class="card-footer-badge wrong-done">! Lihat Pembahasan</div>`;
+          }
+        } else {
+          centerHtml = `
+            <div class="card-num-emblem">
+              <div class="card-num-circle">
+                <span class="card-big-num">${card.cardNum}</span>
+              </div>
+              <div class="card-topic-name">${card.meta.icon} ${card.meta.topic}</div>
+            </div>
+          `;
+          footerHtml = `<div class="card-footer-badge locked">⚡ Buka &amp; Jawab</div>`;
+        }
+
+        cardBtn.innerHTML = `
+          <div class="card-top-row">
+            <span class="card-chip-badge">Kartu ${card.cardNum}</span>
+            <span class="card-page-hint">${card.meta.shortTag}</span>
+          </div>
+          ${centerHtml}
+          ${footerHtml}
+        `;
+
+        cardBtn.addEventListener("click", () => {
+          SoundEffects.playClick();
+          openMisi2CardModal(card.cardNum);
+        });
+
+        grid.appendChild(cardBtn);
+      });
+
+      renderMisi2GroupTabs();
+    }
+
+    function openMisi2CardModal(cardNum) {
+      activeMisi2CardNum = cardNum;
+      const allCards = getMisi2AllCards();
+      const card = allCards.find(c => c.cardNum === cardNum);
+      if (!card) return;
+
+      const groupIdx = AppState.misi2ActiveGroupIndex;
+      const st = AppState.getMisi2GroupState(groupIdx);
+      const status = getMisi2CardStatus(groupIdx, card);
+
+      const groupPrefix = AppState.misi2PlayMode === "individu" ? "" : `[${AppState.getMisi2GroupName(groupIdx)}] `;
+      document.getElementById("m2ModalSubtitle").textContent = `${groupPrefix}${card.meta.icon} Kartu ${card.cardNum} • ${card.meta.typeLabel} • ${card.meta.topic}`;
+      document.getElementById("m2ModalQuestion").innerHTML = card.promptHtml;
+
+      const body = document.getElementById("m2ModalInteractiveBody");
+      const fb = document.getElementById("m2ModalFeedback");
+      const nextWrap = document.getElementById("m2ModalNextWrap");
+
+      body.innerHTML = "";
+      fb.style.display = "none";
+      fb.textContent = "";
+      nextWrap.style.display = status.isDone ? "block" : "none";
+
+      if (card.type === "A") {
+        body.innerHTML = `
+          <label for="m2ModalInputA" style="font-weight: 700; font-size: 0.95rem;">Jawaban Isian Singkat:</label>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="text" id="m2ModalInputA" class="text-input" placeholder="Ketik jawaban..." autocomplete="off" ${status.isDone ? "disabled" : ""}>
+            <button type="button" class="btn btn-primary" id="m2ModalBtnCheckA" ${status.isDone ? "disabled" : ""}>Periksa</button>
+          </div>
+        `;
+        const inputEl = document.getElementById("m2ModalInputA");
+        const btnCheck = document.getElementById("m2ModalBtnCheckA");
+
+        if (status.isDone) {
+          inputEl.value = status.userVal;
+          fb.className = "feedback-message success";
+          fb.innerHTML = `✓ Terjawab. ${card.item.explanation}`;
+          fb.style.display = "block";
+        } else {
+          const checkFn = () => {
+            const userVal = normalizeInput(inputEl.value);
+            const isRight = card.item.answers.some(ans => normalizeInput(ans) === userVal);
+            if (isRight) {
+              SoundEffects.playSuccess();
+              st.answersA[card.id] = inputEl.value.trim();
+              AppState.save();
+              inputEl.disabled = true;
+              btnCheck.disabled = true;
+              fb.className = "feedback-message success";
+              fb.innerHTML = `✓ Tepat Sekali! ${card.item.explanation}`;
+              fb.style.display = "block";
+              nextWrap.style.display = "block";
+              renderMisi2();
+            } else {
+              SoundEffects.playError();
+              st.errors[card.id] = (st.errors[card.id] || 0) + 1;
+              AppState.save();
+              fb.className = "feedback-message error";
+              fb.innerHTML = `Jawaban belum tepat. Coba telaah kembali materi Bab 5.`;
+              fb.style.display = "block";
+            }
+          };
+          btnCheck.addEventListener("click", checkFn);
+          inputEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") checkFn();
+          });
+          setTimeout(() => inputEl.focus(), 80);
+        }
+      } else if (card.type === "B") {
+        body.innerHTML = `
+          <div class="tf-options-group" style="margin-top: 4px;">
+            <button type="button" class="tf-btn" id="m2ModalBtnTrue" ${status.isDone ? "disabled" : ""}>✓ BENAR</button>
+            <button type="button" class="tf-btn" id="m2ModalBtnFalse" ${status.isDone ? "disabled" : ""}>✕ SALAH</button>
+          </div>
+        `;
+        const btnT = document.getElementById("m2ModalBtnTrue");
+        const btnF = document.getElementById("m2ModalBtnFalse");
+
+        if (status.isDone) {
+          if (status.userVal) btnT.classList.add("selected-true");
+          else btnF.classList.add("selected-false");
+          fb.className = `feedback-message ${status.isRight ? "success" : "error"}`;
+          fb.innerHTML = `${status.isRight ? "✓ Tepat!" : "Kurang tepat."} ${card.item.explanation}`;
+          fb.style.display = "block";
+        } else {
+          const handleTF = (choiceBool) => {
+            btnT.disabled = true;
+            btnF.disabled = true;
+            if (choiceBool) btnT.classList.add("selected-true");
+            else btnF.classList.add("selected-false");
+
+            st.answersB[card.id] = choiceBool;
+            const isRight = (choiceBool === card.item.answer);
+            if (isRight) {
+              SoundEffects.playSuccess();
+              fb.className = "feedback-message success";
+              fb.innerHTML = `✓ Tepat! ${card.item.explanation}`;
+            } else {
+              SoundEffects.playError();
+              st.errors[card.id] = (st.errors[card.id] || 0) + 1;
+              fb.className = "feedback-message error";
+              fb.innerHTML = `Kurang tepat. ${card.item.explanation}`;
+            }
+            AppState.save();
+            fb.style.display = "block";
+            nextWrap.style.display = "block";
+            renderMisi2();
+          };
+          btnT.addEventListener("click", () => handleTF(true));
+          btnF.addEventListener("click", () => handleTF(false));
+        }
+      } else if (card.type === "C") {
+        if (misi2ModalShuffledC.length === 0) {
+          misi2ModalShuffledC = [...CONFIG.misi2SectionC].sort(() => Math.random() - 0.5);
+        }
+
+        if (status.isDone) {
+          body.innerHTML = `
+            <div style="background: var(--brand-emerald-light); border: 2px solid var(--brand-emerald); border-radius: var(--radius-sm); padding: 14px; font-weight: 800; color: var(--brand-emerald); text-align: center;">
+              ✓ Sudah Dipasangkan: ${card.item.left} ➔ ${card.item.rightText}
+            </div>
+          `;
+          fb.className = "feedback-message success";
+          fb.innerHTML = `Pasangan kartu ini sudah tersimpan.`;
+          fb.style.display = "block";
+        } else {
+          const listDiv = document.createElement("div");
+          listDiv.style.display = "flex";
+          listDiv.style.flexDirection = "column";
+          listDiv.style.gap = "8px";
+
+          misi2ModalShuffledC.forEach(opt => {
+            const alreadyUsed = Object.values(st.pairsC).includes(opt.matchKey);
+            const optBtn = document.createElement("button");
+            optBtn.type = "button";
+            optBtn.className = `m2-modal-match-btn ${alreadyUsed ? "paired-used" : ""}`;
+            optBtn.disabled = alreadyUsed;
+            optBtn.innerHTML = `
+              <span>${opt.rightText}</span>
+              ${alreadyUsed ? `<span class="pair-tag">✓ Terpasang</span>` : `<span style="font-size: 0.85rem; color: var(--brand-amber); font-weight: 900;">Pilih ➜</span>`}
+            `;
+            optBtn.addEventListener("click", () => {
+              if (opt.matchKey === card.item.matchKey) {
+                SoundEffects.playSuccess();
+                st.pairsC[card.id] = opt.matchKey;
+                AppState.save();
+                renderMisi2();
+                openMisi2CardModal(card.cardNum);
+              } else {
+                SoundEffects.playError();
+                st.errors[card.id] = (st.errors[card.id] || 0) + 1;
+                AppState.save();
+                optBtn.classList.add("shake");
+                fb.className = "feedback-message error";
+                fb.innerHTML = `Pasangan belum sesuai untuk ${card.item.left}. Coba pilih deskripsi lainnya.`;
+                fb.style.display = "block";
+                setTimeout(() => optBtn.classList.remove("shake"), 500);
+              }
+            });
+            listDiv.appendChild(optBtn);
+          });
+          body.appendChild(listDiv);
+        }
+      }
+
+      document.getElementById("misi2CardModal").classList.add("open");
+    }
+
+    function openNextUnsolvedMisi2Card() {
+      SoundEffects.playClick();
+      const allCards = getMisi2AllCards();
+      const groupIdx = AppState.misi2ActiveGroupIndex;
+      const curNum = activeMisi2CardNum || 1;
+      let nextCard = allCards.find(c => c.cardNum > curNum && !getMisi2CardStatus(groupIdx, c).isDone);
+      if (!nextCard) {
+        nextCard = allCards.find(c => !getMisi2CardStatus(groupIdx, c).isDone);
+      }
+      if (nextCard) {
+        openMisi2CardModal(nextCard.cardNum);
+      } else {
+        document.getElementById("misi2CardModal").classList.remove("open");
+        finishMisi2Summary();
+      }
+    }
+
+    function finishMisi2Summary(silent = false) {
+      if (!silent) SoundEffects.playSuccess();
+      AppState.syncActiveMisi2LegacyFields();
+
       const summaryBox = document.getElementById("misi2SummaryBox");
+      const titleEl = document.getElementById("misi2SummaryTitle");
       const scoreText = document.getElementById("misi2ScoreText");
+      const groupBar = document.getElementById("misi2GroupSummaryBar");
       const listEl = document.getElementById("misi2MistakesList");
 
-      summaryBox.style.display = "block";
-      summaryBox.scrollIntoView({ behavior: "smooth" });
+      const groupName = AppState.getMisi2GroupName(AppState.misi2ActiveGroupIndex);
+      const solvedCount = AppState.getMisi2SolvedCount(AppState.misi2ActiveGroupIndex);
+      const st = AppState.getMisi2GroupState(AppState.misi2ActiveGroupIndex);
 
-      const errorKeys = Object.keys(AppState.misi2Errors).filter(k => AppState.misi2Errors[k] > 0);
+      if (titleEl) {
+        titleEl.textContent = `📊 Ringkasan Hasil Belajar (${groupName})`;
+      }
+
+      summaryBox.style.display = "block";
+      if (!silent) {
+        summaryBox.scrollIntoView({ behavior: "smooth" });
+      }
+
+      if (groupBar) {
+        if (AppState.misi2PlayMode === "individu") {
+          groupBar.style.display = "none";
+        } else {
+          const gCount = AppState.getMisi2GroupCount();
+          let chips = `<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">`;
+          for (let i = 0; i < gCount; i++) {
+            const gSolved = AppState.getMisi2SolvedCount(i);
+            const gErrs = Object.values(AppState.getMisi2GroupState(i).errors).reduce((a, b) => a + b, 0);
+            chips += `
+              <div style="background: var(--bg-surface); border: 1.5px solid var(--border-strong); border-radius: 10px; padding: 8px 14px; font-size: 0.9rem; font-weight: 800;">
+                👥 Kelompok ${i + 1}: <span style="color: var(--brand-emerald);">${gSolved}/15 Kartu</span> • <span style="color: var(--brand-amber);">${gErrs} Salah</span>
+              </div>
+            `;
+          }
+          chips += `</div>`;
+          groupBar.innerHTML = chips;
+          groupBar.style.display = "block";
+        }
+      }
+
+      const errorKeys = Object.keys(st.errors).filter(k => st.errors[k] > 0);
 
       if (errorKeys.length === 0) {
-        scoreText.textContent = "Luar biasa, Tim Kode! Seluruh soal dijawab dengan sempurna tanpa kesalahan.";
+        scoreText.textContent = solvedCount === 15
+          ? `Luar biasa, ${groupName}! Seluruh 15 kartu soal dijawab dengan sempurna tanpa kesalahan.`
+          : `Progres ${groupName}: ${solvedCount} dari 15 kartu telah terjawab tanpa kesalahan sejauh ini.`;
         listEl.innerHTML = `
           <div style="background: var(--brand-emerald-light); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--brand-emerald); color: var(--brand-emerald); font-weight: 700;">
             🌟 Penguasaan konsep sangat matang! Kamu siap melanjutkan ke Dekode untuk pengayaan.
           </div>
         `;
       } else {
-        scoreText.textContent = `Terdapat ${errorKeys.length} aspek materi yang sempat mengalami percobaan berulang:`;
+        scoreText.textContent = `Progres ${groupName}: ${solvedCount}/15 kartu. Terdapat ${errorKeys.length} aspek materi yang sempat mengalami percobaan berulang:`;
         let html = `<ul style="list-style-type: none; display: flex; flex-direction: column; gap: 8px;">`;
         errorKeys.forEach(k => {
-          const count = AppState.misi2Errors[k];
+          const count = st.errors[k];
+          const meta = CONFIG.misi2CardsMeta[k];
           html += `
             <li style="background: var(--bg-surface); padding: 10px 14px; border-radius: var(--radius-sm); border-left: 4px solid var(--brand-amber);">
-              <strong>Soal ${k}:</strong> Mengalami kesalahan sebanyak <strong>${count} kali</strong> saat pengerjaan.
+              <strong>Kartu #${meta ? meta.cardNum : k} (${meta ? meta.topic : k}):</strong> Mengalami kesalahan sebanyak <strong>${count} kali</strong> saat pengerjaan.
             </li>
           `;
         });
@@ -5498,10 +7430,493 @@
 
     /**
      * ========================================================================
+     * CONTROLLER: MODE KELOMPOK LAYAR PENUH MISI 2 (PAHAMI TAKSON)
+     * ========================================================================
+     */
+    const Misi2MultiGroupController = {
+      isOpen: false,
+      state: [
+        { activeCardNum: 1, currentInput: "", feedback: { type: "", text: "" }, shuffledC: [] },
+        { activeCardNum: 1, currentInput: "", feedback: { type: "", text: "" }, shuffledC: [] },
+        { activeCardNum: 1, currentInput: "", feedback: { type: "", text: "" }, shuffledC: [] },
+        { activeCardNum: 1, currentInput: "", feedback: { type: "", text: "" }, shuffledC: [] }
+      ],
+
+      open(mode) {
+        if (mode && mode !== "individu") {
+          AppState.misi2PlayMode = mode;
+          AppState.save();
+        }
+        if (AppState.misi2PlayMode === "individu") {
+          AppState.misi2PlayMode = "kelompok2";
+          AppState.save();
+        }
+
+        this.isOpen = true;
+        const overlay = document.getElementById("misi2MultiGroupOverlay");
+        if (overlay) {
+          overlay.style.display = "flex";
+        }
+
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } catch (e) {}
+
+        const allCards = getMisi2AllCards();
+        const groupCount = AppState.getMisi2GroupCount();
+        for (let i = 0; i < groupCount; i++) {
+          if (!this.state[i]) {
+            this.state[i] = { activeCardNum: 1, currentInput: "", feedback: { type: "", text: "" }, shuffledC: [] };
+          }
+          const firstUnsolved = allCards.find(c => !getMisi2CardStatus(i, c).isDone);
+          this.state[i].activeCardNum = firstUnsolved ? firstUnsolved.cardNum : 1;
+          this.state[i].currentInput = "";
+          this.state[i].feedback = { type: "", text: "" };
+          if (!this.state[i].shuffledC || this.state[i].shuffledC.length === 0) {
+            this.state[i].shuffledC = [...CONFIG.misi2SectionC].sort(() => Math.random() - 0.5);
+          }
+        }
+
+        this.render();
+      },
+
+      close() {
+        this.isOpen = false;
+        const overlay = document.getElementById("misi2MultiGroupOverlay");
+        if (overlay) {
+          overlay.style.display = "none";
+        }
+        renderMisi2ModeSelector();
+        renderMisi2();
+      },
+
+      toggleFullscreen() {
+        SoundEffects.playClick();
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (e) {}
+      },
+
+      switchMode(newMode) {
+        SoundEffects.playClick();
+        AppState.misi2PlayMode = newMode;
+        AppState.misi2ActiveGroupIndex = 0;
+        AppState.save();
+        renderMisi2ModeSelector();
+        this.open(newMode);
+      },
+
+      selectCard(groupIdx, cardNum) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        this.state[groupIdx].activeCardNum = cardNum;
+        this.state[groupIdx].currentInput = "";
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.renderGroupColumn(groupIdx);
+      },
+
+      pressKey(groupIdx, char) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        if (this.state[groupIdx].currentInput.length >= 25) return;
+        this.state[groupIdx].currentInput += char;
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.updateInputDisplay(groupIdx);
+      },
+
+      backspace(groupIdx) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        this.state[groupIdx].currentInput = this.state[groupIdx].currentInput.slice(0, -1);
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.updateInputDisplay(groupIdx);
+      },
+
+      clear(groupIdx) {
+        SoundEffects.playClick();
+        if (!this.state[groupIdx]) return;
+        this.state[groupIdx].currentInput = "";
+        this.state[groupIdx].feedback = { type: "", text: "" };
+        this.updateInputDisplay(groupIdx);
+      },
+
+      updateInputDisplay(groupIdx) {
+        const textEl = document.getElementById(`m2MgInputText_${groupIdx}`);
+        const feedbackEl = document.getElementById(`m2MgFeedbackBox_${groupIdx}`);
+        if (textEl) {
+          const val = this.state[groupIdx].currentInput;
+          if (val) {
+            textEl.textContent = val;
+          } else {
+            textEl.innerHTML = '<span class="mg-placeholder">Ketik jawaban di sini...</span>';
+          }
+        }
+        if (feedbackEl) {
+          feedbackEl.style.display = "none";
+          feedbackEl.textContent = "";
+        }
+      },
+
+      submitIsian(groupIdx) {
+        if (!this.state[groupIdx]) return;
+        const card = getMisi2AllCards().find(c => c.cardNum === this.state[groupIdx].activeCardNum);
+        if (!card || card.type !== "A") return;
+
+        const userText = normalizeInput(this.state[groupIdx].currentInput);
+        if (!userText) {
+          SoundEffects.playError();
+          this.state[groupIdx].feedback = {
+            type: "error",
+            text: "Ketik jawaban terlebih dahulu lewat keyboard virtual di bawah!"
+          };
+          this.renderFeedback(groupIdx);
+          return;
+        }
+
+        const st = AppState.getMisi2GroupState(groupIdx);
+        const isMatch = card.item.answers.some(ans => normalizeInput(ans) === userText);
+        if (isMatch) {
+          SoundEffects.playSuccess();
+          st.answersA[card.id] = this.state[groupIdx].currentInput.trim();
+          AppState.save();
+          this.state[groupIdx].feedback = { type: "", text: "" };
+          this.renderGroupColumn(groupIdx);
+          renderMisi2();
+        } else {
+          SoundEffects.playError();
+          st.errors[card.id] = (st.errors[card.id] || 0) + 1;
+          AppState.save();
+          this.state[groupIdx].feedback = {
+            type: "error",
+            text: "❌ Jawaban belum tepat. Telaah kembali materi Bab 5!"
+          };
+          this.renderFeedback(groupIdx);
+        }
+      },
+
+      submitTF(groupIdx, choiceBool) {
+        if (!this.state[groupIdx]) return;
+        const card = getMisi2AllCards().find(c => c.cardNum === this.state[groupIdx].activeCardNum);
+        if (!card || card.type !== "B") return;
+
+        const st = AppState.getMisi2GroupState(groupIdx);
+        if (st.answersB[card.id] !== undefined) return;
+
+        st.answersB[card.id] = choiceBool;
+        if (choiceBool === card.item.answer) {
+          SoundEffects.playSuccess();
+        } else {
+          SoundEffects.playError();
+          st.errors[card.id] = (st.errors[card.id] || 0) + 1;
+        }
+        AppState.save();
+        this.renderGroupColumn(groupIdx);
+        renderMisi2();
+      },
+
+      submitMatch(groupIdx, matchKey) {
+        if (!this.state[groupIdx]) return;
+        const card = getMisi2AllCards().find(c => c.cardNum === this.state[groupIdx].activeCardNum);
+        if (!card || card.type !== "C") return;
+
+        const st = AppState.getMisi2GroupState(groupIdx);
+        if (st.pairsC[card.id] !== undefined) return;
+
+        if (matchKey === card.item.matchKey) {
+          SoundEffects.playSuccess();
+          st.pairsC[card.id] = matchKey;
+          AppState.save();
+          this.state[groupIdx].feedback = { type: "", text: "" };
+          this.renderGroupColumn(groupIdx);
+          renderMisi2();
+        } else {
+          SoundEffects.playError();
+          st.errors[card.id] = (st.errors[card.id] || 0) + 1;
+          AppState.save();
+          this.state[groupIdx].feedback = {
+            type: "error",
+            text: "❌ Pasangan belum sesuai. Pilih deskripsi yang cocok!"
+          };
+          this.renderFeedback(groupIdx);
+        }
+      },
+
+      renderFeedback(groupIdx) {
+        const feedbackEl = document.getElementById(`m2MgFeedbackBox_${groupIdx}`);
+        if (!feedbackEl) return;
+        const fb = this.state[groupIdx].feedback;
+        if (fb && fb.text) {
+          feedbackEl.className = `mg-feedback-box ${fb.type}`;
+          feedbackEl.textContent = fb.text;
+          feedbackEl.style.display = "block";
+        } else {
+          feedbackEl.style.display = "none";
+        }
+      },
+
+      nextUnsolved(groupIdx) {
+        SoundEffects.playClick();
+        const allCards = getMisi2AllCards();
+        const curNum = this.state[groupIdx].activeCardNum;
+        let nextCard = allCards.find(c => c.cardNum > curNum && !getMisi2CardStatus(groupIdx, c).isDone);
+        if (!nextCard) {
+          nextCard = allCards.find(c => !getMisi2CardStatus(groupIdx, c).isDone);
+        }
+        if (nextCard) {
+          this.selectCard(groupIdx, nextCard.cardNum);
+        }
+      },
+
+      render() {
+        const groupCount = AppState.getMisi2GroupCount();
+        const badge = document.getElementById("m2MgCurrentModeBadge");
+        if (badge) badge.textContent = `👥 ${groupCount} Kelompok (${groupCount} Layar)`;
+
+        ["m2MgBtnMode2", "m2MgBtnMode3", "m2MgBtnMode4"].forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-mode") === AppState.misi2PlayMode);
+          }
+        });
+
+        const container = document.getElementById("m2MgColumnsContainer");
+        if (!container) return;
+        container.className = `mg-columns-container mg-columns-${groupCount}`;
+        container.innerHTML = "";
+
+        for (let i = 0; i < groupCount; i++) {
+          const colEl = document.createElement("div");
+          colEl.className = `mg-group-column mg-theme-${i + 1}`;
+          colEl.id = `m2MgColGroup_${i}`;
+          container.appendChild(colEl);
+          this.renderGroupColumn(i);
+        }
+      },
+
+      renderGroupColumn(groupIdx) {
+        const colEl = document.getElementById(`m2MgColGroup_${groupIdx}`);
+        if (!colEl) return;
+
+        const allCards = getMisi2AllCards();
+        const st = AppState.getMisi2GroupState(groupIdx);
+        const solvedCount = AppState.getMisi2SolvedCount(groupIdx);
+        const activeCardNum = (this.state[groupIdx] && this.state[groupIdx].activeCardNum) || 1;
+        const activeCard = allCards.find(c => c.cardNum === activeCardNum) || allCards[0];
+        const status = getMisi2CardStatus(groupIdx, activeCard);
+        const curInput = (this.state[groupIdx] && this.state[groupIdx].currentInput) || "";
+        const curFb = (this.state[groupIdx] && this.state[groupIdx].feedback) || { type: "", text: "" };
+
+        let html = `
+          <div class="mg-group-header">
+            <div class="mg-group-title-row">
+              <div class="mg-group-name">
+                <span>👥 Kelompok ${groupIdx + 1}</span>
+              </div>
+              <div class="mg-group-progress-badge">
+                ${solvedCount === 15 ? "🎉 SELESAI (15/15)" : `${solvedCount}/15 Kartu`}
+              </div>
+            </div>
+            <div class="mg-progress-bar-bg">
+              <div class="mg-progress-bar-fill" style="width: ${(solvedCount / 15) * 100}%;"></div>
+            </div>
+          </div>
+
+          <div class="mg-group-scroll-body">
+            <div class="mg-card-nav-title">Pilih Kartu Soal Memahami (1–15):</div>
+            <div class="mg-card-nav-grid">
+        `;
+
+        allCards.forEach(card => {
+          const cStat = getMisi2CardStatus(groupIdx, card);
+          const isActive = card.cardNum === activeCardNum;
+          const colorIdx = ((card.cardNum - 1) % 10) + 1;
+          const shortType = card.type === "A" ? "Isian" : (card.type === "B" ? "B/S" : "Jodoh");
+          let stateCls = "";
+          if (cStat.isDone) {
+            stateCls = cStat.isRight ? "solved" : "wrong-done";
+          }
+          html += `
+            <button type="button" class="mg-card-nav-btn m2-nav-btn mg-card-c${colorIdx} ${isActive ? "active" : ""} ${stateCls}"
+                    onclick="Misi2MultiGroupController.selectCard(${groupIdx}, ${card.cardNum})"
+                    aria-label="Kelompok ${groupIdx + 1} Kartu ${card.cardNum}"
+                    title="Kartu ${card.cardNum}: ${card.meta.topic} (${card.meta.typeLabel})">
+              <span class="mg-nav-num-only">${card.cardNum}</span>
+              <span class="mg-nav-type-tag">${shortType}</span>
+              ${cStat.isDone ? (cStat.isRight ? `<span class="mg-nav-check">✓</span>` : `<span class="mg-nav-wrong">!</span>`) : ""}
+            </button>
+          `;
+        });
+
+        html += `
+            </div>
+
+            <!-- Detail Kartu Aktif -->
+            <div class="mg-active-card-box">
+              <div class="mg-card-header-bar">
+                <span class="mg-card-badge">${activeCard.meta.icon} Kartu ${activeCard.cardNum} • ${activeCard.meta.topic}</span>
+                <span class="mg-page-badge">${activeCard.meta.shortTag}</span>
+              </div>
+              <div class="mg-question-text">
+                ${activeCard.promptHtml}
+              </div>
+        `;
+
+        if (status.isDone) {
+          if (status.isRight) {
+            const ansSummary = activeCard.type === "A"
+              ? `Jawaban: <strong>${activeCard.item.answers[0]}</strong><br><span style="font-size:0.8rem;">${activeCard.item.explanation}</span>`
+              : (activeCard.type === "B"
+                ? `Pilihan: <strong>${status.userVal ? "BENAR" : "SALAH"}</strong><br><span style="font-size:0.8rem;">${activeCard.item.explanation}</span>`
+                : `Pasangan: <strong>${activeCard.item.rightText}</strong>`);
+
+            html += `
+              <div class="mg-solved-callout">
+                <div class="mg-solved-check">✓ JAWABAN TEPAT!</div>
+                <div class="mg-solved-ans">${ansSummary}</div>
+                ${solvedCount < 15 ? `
+                  <button type="button" class="mg-next-unsolved-btn" onclick="Misi2MultiGroupController.nextUnsolved(${groupIdx})">
+                    Lanjut ke Kartu Belum Terjawab ➜
+                  </button>
+                ` : `
+                  <div style="font-weight: 900; color: #047857; font-size: 0.9rem;">
+                    🎉 Luar biasa! Seluruh 15 kartu soal kelompok ${groupIdx + 1} telah selesai!
+                  </div>
+                `}
+              </div>
+            `;
+          } else {
+            html += `
+              <div class="mg-wrong-callout">
+                <div class="mg-wrong-title">! Pilihan: ${status.userVal ? "BENAR" : "SALAH"} (Kurang Tepat)</div>
+                <div class="mg-wrong-exp">${activeCard.item.explanation}</div>
+                ${solvedCount < 15 ? `
+                  <button type="button" class="mg-next-unsolved-btn" style="background:#e11d48;" onclick="Misi2MultiGroupController.nextUnsolved(${groupIdx})">
+                    Lanjut ke Kartu Belum Terjawab ➜
+                  </button>
+                ` : ""}
+              </div>
+            `;
+          }
+        } else if (activeCard.type === "A") {
+          html += `
+              <div class="mg-input-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <span style="font-size: 0.82rem; font-weight: 800; color: #475569;">Jawaban Kelompok ${groupIdx + 1}:</span>
+                  <span style="font-size: 0.72rem; color: #64748b;">(Gunakan keyboard di bawah)</span>
+                </div>
+                <div class="mg-virtual-input-display">
+                  <span class="mg-input-text" id="m2MgInputText_${groupIdx}">${curInput ? curInput : '<span class="mg-placeholder">Ketik jawaban di sini...</span>'}</span>
+                  <span class="mg-blinking-cursor">|</span>
+                </div>
+                <div class="mg-input-actions">
+                  <button type="button" class="mg-action-btn mg-btn-clear" onclick="Misi2MultiGroupController.clear(${groupIdx})">🗑️ Reset</button>
+                  <button type="button" class="mg-action-btn mg-btn-backspace" onclick="Misi2MultiGroupController.backspace(${groupIdx})">⌫ Hapus</button>
+                  <button type="button" class="mg-action-btn mg-btn-check" onclick="Misi2MultiGroupController.submitIsian(${groupIdx})">✓ Periksa</button>
+                </div>
+              </div>
+              <div class="mg-feedback-box ${curFb.type}" id="m2MgFeedbackBox_${groupIdx}" style="display: ${curFb.text ? "block" : "none"};">
+                ${curFb.text}
+              </div>
+          `;
+        } else if (activeCard.type === "B") {
+          html += `
+              <div class="mg-tf-group">
+                <button type="button" class="mg-tf-btn btn-benar" onclick="Misi2MultiGroupController.submitTF(${groupIdx}, true)">✓ BENAR</button>
+                <button type="button" class="mg-tf-btn btn-salah" onclick="Misi2MultiGroupController.submitTF(${groupIdx}, false)">✕ SALAH</button>
+              </div>
+          `;
+        } else if (activeCard.type === "C") {
+          const opts = (this.state[groupIdx] && this.state[groupIdx].shuffledC.length > 0)
+            ? this.state[groupIdx].shuffledC
+            : CONFIG.misi2SectionC;
+          html += `<div class="mg-match-list">`;
+          opts.forEach(opt => {
+            const used = Object.values(st.pairsC).includes(opt.matchKey);
+            html += `
+              <button type="button" class="mg-match-option-btn ${used ? "paired-used" : ""}"
+                      ${used ? "disabled" : `onclick="Misi2MultiGroupController.submitMatch(${groupIdx}, '${opt.matchKey}')"`}>
+                <span>${opt.rightText}</span>
+                <span>${used ? "✓" : "➜"}</span>
+              </button>
+            `;
+          });
+          html += `</div>
+            <div class="mg-feedback-box ${curFb.type}" id="m2MgFeedbackBox_${groupIdx}" style="display: ${curFb.text ? "block" : "none"};">
+              ${curFb.text}
+            </div>
+          `;
+        }
+
+        html += `
+            </div>
+          </div>
+        `;
+
+        // Tampilkan keyboard virtual mandiri ketika kartu aktif adalah tipe Isian Singkat dan belum terjawab
+        if (activeCard.type === "A" && !status.isDone) {
+          html += `
+            <div class="mg-group-keyboard-container">
+              <div class="mg-kb-row">
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'Q')">Q</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'W')">W</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'E')">E</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'R')">R</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'T')">T</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'Y')">Y</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'U')">U</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'I')">I</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'O')">O</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'P')">P</button>
+              </div>
+              <div class="mg-kb-row">
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'A')">A</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'S')">S</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'D')">D</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'F')">F</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'G')">G</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'H')">H</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'J')">J</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'K')">K</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'L')">L</button>
+              </div>
+              <div class="mg-kb-row">
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'Z')">Z</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'X')">X</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'C')">C</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'V')">V</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'B')">B</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'N')">N</button>
+                <button type="button" class="mg-key" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, 'M')">M</button>
+                <button type="button" class="mg-key mg-key-dash" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, '-')">-</button>
+              </div>
+              <div class="mg-kb-row">
+                <button type="button" class="mg-key mg-key-backspace" onclick="Misi2MultiGroupController.backspace(${groupIdx})" title="Hapus Huruf">⌫ Hapus</button>
+                <button type="button" class="mg-key mg-key-space" onclick="Misi2MultiGroupController.pressKey(${groupIdx}, ' ')" title="Spasi">Spasi</button>
+                <button type="button" class="mg-key mg-key-check" onclick="Misi2MultiGroupController.submitIsian(${groupIdx})" title="Periksa Jawaban">✓ Periksa</button>
+              </div>
+            </div>
+          `;
+        }
+
+        colEl.innerHTML = html;
+      }
+    };
+
+    /**
+     * ========================================================================
      * HALAMAN 7: LOGIKA DEKODE (PENGUATAN KONSEP)
      * ========================================================================
      */
     function evaluateDekodeRecommendation() {
+      AppState.syncActiveMisi2LegacyFields();
       const err = AppState.misi2Errors;
       let recModul = 1; // Default
       let reason = "";
@@ -5793,6 +8208,40 @@
         goToPage(1);
       });
 
+      // Tombol Kembali ke Cover di Header & Navigasi Bawah
+      const brandGroup = document.getElementById("headerBrandGroup");
+      if (brandGroup) {
+        brandGroup.addEventListener("click", () => {
+          SoundEffects.playClick();
+          goToPage(1);
+        });
+      }
+
+      const btnHeaderCover = document.getElementById("btnHeaderGoCover");
+      if (btnHeaderCover) {
+        btnHeaderCover.addEventListener("click", () => {
+          SoundEffects.playClick();
+          goToPage(1);
+        });
+      }
+
+      const btnBottomCover = document.getElementById("btnBottomNavCover");
+      if (btnBottomCover) {
+        btnBottomCover.addEventListener("click", () => {
+          SoundEffects.playClick();
+          goToPage(1);
+        });
+      }
+
+      const mgBtnCover = document.getElementById("mgBtnGoToCover");
+      if (mgBtnCover) {
+        mgBtnCover.addEventListener("click", () => {
+          SoundEffects.playClick();
+          MultiGroupController.close();
+          goToPage(1);
+        });
+      }
+
       // Reset Aplikasi
       document.getElementById("btnRestartApp").addEventListener("click", () => {
         if (confirm("Mulai sesi baru? Seluruh progres pengerjaan kartu dan jawaban akan diatur ulang.")) {
@@ -5803,6 +8252,12 @@
 
       // Tombol Header
       document.getElementById("btnToggleTheme").addEventListener("click", toggleTheme);
+
+      // Tombol Layar Penuh Aplikasi Keseluruhan
+      const btnHeaderFs = document.getElementById("btnToggleAppFullscreen");
+      if (btnHeaderFs) {
+        btnHeaderFs.addEventListener("click", () => AppFullscreen.toggle());
+      }
 
       document.getElementById("btnToggleSound").addEventListener("click", () => {
         SoundEffects.muted = !SoundEffects.muted;
@@ -5878,29 +8333,130 @@
       });
       document.getElementById("btnAutoFillLockDigits").addEventListener("click", autofillCollectedDigits);
 
-      // Sub-tabs Misi 2
-      document.getElementById("tabBtnSectionA").addEventListener("click", () => switchMisi2SubTab("A"));
-      document.getElementById("tabBtnSectionB").addEventListener("click", () => switchMisi2SubTab("B"));
-      document.getElementById("tabBtnSectionC").addEventListener("click", () => switchMisi2SubTab("C"));
-
-      document.getElementById("btnNextToSectionB").addEventListener("click", () => {
+      // Sub-tabs & Kontrol Misi 2 (Kartu Soal & Multi-Kelompok)
+      document.getElementById("tabBtnM2All").addEventListener("click", () => {
+        SoundEffects.playClick();
+        switchMisi2SubTab("ALL");
+      });
+      document.getElementById("tabBtnSectionA").addEventListener("click", () => {
+        SoundEffects.playClick();
+        switchMisi2SubTab("A");
+      });
+      document.getElementById("tabBtnSectionB").addEventListener("click", () => {
         SoundEffects.playClick();
         switchMisi2SubTab("B");
       });
-
-      document.getElementById("btnNextToSectionC").addEventListener("click", () => {
+      document.getElementById("tabBtnSectionC").addEventListener("click", () => {
         SoundEffects.playClick();
         switchMisi2SubTab("C");
       });
 
-      document.getElementById("btnResetMatching").addEventListener("click", () => {
-        SoundEffects.playClick();
-        AppState.misi2UserPairsC = {};
-        AppState.save();
-        renderMatchingSectionC();
+      document.getElementById("btnFinishMisi2Summary").addEventListener("click", () => finishMisi2Summary(false));
+
+      document.getElementById("btnCloseM2CardModal").addEventListener("click", () => {
+        document.getElementById("misi2CardModal").classList.remove("open");
       });
 
-      document.getElementById("btnFinishSectionC").addEventListener("click", finishMisi2Summary);
+      document.getElementById("btnM2ModalNextUnsolved").addEventListener("click", openNextUnsolvedMisi2Card);
+
+      // Modal Gambar LKPD (Memahami, Mengaplikasi, Merefleksi)
+      const openLkpdImageModal = (imgFile, titleText) => {
+        SoundEffects.playClick();
+        const modal = document.getElementById("lkpdImageModal");
+        const imgEl = document.getElementById("lkpdImageModalImg");
+        const titleEl = document.getElementById("lkpdImageModalTitle");
+        if (imgEl) {
+          imgEl.src = imgFile;
+          imgEl.alt = titleText;
+        }
+        if (titleEl) titleEl.textContent = titleText;
+        if (modal) modal.classList.add("open");
+      };
+
+      const closeLkpdImageModal = () => {
+        const modal = document.getElementById("lkpdImageModal");
+        if (modal) modal.classList.remove("open");
+      };
+
+      const btnImgMemahami = document.getElementById("btnShowImgMemahami");
+      if (btnImgMemahami) {
+        btnImgMemahami.addEventListener("click", () => openLkpdImageModal("memahami.png", "🖼️ LKPD Kegiatan Memahami (Halaman 6)"));
+      }
+
+      const btnModalImgMemahami = document.getElementById("btnModalShowImgMemahami");
+      if (btnModalImgMemahami) {
+        btnModalImgMemahami.addEventListener("click", () => openLkpdImageModal("memahami.png", "🖼️ LKPD Kegiatan Memahami (Halaman 6)"));
+      }
+
+      const m2MgBtnImgMemahami = document.getElementById("m2MgBtnShowImgMemahami");
+      if (m2MgBtnImgMemahami) {
+        m2MgBtnImgMemahami.addEventListener("click", () => openLkpdImageModal("memahami.png", "🖼️ LKPD Kegiatan Memahami (Halaman 6)"));
+      }
+
+      const btnImgMengaplikasi = document.getElementById("btnShowImgMengaplikasi");
+      if (btnImgMengaplikasi) {
+        btnImgMengaplikasi.addEventListener("click", () => openLkpdImageModal("mengaplikasi.png", "🖼️ LKPD Kegiatan Mengaplikasi (Halaman 8)"));
+      }
+
+      const btnImgMerefleksi = document.getElementById("btnShowImgMerefleksi");
+      if (btnImgMerefleksi) {
+        btnImgMerefleksi.addEventListener("click", () => openLkpdImageModal("merefleksi.png", "🖼️ LKPD Kegiatan Merefleksi (Halaman 9)"));
+      }
+
+      const btnCloseImgModal = document.getElementById("btnCloseLkpdImageModal");
+      if (btnCloseImgModal) {
+        btnCloseImgModal.addEventListener("click", closeLkpdImageModal);
+      }
+
+      const lkpdImgModalEl = document.getElementById("lkpdImageModal");
+      if (lkpdImgModalEl) {
+        lkpdImgModalEl.addEventListener("click", (e) => {
+          if (e.target === lkpdImgModalEl) closeLkpdImageModal();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lkpdImgModalEl && lkpdImgModalEl.classList.contains("open")) {
+          closeLkpdImageModal();
+        }
+      });
+
+      // Multi-Group Layar Penuh Misi 2 Events
+      const m2MgCloseBtn = document.getElementById("m2MgBtnClose");
+      if (m2MgCloseBtn) m2MgCloseBtn.addEventListener("click", () => Misi2MultiGroupController.close());
+
+      const m2MgFsToggleBtn = document.getElementById("m2MgBtnToggleBrowserFs");
+      if (m2MgFsToggleBtn) m2MgFsToggleBtn.addEventListener("click", () => Misi2MultiGroupController.toggleFullscreen());
+
+      const m2MgBtnCover = document.getElementById("m2MgBtnGoToCover");
+      if (m2MgBtnCover) {
+        m2MgBtnCover.addEventListener("click", () => {
+          SoundEffects.playClick();
+          Misi2MultiGroupController.close();
+          goToPage(1);
+        });
+      }
+
+      const m2MgBtnCoc = document.getElementById("m2MgBtnCocVoice");
+      if (m2MgBtnCoc) m2MgBtnCoc.addEventListener("click", () => CocNarrator.play(6));
+
+      const m2MgBtnSummary = document.getElementById("m2MgBtnGoToSummary");
+      if (m2MgBtnSummary) {
+        m2MgBtnSummary.addEventListener("click", () => {
+          Misi2MultiGroupController.close();
+          finishMisi2Summary(false);
+        });
+      }
+
+      ["m2MgBtnMode2", "m2MgBtnMode3", "m2MgBtnMode4"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener("click", () => {
+            const mode = btn.getAttribute("data-mode");
+            Misi2MultiGroupController.switchMode(mode);
+          });
+        }
+      });
 
       // Dekode Modul Navigasi
       document.getElementById("btnModul1").addEventListener("click", () => switchDekodeModul(1));
