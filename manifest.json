@@ -1,0 +1,26 @@
+{
+  "name": "TAKSOKODE - Media Pembelajaran Digital IPA Kelas VII",
+  "short_name": "TAKSOKODE",
+  "description": "Media Pembelajaran Digital IPA Kelas VII Bab 5 Klasifikasi Makhluk Hidup yang mendukung akses offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d2818",
+  "theme_color": "#0d2818",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

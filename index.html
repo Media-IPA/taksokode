@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
   <title>TAKSOKODE - Media Pembelajaran Digital IPA Kelas VII</title>
+  <meta name="theme-color" content="#0d2818">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TAKSOKODE">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <style>
     /* ==========================================================================
        1. CSS RESET & VARIABEL TEMA (WARM MISSION & CYPHER PALETTE)
@@ -8539,6 +8546,15 @@
         fb.textContent = "PIN Guru salah! Periksa kembali kode PIN di CONFIG.";
         fb.style.display = "block";
       }
+    }
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {
+          // Abaikan jika browser membatasi Service Worker pada konteks non-HTTPS lokal
+        });
+      });
     }
   </script>
 </body>
